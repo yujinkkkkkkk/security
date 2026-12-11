@@ -31,8 +31,13 @@ document.addEventListener("DOMContentLoaded", () => {
   let sparkleDelayTimer = null;
   let themeGlitchTimer = null;
 
-  let currentLang = localStorage.getItem("portfolio_lang") === "en" ? "en" : "ko";
-  let currentTheme = localStorage.getItem("portfolio_theme") === "light" ? "light" : "dark";
+  let currentLang = "ko";
+  let currentTheme = "dark";
+
+  try {
+    if (localStorage.getItem("portfolio_lang") === "en") currentLang = "en";
+    if (localStorage.getItem("portfolio_theme") === "light") currentTheme = "light";
+  } catch (_) {}
 
   const I18N = {
     ko: {
@@ -218,15 +223,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (heroBgImg) heroBgImg.classList.remove("is-img-glitching");
       if (heroGlitchFlash) heroGlitchFlash.classList.remove("is-flashing");
       themeGlitchTimer = null;
-    }, 250);
+    }, 240);
   }
 
   function applyTheme(theme, withGlitch = false) {
     currentTheme = theme === "light" ? "light" : "dark";
-
-    if (withGlitch) {
-      triggerThemeGlitch();
-    }
 
     if (currentTheme === "light") {
       document.documentElement.setAttribute("data-theme", "light");
@@ -235,10 +236,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (heroBgImg) {
-      heroBgImg.src = HERO_IMAGES[currentTheme];
+      const nextSrc = HERO_IMAGES[currentTheme];
+      if (heroBgImg.getAttribute("src") !== nextSrc) {
+        heroBgImg.setAttribute("src", nextSrc);
+      }
     }
 
-    localStorage.setItem("portfolio_theme", currentTheme);
+    if (withGlitch) {
+      triggerThemeGlitch();
+    }
+
+    try {
+      localStorage.setItem("portfolio_theme", currentTheme);
+    } catch (_) {}
+
     updateThemeButtonLabel();
   }
 
@@ -325,7 +336,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const dict = I18N[currentLang];
     document.documentElement.lang = currentLang;
     document.title = dict.doc_title;
-    localStorage.setItem("portfolio_lang", currentLang);
+
+    try {
+      localStorage.setItem("portfolio_lang", currentLang);
+    } catch (_) {}
 
     if (langToggleBtn) {
       langToggleBtn.textContent = dict.lang_btn;
