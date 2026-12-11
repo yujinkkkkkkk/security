@@ -1,966 +1,491 @@
-:root {
-  --bg-main: #04070d;
-  --surface-card: #0b162c;
-  --surface-card-hover: #0e1c38;
-  --surface-subtle: #112242;
-  --border-subtle: #1f355c;
-  --neon-green: #00ff88;
-  --neon-cyan: #00e5ff;
-  --neon-glow-green: 0 0 18px rgba(0, 255, 136, 0.22);
-  --neon-glow-cyan: 0 0 20px rgba(0, 229, 255, 0.2);
-  --text-primary: #f8fafc;
-  --text-secondary: #e2e8f0;
-  --text-muted: #cbd5e1;
-  --focus: #00ff88;
-
-  --hack-red: #ff2e4c;
-  --hack-green: #00ff66;
-
-  --font-sans: "Noto Sans KR", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-/* ================= 밤모드와 확실히 대비되는 스틸 블루·딥 틸 낮모드 변수 ================= */
-html[data-theme="light"] {
-  --bg-main: #e6eef8;
-  --surface-card: #f6f9fd;
-  --surface-card-hover: #ffffff;
-  --surface-subtle: #dce6f3;
-  --border-subtle: #bccce0;
-  --neon-green: #0f766e;
-  --neon-cyan: #1d4ed8;
-  --neon-glow-green: 0 8px 20px rgba(15, 118, 110, 0.14);
-  --neon-glow-cyan: 0 8px 20px rgba(29, 78, 216, 0.14);
-  --text-primary: #0b192c;
-  --text-secondary: #24364d;
-  --text-muted: #3b526e;
-  --focus: #1d4ed8;
-  --hack-red: #be123c;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  background-color: var(--bg-main);
-  background-image:
-    radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.05), transparent 40%),
-    radial-gradient(circle at 85% 85%, rgba(0, 255, 136, 0.045), transparent 42%),
-    linear-gradient(rgba(31, 53, 92, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(31, 53, 92, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-  color: var(--text-primary);
-  font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  word-break: keep-all;
-  overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* 낮모드에서는 배경 격자무늬 제거 + 밤모드와 대비되는 톤 */
-html[data-theme="light"] body {
-  background-image: linear-gradient(180deg, #dde8f5 0%, #eaf1f9 55%, #e2ebf5 100%);
-  background-size: auto;
-}
-
-/* ================= 낮모드 ↔ 야간모드 전환 시 흔들림 없는 지지직(CRT GLITCH SWITCH) 효과 ================= */
-@keyframes themeSwitchGlitch {
-  0% {
-    filter: contrast(1.25) brightness(1.08) hue-rotate(-10deg);
-  }
-  25% {
-    filter: contrast(1.55) saturate(1.45) hue-rotate(18deg);
-  }
-  50% {
-    filter: contrast(1.4) brightness(0.95) hue-rotate(-14deg);
-  }
-  75% {
-    filter: contrast(1.2) hue-rotate(8deg);
-  }
-  100% {
-    filter: none;
-  }
-}
-
-@keyframes heroImgGlitchSwap {
-  0% {
-    opacity: 0.55;
-    filter: contrast(1.65) saturate(1.5) hue-rotate(-18deg);
-  }
-  30% {
-    opacity: 0.85;
-    filter: contrast(1.5) hue-rotate(20deg);
-  }
-  60% {
-    opacity: 0.72;
-    filter: brightness(1.18) contrast(1.35);
-  }
-  100% {
-    opacity: 1;
-    filter: none;
-  }
-}
-
-@keyframes heroFlashScan {
-  0% {
-    opacity: 0.65;
-    background-position: 0 0;
-  }
-  45% {
-    opacity: 0.35;
-    background-position: 0 12px;
-  }
-  100% {
-    opacity: 0;
-    background-position: 0 24px;
-  }
-}
-
-.site-shell.is-theme-glitching {
-  animation: themeSwitchGlitch 0.36s steps(3, end) forwards;
-}
-
-.hero-bg-img.is-img-glitching {
-  animation: heroImgGlitchSwap 0.4s steps(3, end) forwards;
-}
-
-.hero-glitch-flash {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(0, 255, 136, 0.2) 0px,
-      rgba(0, 255, 136, 0.2) 2px,
-      rgba(255, 46, 76, 0.14) 2px,
-      rgba(255, 46, 76, 0.14) 4px,
-      transparent 4px,
-      transparent 8px
-    );
-}
-
-.hero-glitch-flash.is-flashing {
-  animation: heroFlashScan 0.36s steps(3, end) forwards;
-}
-
-/* ================= SCROLL REVEAL ================= */
-.reveal {
-  opacity: 1;
-  transform: none;
-}
-
-/* ================= RED -> NEON GREEN HACKING BOOT OVERLAY ================= */
-.boot-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background-color: #020503;
-  background-image:
-    radial-gradient(circle at 50% 45%, rgba(0, 255, 102, 0.08), transparent 62%),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(0, 255, 102, 0.025) 0px,
-      rgba(0, 255, 102, 0.025) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  color: var(--hack-green);
-  font-family: var(--font-mono);
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-.boot-overlay.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.boot-frame {
-  width: 100%;
-  max-width: 1280px;
-  height: 100%;
-  max-height: 700px;
-  border: 1px solid #065f46;
-  background: rgba(3, 10, 6, 0.97);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 12px 16px;
-  box-shadow: 0 0 45px rgba(0, 255, 102, 0.16);
-}
-
-.boot-topbar,
-.boot-bottombar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 6px 12px;
-  border: 1px solid #064e3b;
-  background: #04130b;
-}
-
-.boot-status {
-  color: var(--hack-red);
-  text-shadow: 0 0 10px rgba(255, 46, 76, 0.65);
-  transition: color 0.2s ease, text-shadow 0.2s ease;
-}
-
-.boot-overlay.is-granted .boot-status {
-  color: var(--hack-green);
-  text-shadow: 0 0 12px rgba(0, 255, 102, 0.75);
-}
-
-.boot-grid {
-  display: grid;
-  grid-template-columns: 0.88fr 1.64fr 0.88fr;
-  gap: 14px;
-  align-items: center;
-  flex: 1;
-  padding: 10px 0;
-  overflow: hidden;
-}
-
-.boot-col {
-  height: 100%;
-  border: 1px solid #064e3b;
-  background: #030b06;
-  padding: 11px 13px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.col-caption {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #34d399;
-  border-bottom: 1px solid #064e3b;
-  padding-bottom: 5px;
-  margin-bottom: 8px;
-}
-
-.hex-log-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.71rem;
-}
-
-.hex-log-list li {
-  display: grid;
-  grid-template-columns: 74px 1fr 64px;
-  gap: 5px;
-  align-items: center;
-  color: #6ee7b7;
-  opacity: 0.35;
-}
-
-.hex-log-list li.active {
-  opacity: 1;
-  color: #ecfdf5;
-}
-
-.hex-log-list .hex {
-  color: #10b981;
-}
-
-.hex-log-list .st {
-  text-align: right;
-  color: var(--hack-green);
-  font-weight: 800;
-}
-
-.boot-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hud-breach-box {
-  position: relative;
-  width: 100%;
-  border: 1px solid var(--hack-red);
-  background: #120407;
-  padding: 9px;
-}
-
-.hud-breach-box.is-granted {
-  border-color: var(--hack-green);
-  background: #04140b;
-}
-
-.corner {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border-color: var(--hack-red);
-  border-style: solid;
-}
-
-.hud-breach-box.is-granted .corner {
-  border-color: var(--hack-green);
-}
-
-.corner.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
-.corner.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
-.corner.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
-.corner.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
-
-.hud-breach-head {
-  background: var(--hack-red);
-  color: #ffffff;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  padding: 4px 10px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.hud-breach-box.is-granted .hud-breach-head {
-  background: var(--hack-green);
-  color: #021208;
-}
-
-.hud-breach-body {
-  padding: 6px 14px 11px;
-  text-align: center;
-}
-
-.satellite-stage {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 2px;
-  color: var(--hack-red);
-}
-
-.hud-breach-box.is-granted .satellite-stage {
-  color: var(--hack-green);
-}
-
-.hud-main-title {
-  position: relative;
-  display: inline-block;
-  font-size: 1.9rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--hack-red);
-  line-height: 1.12;
-  margin-bottom: 3px;
-}
-
-.hud-main-title.is-granted {
-  color: var(--hack-green);
-}
-
-.hud-sub-code {
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  color: #fda4af;
-  margin-bottom: 9px;
-}
-
-.hud-breach-box.is-granted .hud-sub-code {
-  color: #a7f3d0;
-}
-
-.hud-meter-wrap {
-  border: 1px solid #7f1d1d;
-  background: #090204;
-  padding: 7px 11px;
-  margin-bottom: 9px;
-  text-align: left;
-}
-
-.hud-breach-box.is-granted .hud-meter-wrap {
-  border-color: #065f46;
-  background: #020b06;
-}
-
-.hud-meter-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #fecdd3;
-  margin-bottom: 5px;
-}
-
-.hud-breach-box.is-granted .hud-meter-label {
-  color: #6ee7b7;
-}
-
-.hud-percent {
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: var(--hack-red);
-}
-
-.hud-breach-box.is-granted .hud-percent {
-  color: var(--hack-green);
-}
-
-.tick-bar {
-  display: grid;
-  grid-template-columns: repeat(25, 1fr);
-  gap: 3px;
-  height: 14px;
-}
-
-.tick {
-  background: #2b0910;
-}
-
-.tick.filled {
-  background: var(--hack-red);
-}
-
-.hud-breach-box.is-granted .tick.filled {
-  background: var(--hack-green);
-}
-
-.hazard-stripe {
-  height: 6px;
-  width: 100%;
-  background: repeating-linear-gradient(
-    -55deg,
-    var(--hack-red),
-    var(--hack-red) 6px,
-    transparent 6px,
-    transparent 12px
-  );
-}
-
-.hud-breach-box.is-granted .hazard-stripe {
-  background: repeating-linear-gradient(
-    -55deg,
-    var(--hack-green),
-    var(--hack-green) 6px,
-    transparent 6px,
-    transparent 12px
-  );
-}
-
-.module-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.71rem;
-}
-
-.module-list li {
-  display: flex;
-  justify-content: space-between;
-  color: #a7f3d0;
-}
-
-.mod-on {
-  color: var(--hack-green);
-  font-weight: 800;
-}
-
-.kinetic-block {
-  border-top: 1px solid #064e3b;
-  padding-top: 10px;
-  font-size: 0.71rem;
-  font-weight: 800;
-  line-height: 1.7;
-  color: #ecfdf5;
-}
-
-.hl-red { background: var(--hack-red); color: #ffffff; padding: 0 4px; }
-.hl-green { background: var(--hack-green); color: #020804; padding: 0 4px; }
-.hl-amber { background: #facc15; color: #020804; padding: 0 4px; }
-.hl-white { background: #f8fafc; color: #020804; padding: 0 4px; }
-
-.boot-hw {
-  color: #34d399;
-  font-size: 0.7rem;
-}
-
-.skip-boot-btn {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: #020804;
-  background: var(--hack-green);
-  border: none;
-  padding: 5px 12px;
-  cursor: pointer;
-}
-
-/* ================= SHELL & HEADER ================= */
-.site-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.site-header {
-  flex-shrink: 0;
-  z-index: 100;
-  background: rgba(4, 7, 13, 0.96);
-  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-html[data-theme="light"] .site-header {
-  background: rgba(219, 231, 246, 0.95);
-  border-bottom: 1px solid #b4c6dc;
-  box-shadow: 0 2px 10px rgba(11, 25, 44, 0.06);
-}
-
-.header-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 8px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  text-decoration: none;
-}
-
-.brand-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--neon-green);
-  box-shadow: 0 0 8px var(--neon-green);
-}
-
-.brand-title {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-primary);
-}
-
-@keyframes ledPulse {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 8px var(--neon-green);
-  }
-  50% {
-    opacity: 0.35;
-    box-shadow: 0 0 2px var(--neon-green);
-  }
-}
-
-.live-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--neon-green);
-  background: rgba(0, 255, 136, 0.08);
-  border: 1px solid rgba(0, 255, 136, 0.35);
-  border-radius: 999px;
-  padding: 2px 8px;
-}
-
-html[data-theme="light"] .live-status-pill {
-  background: rgba(15, 118, 110, 0.1);
-  border-color: rgba(15, 118, 110, 0.35);
-}
-
-.pulse-led {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--neon-green);
-  animation: ledPulse 2.2s ease-in-out infinite;
-}
-
-.header-sections {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 0 14px;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-  border-right: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-html[data-theme="light"] .header-sections {
-  border-left-color: #b4c6dc;
-  border-right-color: #b4c6dc;
-}
-
-.section-link {
-  position: relative;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 2px 6px;
-  border-radius: 4px;
-  transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.section-link:hover {
-  color: var(--text-primary);
-}
-
-.section-link.is-active {
-  color: var(--neon-green);
-  background: rgba(0, 255, 136, 0.12);
-}
-
-html[data-theme="light"] .section-link.is-active {
-  background: rgba(15, 118, 110, 0.12);
-}
-
-.section-link.is-active::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: -3px;
-  height: 2px;
-  background: var(--neon-green);
-  box-shadow: 0 0 8px var(--neon-green);
-}
-
-.header-utils {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.text-link {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  margin-right: 3px;
-}
-
-.text-link:hover {
-  color: var(--neon-cyan);
-}
-
-.btn-util-pill {
-  font-family: var(--font-sans);
-  font-size: 0.71rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 5px;
-  padding: 3px 8px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.btn-util-pill:hover {
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
-}
-
-html[data-theme="light"] .btn-util-pill {
-  background: #edf3fa;
-  border-color: #9cb3cf;
-  color: #0b192c;
-}
-
-html[data-theme="light"] .btn-util-pill:hover {
-  border-color: #1d4ed8;
-  color: #1d4ed8;
-}
-
-.btn-neon-sm {
-  font-family: var(--font-sans);
-  font-size: 0.71rem;
-  font-weight: 500;
-  color: var(--neon-green);
-  background: rgba(0, 255, 136, 0.1);
-  border: 1px solid rgba(0, 255, 136, 0.5);
-  border-radius: 5px;
-  padding: 3px 9px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.btn-neon-sm:hover {
-  background: rgba(0, 255, 136, 0.2);
-  box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
-}
-
-html[data-theme="light"] .btn-neon-sm {
-  background: rgba(15, 118, 110, 0.1);
-  border-color: rgba(15, 118, 110, 0.45);
-}
-
-/* ================= 1. HERO BAND (글 위치 유지 + 사진 위아래 높이 확대) ================= */
-.hero-fullscreen {
-  position: relative;
-  flex-shrink: 0;
-  width: 100%;
-  min-height: clamp(380px, 46vh, 480px);
-  background-color: #040914;
-  border-bottom: 1px solid var(--border-subtle);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-html[data-theme="light"] .hero-fullscreen {
-  background-color: #cbdcf0;
-  border-bottom: 1px solid #b4c6dc;
-  box-shadow: 0 6px 24px rgba(11, 25, 44, 0.08);
-}
-
-.hero-bg-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 78% 50%;
-  display: block;
-}
-
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(4, 7, 13, 0.88) 0%,
-      rgba(4, 7, 13, 0.56) 40%,
-      rgba(4, 7, 13, 0.08) 68%,
-      rgba(4, 7, 13, 0) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(4, 7, 13, 0.14) 0%,
-      transparent 45%,
-      rgba(4, 7, 13, 0.78) 100%
-    );
-  pointer-events: none;
-}
-
-/* 낮모드: 밝은 지구 사진이 탁해지지 않도록 불투명도를 줄이고 좌측 글 영역만 살짝 밝게 */
-html[data-theme="light"] .hero-scrim {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(232, 241, 251, 0.72) 0%,
-      rgba(232, 241, 251, 0.36) 38%,
-      rgba(232, 241, 251, 0.04) 65%,
-      rgba(232, 241, 251, 0) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(232, 241, 251, 0.06) 0%,
-      transparent 55%,
-      rgba(232, 241, 251, 0.52) 100%
-    );
-}
-
-.hero-hud-grid {
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 229, 255, 0.025) 0px,
-    rgba(0, 229, 255, 0.025) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-  pointer-events: none;
-}
-
-html[data-theme="light"] .hero-hud-grid {
-  display: none;
-}
-
-/* 글 위치는 기존처럼 상단~중간 좌측 정렬 유지 */
-.hero-content-wrap {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 16px 20px 14px;
-}
-
-.hero-copy {
-  max-width: 600px;
-}
-
-.hero-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #22d3ee;
-  margin-bottom: 5px;
-}
-
-html[data-theme="light"] .hero-eyebrow {
-  color: #1d4ed8;
-}
-
-.hero-copy h1 {
-  font-family: var(--font-sans);
-  font-size: clamp(1.24rem, 1.6vw, 1.5rem);
-  font-weight: 400;
-  line-height: 1.26;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-  margin-bottom: 7px;
-}
-
-html[data-theme="light"] .hero-copy h1 {
-  color: #0b192c;
-  text-shadow: 0 1px 10px rgba(232, 241, 251, 0.75);
-}
-
-/* ================= 히어로 '공격·취약점' 지지직 + '방어·강유진' 글자 네온 반짝반짝 효과 ================= */
-.glitch-word {
-  position: relative;
-  display: inline-block;
-  color: #ffffff;
-  transition: color 0.25s ease;
-}
-
-html[data-theme="light"] .glitch-word {
-  color: #0b192c;
-}
-
-.neon-sparkle-word {
-  display: inline-block;
-  color: #ffffff;
-  background: transparent;
-  border: none;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-html[data-theme="light"] .neon-sparkle-word {
-  color: #0b192c;
-}
-
-.hero-name {
-  font-weight: 700;
-}
-
-@keyframes vulnGlitchPatch {
-  0% {
-    color: var(--hack-red);
-    transform: translate(0, 0) skewX(0deg);
-    text-shadow: -2px 0 var(--hack-red), 2px 0 #00e5ff;
-  }
-  20% {
-    color: var(--hack-red);
-    transform: translate(-3px, 1px) skewX(-12deg);
-    text-shadow: 3px 0 var(--hack-red), -3px 0 #00e5ff;
-  }
-  40% {
-    color: #00e5ff;
-    transform: translate(3px, -1px) skewX(10deg);
-    text-shadow: -2px 0 var(--hack-red), 2px 0 #00ff88;
-  }
-  60% {
-    color: var(--hack-red);
-    transform: translate(-2px, 0) skewX(-6deg);
-    text-shadow: 2px 0 #00e5ff;
-  }
-  80% {
-    color: #00ff88;
-    transform: translate(1px, 0) skewX(3deg);
-    text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
-  }
-  100% {
-    color: inherit;
-    transform: translate(0, 0) skewX(0deg);
-    text-shadow: none;
-  }
-}
-
-.glitch-word.is-glitching {
-  animation: vulnGlitchPatch 0.75s steps(2, end) forwards;
-}
-
-@keyframes neonTextSparkle {
-  0% {
-    color: #ffffff;
-    text-shadow: none;
-  }
-  15% {
-    color: #00ff88;
-    text-shadow: 0 0 18px rgba(0, 255, 136, 1), 0 0 6px rgba(255, 255, 255, 0.9);
-  }
-  30% {
-    color: #a7f3d0;
-    text-shadow: 0 0 5px rgba(0, 255, 136, 0.35);
-  }
-  48% {
-    color: #00ff88;
-    text-shadow: 0 0 22px rgba(0, 255, 136, 1), 0 0 8px rgba(0, 229, 255, 0.8);
-  }
-  66% {
-    color: #a7f3d0;
-    text-shadow: 0 0 6px rgba(0, 255, 136, 0.4);
-  }
-  84% {
-    color: #00ff88;
-    text-shadow: 0 0 18px rgba(0, 255, 136, 0.95), 0 0 5px rgba(255, 255, 255, 0.85);
-  }
-  100% {
-    color: #00ff88;
-    text-shadow: 0 0 12px rgba(0, 255, 136, 0.7), 0 0 3px rgba(0, 255, 136, 0.9);
-  }
-}
-
-.neon-sparkle-word.is-sparkling {
-  color: #00ff88;
-  text-shadow: 0 0 12px rgba(0, 255, 136, 0.7), 0 0 3px rgba(0, 255, 136, 0.9);
-  animation: neonTextSparkle 1.35s ease-in-out forwards;
-}
-
-/* 낮모드 전용 딥 코발트-틸 그라데이션 텍스트 */
-html[data-theme="light"] .neon-sparkle-word.is-sparkling {
-  background: linear-gradient
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강유진 | 보안 엔지니어 포트폴리오</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <!-- ================= RED -> NEON GREEN HACKING & SATELLITE BOOT HUD ================= -->
+  <div class="boot-overlay is-hidden" id="bootOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="보안 링크 승인 화면">
+    <div class="boot-frame">
+      <div class="boot-topbar">
+        <span class="flicker-text" data-final="SEC.LINK v9.4 // PACKET & LOG VERIFICATION">SEC.LINK v9.4 // PACKET &amp; LOG VERIFICATION</span>
+        <span class="boot-status" id="bootTopStatus">STATUS: [ BREACHING LINK... ]</span>
+      </div>
+
+      <div class="boot-grid">
+        <div class="boot-col boot-logs" aria-hidden="true">
+          <div class="col-caption">PACKET &amp; LOG // LIVE</div>
+          <ul class="hex-log-list" id="hexLogList">
+            <li><span class="hex">0x7FF4:01A</span><span>&gt; Inspecting TCP sequence</span><span class="st">[LOCKED]</span></li>
+            <li><span class="hex">0x8A12:9C0</span><span>&gt; Dropping replay frame</span><span class="st">[BYPASS]</span></li>
+            <li><span class="hex">0x9C40:3E1</span><span>&gt; Verifying HMAC signature</span><span class="st">[INJECT]</span></li>
+            <li><span class="hex">0xB108:7F4</span><span>&gt; Filtering log noise</span><span class="st">[ROOTED]</span></li>
+            <li><span class="hex">0xC442:1D9</span><span>&gt; Masking private fields</span><span class="st">[SECURE]</span></li>
+            <li><span class="hex">0xD891:5B2</span><span>&gt; Loading proof records</span><span class="st">[UNLOCK]</span></li>
+            <li><span class="hex">0xFFFF:000</span><span>&gt; Spawning portfolio view</span><span class="st">[READY]</span></li>
+          </ul>
+        </div>
+
+        <div class="boot-center">
+          <div class="hud-breach-box" id="hudBreachBox">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <div class="hud-breach-head">
+              <span>SIGNAL INTEGRITY // NODE-01</span>
+              <span>[ UID=0 // VERIFIED ]</span>
+            </div>
+
+            <div class="hud-breach-body">
+              <div class="satellite-stage" aria-hidden="true">
+                <svg viewBox="0 0 560 144" width="520" height="134">
+                  <defs>
+                    <pattern id="solarCellGrid" width="7" height="7" patternUnits="userSpaceOnUse">
+                      <path d="M 7 0 L 0 0 0 7" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.55" />
+                    </pattern>
+                    <pattern id="busMesh" width="5" height="5" patternUnits="userSpaceOnUse">
+                      <path d="M 5 0 L 0 0 0 5" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.45" />
+                    </pattern>
+                  </defs>
+
+                  <path d="M 16 128 Q 280 12 544 128" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.45" />
+                  <line x1="280" y1="4" x2="280" y2="140" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.3" />
+                  <line x1="24" y1="76" x2="536" y2="76" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.3" />
+
+                  <g>
+                    <rect x="26" y="52" width="166" height="48" fill="rgba(0, 0, 0, 0.45)" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="26" y="52" width="166" height="48" fill="url(#solarCellGrid)" />
+                    <line x1="81" y1="52" x2="81" y2="100" stroke="currentColor" stroke-width="1.3" />
+                    <line x1="136" y1="52" x2="136" y2="100" stroke="currentColor" stroke-width="1.3" />
+                    <line x1="26" y1="76" x2="192" y2="76" stroke="currentColor" stroke-width="0.9" />
+                    <line x1="192" y1="68" x2="228" y2="68" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="192" y1="84" x2="228" y2="84" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="192" y1="68" x2="210" y2="84" stroke="currentColor" stroke-width="1" />
+                    <line x1="210" y1="68" x2="228" y2="84" stroke="currentColor" stroke-width="1" />
+                  </g>
+
+                  <g>
+                    <rect x="368" y="52" width="166" height="48" fill="rgba(0, 0, 0, 0.45)" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="368" y="52" width="166" height="48" fill="url(#solarCellGrid)" />
+                    <line x1="423" y1="52" x2="423" y2="100" stroke="currentColor" stroke-width="1.3" />
+                    <line x1="478" y1="52" x2="478" y2="100" stroke="currentColor" stroke-width="1.3" />
+                    <line x1="368" y1="76" x2="534" y2="76" stroke="currentColor" stroke-width="0.9" />
+                    <line x1="332" y1="68" x2="368" y2="68" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="332" y1="84" x2="368" y2="84" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="332" y1="68" x2="350" y2="84" stroke="currentColor" stroke-width="1" />
+                    <line x1="350" y1="68" x2="368" y2="84" stroke="currentColor" stroke-width="1" />
+                  </g>
+
+                  <g>
+                    <polygon points="238,40 322,40 332,48 228,48" fill="#060d09" stroke="currentColor" stroke-width="1.2" />
+                    <rect x="228" y="48" width="104" height="56" rx="3" fill="#040a07" stroke="currentColor" stroke-width="1.8" />
+                    <rect x="228" y="48" width="104" height="56" fill="url(#busMesh)" />
+                    <line x1="256" y1="48" x2="256" y2="104" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                    <line x1="304" y1="48" x2="304" y2="104" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                    <line x1="228" y1="76" x2="332" y2="76" stroke="currentColor" stroke-width="1" opacity="0.6" />
+
+                    <polygon points="234,56 250,53 250,67 234,64" fill="#020504" stroke="currentColor" stroke-width="1.2" />
+                    <line x1="318" y1="40" x2="318" y2="24" stroke="currentColor" stroke-width="1.3" />
+                    <circle cx="318" cy="22" r="2.2" fill="currentColor" />
+
+                    <circle cx="280" cy="76" r="15" fill="#020504" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="280" cy="76" r="9" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" />
+                    <circle cx="280" cy="76" r="3.5" fill="currentColor" />
+
+                    <path d="M 256 26 Q 280 41 304 26" fill="none" stroke="currentColor" stroke-width="2" />
+                    <line x1="280" y1="40" x2="280" y2="15" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="268" y1="31" x2="280" y2="17" stroke="currentColor" stroke-width="1" />
+                    <line x1="292" y1="31" x2="280" y2="17" stroke="currentColor" stroke-width="1" />
+                    <circle cx="280" cy="14" r="2.5" fill="currentColor" />
+                    <path d="M 269 9 Q 280 2 291 9" fill="none" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M 263 5 Q 280 -4 297 5" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+
+                    <polygon points="246,104 256,104 260,114 242,114" fill="#040a07" stroke="currentColor" stroke-width="1.2" />
+                    <polygon points="304,104 314,104 318,114 300,114" fill="#040a07" stroke="currentColor" stroke-width="1.2" />
+                  </g>
+
+                  <g stroke="currentColor" stroke-width="1.3" fill="none">
+                    <polyline points="218,38 218,30 226,30" />
+                    <polyline points="342,38 342,30 334,30" />
+                    <polyline points="218,110 218,118 226,118" />
+                    <polyline points="342,110 342,118 334,118" />
+                  </g>
+                  <text x="350" y="34" fill="currentColor" font-size="9" font-weight="700">INTEGRITY: 99.9%</text>
+                  <text x="112" y="44" fill="currentColor" font-size="8.5" font-weight="700">LINK-A</text>
+                  <text x="386" y="44" fill="currentColor" font-size="8.5" font-weight="700">LINK-B</text>
+                </svg>
+              </div>
+
+              <p class="hud-main-title glitch-title" id="hudMainTitle" data-text="OVERRIDING...">OVERRIDING...</p>
+              <p class="hud-sub-code flicker-text" id="hudSubCode" data-final="PROTOCOL SEC-CHECK // PACKET & LOG INTEGRITY">
+                PROTOCOL SEC-CHECK // PACKET &amp; LOG INTEGRITY
+              </p>
+
+              <div class="hud-meter-wrap">
+                <div class="hud-meter-label">
+                  <span id="hudMeterText">INJECTING PAYLOAD &gt;</span>
+                  <span class="hud-percent" id="hudPercent">0%</span>
+                </div>
+                <div class="tick-bar" id="tickBar" aria-hidden="true"></div>
+              </div>
+
+              <div class="hazard-stripe" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boot-col boot-modules">
+          <div>
+            <div class="col-caption">SUBSYSTEM STATUS</div>
+            <ul class="module-list" aria-hidden="true">
+              <li><span>01 PACKET CHECK</span><span class="mod-on">ACTIVE</span></li>
+              <li><span>02 LOG FILTER</span><span class="mod-on">LOCKED</span></li>
+              <li><span>03 ACCESS GUARD</span><span class="mod-on">ENFORCED</span></li>
+              <li><span>04 PII MASK</span><span class="mod-on">0 LEAKS</span></li>
+            </ul>
+          </div>
+
+          <div class="kinetic-block" aria-hidden="true">
+            <p><span class="hl-red">CHECK</span>*<span class="hl-green">VERIFY</span>*<span class="hl-white">READY</span></p>
+            <p><span class="hl-amber">SIG-RULE</span> MATCH <span class="hl-white">OK</span>*</p>
+            <p><span class="hl-green">0 LEAKS</span>* <span class="hl-red">OPSEC_ON</span></p>
+            <p>LOAD <span class="hl-amber">PROOF</span> LOGS <span class="hl-green">NOW</span> *</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="boot-bottombar">
+        <span class="boot-hw">MODE: PRACTICE-LAB &nbsp; CHECK: HMAC-SHA256 &nbsp; SCOPE: SEC-ENG &nbsp; BUFFER [ ||| ]</span>
+        <button type="button" class="skip-boot-btn" id="skipBootBtn">
+          [ ENTER PORTFOLIO / SKIP ↵ ]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN PORTFOLIO ================= -->
+  <div class="site-shell" id="siteShell">
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a class="brand" href="#hero">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-title">SECURITY ENGINEER PORTFOLIO</span>
+          </a>
+          <span class="live-status-pill" aria-hidden="true">
+            <span class="pulse-led"></span>
+            <span>OPSEC: 0 LEAKS</span>
+          </span>
+        </div>
+
+        <nav class="header-sections" aria-label="포트폴리오 섹션 이동">
+          <a class="section-link" href="#domain" data-i18n="nav_domain">관심 영역</a>
+          <a class="section-link" href="#metrics" data-i18n="nav_metrics">검증 근거</a>
+          <a class="section-link" href="#cases" data-i18n="nav_cases">실습 사례</a>
+          <a class="section-link" href="#opsec" data-i18n="nav_opsec">공개 원칙</a>
+        </nav>
+
+        <div class="header-utils" aria-label="외부 링크 및 화면 제어">
+          <a class="text-link" href="https://github.com/yujinkkkkkkk" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <button type="button" class="btn-util-pill" id="themeToggleBtn" aria-pressed="false" title="낮모드 / 야간모드 전환">
+            ☀ 낮모드
+          </button>
+          <button type="button" class="btn-util-pill" id="langToggleBtn" aria-pressed="false" title="한국어 / 영문 전환">
+            🌐 EN
+          </button>
+          <button type="button" class="btn-neon-sm" id="replayBootBtn" data-i18n="btn_replay">
+            ↻ 인트로 다시보기
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. 히어로 섹션 (야간모드: 밤의 지구 야경 + 위성 / 낮모드: 밝은 낮 지구 + 위성) -->
+    <section class="hero-fullscreen" id="hero" aria-label="소개, 주요 활동 및 근거 요약">
+      <img
+        class="hero-bg-img"
+        id="heroBgImg"
+        src="https://github.com/yujinkkkkkkk/security/blob/main/hero-night.jpg?raw=true"
+        alt="궤도상 인공위성과 지구 전경"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-hud-grid" aria-hidden="true"></div>
+      <div class="hero-glitch-flash" id="heroGlitchFlash" aria-hidden="true"></div>
+
+      <div class="hero-content-wrap">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">NETWORK · INFORMATION · AEROSPACE &amp; DEFENSE SECURITY</p>
+          <h1 id="heroHeadline">
+            더 큰 <span class="glitch-word" id="heroAttackWord" data-text="공격">공격</span>엔 더 큰 <span class="neon-sparkle-word" id="heroDefenseWord">방어</span>를,<br />
+            <span class="glitch-word" id="heroVulnWord" data-text="취약점">취약점</span>을 가장 강력한 강점으로 바꿀 <strong class="neon-sparkle-word hero-name" id="heroNameWord">강유진</strong>입니다
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            보안 기초 역량을 바탕으로 보안 엔지니어를 준비하고 있으며, 정보통신보안과 함께
+            항공우주·방산 분야에도 관심을 넓혀가며 실습과 검증 기록을 쌓고 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-bottom-strip">
+        <div class="hero-strip-inner">
+          <div class="strip-grid">
+            <div class="strip-item">
+              <span class="strip-code" data-i18n="strip1_code">활동 01 // 패킷 무결성 검증</span>
+              <span class="strip-text" data-i18n="strip1_text">재전송·변조 패킷 테스트 · 차단율 100% (6건 → 0건)</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-code" data-i18n="strip2_code">활동 02 // 로그 탐지 정리</span>
+              <span class="strip-text" data-i18n="strip2_text">수신 로그 분류 규칙화 · 점검 시간 60분 → 5분</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-code" data-i18n="strip3_code">활동 03 // 권한·절차 체계화</span>
+              <span class="strip-text" data-i18n="strip3_text">최소 권한(PoLP) 분리 실습 · 운영 문의 14건 → 2건</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container compact-viewport-main" id="mainContent">
+      <!-- 2. 관심 영역 섹션 -->
+      <section class="infra-section reveal" id="domain" aria-label="관심 보안 영역">
+        <div class="section-header-compact">
+          <p class="section-eyebrow">01 // INTEREST &amp; FOUNDATION</p>
+          <h2 data-i18n="domain_title">기초를 다지며 넓혀가는 통신·시스템 보안 관심 영역</h2>
+        </div>
+
+        <div class="infra-grid">
+          <figure class="infra-card reveal">
+            <div class="infra-img-wrap">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/SGANT_Ku-band_antennas_on_ISS_(ISS050-E-000940).jpg?width=900"
+                alt="궤도 통신 안테나 구조 참고 이미지"
+                onerror="this.style.display='none'"
+              />
+              <span class="infra-badge">PROTOCOL &amp; INTEGRITY</span>
+            </div>
+            <figcaption>
+              <strong data-i18n="infra1_title">네트워크·통신 패킷 무결성 검증</strong>
+              <span data-i18n="infra1_desc">시퀀스 검증과 HMAC 확인으로 재전송·변조 트래픽을 걸러내는 기초 실습</span>
+            </figcaption>
+          </figure>
+
+          <figure class="infra-card reveal">
+            <div class="infra-img-wrap">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/PIA25136.jpg?width=900"
+                alt="지상 수신 안테나 인프라 참고 이미지"
+                onerror="this.style.display='none'"
+              />
+              <span class="infra-badge">LOG &amp; ACCESS CONTROL</span>
+            </div>
+            <figcaption>
+              <strong data-i18n="infra2_title">로그 분석 체계화 및 최소 권한 설계</strong>
+              <span data-i18n="infra2_desc">반복 로그에서 이상 징후를 추려내고 권한·절차를 단계별로 나누는 연습</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3. 핵심 성과 요약 지표 섹션 -->
+      <section class="metrics-section reveal" id="metrics" aria-label="실습 검증 근거 지표">
+        <div class="metric-item">
+          <div class="metric-top-row">
+            <span class="metric-tag">INTEGRITY</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
+          <span class="metric-num">100%</span>
+          <span class="metric-label" data-i18n="metric1_label">모의 재전송·변조 패킷 차단 (6건 → 0건)</span>
+          <div class="metric-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-top-row">
+            <span class="metric-tag">DETECTION</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
+          <span class="metric-num">-92%</span>
+          <span class="metric-label" data-i18n="metric2_label">수신 로그 점검 시간 단축 (60분 → 5분 이내)</span>
+          <div class="metric-bar" aria-hidden="true"><span style="width: 92%"></span></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-top-row">
+            <span class="metric-tag">ACCESS</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
+          <span class="metric-num">-85%</span>
+          <span class="metric-label" data-i18n="metric3_label">권한·절차 문의 감소 (주간 14건 → 2건)</span>
+          <div class="metric-bar" aria-hidden="true"><span style="width: 85%"></span></div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-top-row">
+            <span class="metric-tag">EVIDENCE</span>
+            <span class="metric-dot" aria-hidden="true"></span>
+          </div>
+          <span class="metric-num">3 CASES</span>
+          <span class="metric-label" data-i18n="metric4_label">상황·행동·결과 및 검증 로그 기록 보유</span>
+          <div class="metric-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+        </div>
+      </section>
+
+      <!-- 4. 검증 사례 섹션 -->
+      <section class="cases-section reveal" id="cases" aria-label="실습 및 문제 해결 사례 3건">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">02 // PRACTICE &amp; VERIFICATION</p>
+            <h2 data-i18n="cases_title">장점과 기초 역량을 검증한 실습 사례</h2>
+          </div>
+          <button type="button" class="btn-outline" id="toggleAllBtn" aria-expanded="false">
+            전체 검증 로그 펼치기
+          </button>
+        </div>
+
+        <div class="case-list">
+          <!-- CASE 01 -->
+          <article class="case-card reveal">
+            <div class="case-top">
+              <span class="case-num" data-i18n="c1_num">CASE 01 // 집요함 · 문제해결력</span>
+              <span class="case-badge" data-i18n="c1_badge">변조·재전송 통과 0건</span>
+            </div>
+
+            <h3 data-i18n="c1_title">패킷 시퀀스·무결성 검증 로직 구현 및 재전송 차단 테스트</h3>
+
+            <dl class="sar-grid">
+              <div class="sar-block">
+                <dt data-i18n="sar_s">상황 (Situation)</dt>
+                <dd data-i18n="c1_s">모의 제어 프로토콜 실습 환경에서 시퀀스 번호 검증이 빠져 재전송 위험 6건이 재현되었습니다.</dd>
+              </div>
+              <div class="sar-block">
+                <dt data-i18n="sar_a">행동 (Action)</dt>
+                <dd data-i18n="c1_a">증가 카운터와 메시지 인증 코드(HMAC)를 적용해 중복·변조 패킷을 즉시 폐기하도록 코드를 수정했습니다.</dd>
+              </div>
+              <div class="sar-block">
+                <dt data-i18n="sar_r">결과 (Result)</dt>
+                <dd data-i18n-html="c1_r"><strong>재전송·변조 테스트 20회 중 비정상 패킷 6종을 전량 차단</strong>하고 정상 처리 흐름을 유지했습니다.</dd>
+              </div>
+            </dl>
+
+            <div class="case-bottom">
+              <div class="proof-summary">
+                <span class="proof-tag" data-i18n="proof_tag">근거</span>
+                <span data-i18n="c1_proof">비인가 명령 패킷 6건 → 0건 (차단율 100%)</span>
+              </div>
+              <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-1">
+                상세 검증 로그 보기
+              </button>
+            </div>
+
+            <p class="verify-log" id="log-1" hidden data-i18n="c1_log">
+              동일 시퀀스 재전송 및 페이로드 1비트 변조 테스트 20회 수행 결과, 무결성 검증 단계에서 전량 DROP 처리됨을 확인했습니다.
+            </p>
+          </article>
+
+          <!-- CASE 02 -->
+          <article class="case-card reveal">
+            <div class="case-top">
+              <span class="case-num" data-i18n="c2_num">CASE 02 // 체계화 · 침착함</span>
+              <span class="case-badge" data-i18n="c2_badge">점검 시간 92% 단축</span>
+            </div>
+
+            <h3 data-i18n="c2_title">대량 수신 로그 분류 규칙화로 이상 징후 점검 시간 단축</h3>
+
+            <dl class="sar-grid">
+              <div class="sar-block">
+                <dt data-i18n="sar_s">상황 (Situation)</dt>
+                <dd data-i18n="c2_s">실습마다 500여 줄씩 쌓이는 로그를 눈으로 일일이 훑느라 이상 징후 파악에 시간이 오래 걸렸습니다.</dd>
+              </div>
+              <div class="sar-block">
+                <dt data-i18n="sar_a">행동 (Action)</dt>
+                <dd data-i18n="c2_a">체크섬 오류, 비인가 발신지, 반복 실패 기준을 분류 규칙과 표로 정리해 핵심 이벤트만 먼저 보게 했습니다.</dd>
+              </div>
+              <div class="sar-block">
+                <dt data-i18n="sar_r">결과 (Result)</dt>
+                <dd data-i18n-html="c2_r"><strong>한 회차 로그 점검 시간을 60분에서 5분 이내로 줄이고</strong> 탐지 누락 없이 기록을 남겼습니다.</dd>
+              </div>
+            </dl>
+
+            <div class="case-bottom">
+              <div class="proof-summary">
+                <span class="proof-tag" data-i18n="proof_tag">근거</span>
+                <span data-i18n="c2_proof">로그 점검 시간 60분 → 5분 이내 단축</span>
+              </div>
+              <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-2">
+                상세 검증 로그 보기
+              </button>
+            </div>
+
+            <p class="verify-log" id="log-2" hidden data-i18n="c2_log">
+              비정상 헤더 및 반복 인증 실패 5회 이상 항목을 우선 추출하도록 규칙을 적용해 6주간 점검 기준을 일정하게 유지했습니다.
+            </p>
+          </article>
+
+          <!-- CASE 03 -->
+          <article class="case-card reveal">
+            <div class="case-top">
+              <span class="case-num" data-i18n="c3_num">CASE 03 // 소통 · 유연함+뚝심</span>
+              <span class="case-badge" data-i18n="c3_badge">문의 85% 감소</span>
+            </div>
+
+            <h3 data-i18n="c3_title">최소 권한(PoLP) 3단계 분리 및 절차 안내 정리</h3>
+
+            <dl class="sar-grid">
+              <div class="sar-block">
+                <dt data-i18n="sar_s">상황 (Situation)</dt>
+                <dd data-i18n="c3_s">모의 환경에서 조회·실행·설정 권한이 섞여 있어 실수나 절차 문의가 반복되었습니다.</dd>
+              </div>
+              <div class="sar-block">
+                <dt data-i18n="sar_a">행동 (Action)</dt>
+                <dd data-i18n="c3_a">역할을 3단계로 나누고 팀원 피드백을 반영해 단계별 확인 기준과 키 갱신 순서를 문서화했습니다.</dd>
+              </div>
+              <div class="sar-block">
+                <dt data-i18n="sar_r">결과 (Result)</dt>
+                <dd data-i18n-html="c3_r"><strong>주간 권한·절차 문의가 14건에서 2건으로 줄고</strong> 작업 순서 혼선을 크게 낮췄습니다.</dd>
+              </div>
+            </dl>
+
+            <div class="case-bottom">
+              <div class="proof-summary">
+                <span class="proof-tag" data-i18n="proof_tag">근거</span>
+                <span data-i18n="c3_proof">주간 권한·절차 문의 14건 → 2건 감소</span>
+              </div>
+              <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-3">
+                상세 검증 로그 보기
+              </button>
+            </div>
+
+            <p class="verify-log" id="log-3" hidden data-i18n="c3_log">
+              권한 단계 분리와 키보드 초점 이동·명도 대비 기준을 함께 적용해 화면 조작과 절차 확인을 단순화했습니다.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. 대상·목적 및 보안 공개 원칙 푸터 -->
+      <footer class="site-footer reveal" id="opsec">
+        <div class="footer-row">
+          <span class="footer-label" data-i18n="opsec_label">03 // 대상·목적 및 공개 원칙 (OPSEC)</span>
+          <p data-i18n-html="opsec_body">
+            <strong>대상 및 목적:</strong> 보안 엔지니어 채용 담당자 및 평가자에게 기초 역량과 문제 해결 검증 과정을 투명하게 전달하기 위해 제작했습니다. &nbsp;·&nbsp;
+            <strong>공개:</strong> 성명(강유진), 보안 엔지니어 준비 방향 및 관심 영역, 실습 사례 3건, 정량 검증 근거 &nbsp;·&nbsp;
+            <strong>비공개:</strong> 개인 연락처, 소속 기관명, 내부 계정·비밀키·실운영 좌표
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
