@@ -192,9 +192,10 @@
         </div>
 
         <nav class="header-sections" aria-label="포트폴리오 섹션 이동">
-          <a class="section-link" href="#domain" data-i18n="nav_domain">관심 영역</a>
-          <a class="section-link" href="#metrics" data-i18n="nav_metrics">검증 근거</a>
-          <a class="section-link" href="#cases" data-i18n="nav_cases">실습 사례</a>
+          <a class="section-link" href="#domain" data-i18n="nav_domain">관심분야</a>
+          <a class="section-link" href="#hobby" data-i18n="nav_hobby">취미</a>
+          <a class="section-link" href="#practice" data-i18n="nav_practice">보안 실습</a>
+          <a class="section-link" href="#strengths" data-i18n="nav_strengths">장점·강점</a>
           <a class="section-link" href="#opsec" data-i18n="nav_opsec">공개 원칙</a>
         </nav>
 
@@ -213,7 +214,7 @@
     </header>
 
     <!-- 1. 히어로 섹션 -->
-    <section class="hero-fullscreen" id="hero" aria-label="소개, 주요 활동 및 근거 요약">
+    <section class="hero-fullscreen" id="hero" aria-label="소개 및 보유 자격증">
       <img
         class="hero-bg-img"
         id="heroBgImg"
@@ -225,15 +226,39 @@
 
       <div class="hero-content-wrap">
         <div class="hero-copy">
-          <p class="hero-eyebrow">NETWORK · INFORMATION · AEROSPACE &amp; DEFENSE SECURITY</p>
+          <p class="hero-eyebrow">SECURITY SOLUTIONS · PENETRATION TESTING &amp; VULNERABILITY ANALYSIS · AEROSPACE</p>
           <h1 id="heroHeadline">
             더 큰 <span class="glitch-word" id="heroAttackWord" data-text="공격">공격</span>엔 더 큰 <span class="neon-sparkle-word" id="heroDefenseWord">방어</span>를,<br />
             <span class="glitch-word" id="heroVulnWord" data-text="취약점">취약점</span>을 가장 강력한 강점으로 바꿀 <strong class="neon-sparkle-word hero-name" id="heroNameWord">강유진</strong>입니다
           </h1>
           <p class="hero-lead" data-i18n="hero_lead">
             보안 기초 역량을 바탕으로 보안 엔지니어를 준비하고 있으며, 정보통신보안과 함께
-            항공우주·방산 분야에도 관심을 넓혀가며 실습과 검증 기록을 쌓고 있습니다.
+            우주방산 분야에도 관심을 넓혀가며 실습과 검증 기록을 쌓고 있습니다.
           </p>
+
+          <!-- 보유 자격증 반짝반짝 카드 4개 -->
+          <div class="cert-card-row" aria-label="보유 자격증 및 면허">
+            <div class="cert-sparkle-card">
+              <span class="cert-dot" aria-hidden="true"></span>
+              <span class="cert-code">CERT // 01</span>
+              <strong data-i18n="cert_1">네트워크관리사 2급</strong>
+            </div>
+            <div class="cert-sparkle-card">
+              <span class="cert-dot" aria-hidden="true"></span>
+              <span class="cert-code">CERT // 02</span>
+              <strong data-i18n="cert_2">리눅스 마스터 2급</strong>
+            </div>
+            <div class="cert-sparkle-card">
+              <span class="cert-dot" aria-hidden="true"></span>
+              <span class="cert-code">CERT // 03</span>
+              <strong data-i18n="cert_3">SQLD</strong>
+            </div>
+            <div class="cert-sparkle-card">
+              <span class="cert-dot" aria-hidden="true"></span>
+              <span class="cert-code">LICENSE // 04</span>
+              <strong data-i18n="cert_4">운전면허</strong>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -241,243 +266,355 @@
         <div class="hero-strip-inner">
           <div class="strip-grid">
             <div class="strip-item">
-              <span class="strip-code" data-i18n="strip1_code">활동 01 // 패킷 무결성 검증</span>
-              <span class="strip-text" data-i18n="strip1_text">재전송·변조 패킷 테스트 · 차단율 100% (6건 → 0건)</span>
+              <span class="strip-code" data-i18n="strip1_code">관심분야 // 3 CORE DOMAINS</span>
+              <span class="strip-text" data-i18n="strip1_text">보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산</span>
             </div>
             <div class="strip-item">
-              <span class="strip-code" data-i18n="strip2_code">활동 02 // 로그 탐지 정리</span>
-              <span class="strip-text" data-i18n="strip2_text">수신 로그 분류 규칙화 · 점검 시간 60분 → 5분</span>
+              <span class="strip-code" data-i18n="strip2_code">보안 실습 // LAB &amp; VERIFICATION</span>
+              <span class="strip-text" data-i18n="strip2_text">C·OpenSSL 암호/복구 VM 검증 · Packet Tracer VLAN·ACL 실습</span>
             </div>
             <div class="strip-item">
-              <span class="strip-code" data-i18n="strip3_code">활동 03 // 권한·절차 체계화</span>
-              <span class="strip-text" data-i18n="strip3_text">최소 권한(PoLP) 분리 실습 · 운영 문의 14건 → 2건</span>
+              <span class="strip-code" data-i18n="strip3_code">강점 · 취미 // PERSISTENCE &amp; LOGIC</span>
+              <span class="strip-text" data-i18n="strip3_text">집요함·침착함·협동심 · 퍼즐 · 루미큐브 · 별관측 동아리</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <main class="container compact-viewport-main" id="mainContent">
-      <!-- 2. 관심 영역 섹션 -->
-      <section class="infra-section reveal" id="domain" aria-label="관심 보안 영역">
+    <main class="container" id="mainContent">
+      <!-- 01. 관심분야 (픽토그램 3개) -->
+      <section class="section-block reveal" id="domain" aria-label="관심분야 3가지">
         <div class="section-header-compact">
-          <p class="section-eyebrow">01 // INTEREST &amp; FOUNDATION</p>
-          <h2 data-i18n="domain_title">기초를 다지며 넓혀가는 통신·시스템 보안 관심 영역</h2>
+          <p class="section-eyebrow">01 // INTEREST FIELDS · PICTOGRAMS</p>
+          <h2 data-i18n="domain_title">관심분야: 보안 솔루션 · 모의해킹 및 취약점 분석 · 우주방산</h2>
         </div>
 
-        <div class="infra-grid">
-          <figure class="infra-card reveal">
-            <div class="infra-img-wrap">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/SGANT_Ku-band_antennas_on_ISS_(ISS050-E-000940).jpg?width=900"
-                alt="궤도 통신 안테나 구조 참고 이미지"
-                onerror="this.style.display='none'"
-              />
-              <span class="infra-badge">PROTOCOL &amp; INTEGRITY</span>
+        <div class="pictogram-grid-3">
+          <!-- 픽토그램 1: 보안 솔루션 엔지니어 -->
+          <article class="picto-card">
+            <div class="picto-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 120 72" width="108" height="64">
+                <path d="M26 14 L44 20 V36 C44 47 36 55 26 59 C16 55 8 47 8 36 V20 Z" fill="rgba(0,229,255,0.12)" stroke="#00e5ff" stroke-width="2" />
+                <circle cx="26" cy="36" r="5" fill="#00ff88" />
+                <line x1="26" y1="24" x2="26" y2="31" stroke="#00e5ff" stroke-width="1.6" />
+                <line x1="26" y1="41" x2="26" y2="48" stroke="#00e5ff" stroke-width="1.6" />
+                <line x1="15" y1="36" x2="21" y2="36" stroke="#00e5ff" stroke-width="1.6" />
+                <line x1="31" y1="36" x2="37" y2="36" stroke="#00e5ff" stroke-width="1.6" />
+                <line x1="48" y1="36" x2="64" y2="36" stroke="#00ff88" stroke-width="1.6" stroke-dasharray="3 2" />
+                <rect x="68" y="18" width="42" height="28" rx="3" fill="rgba(0,255,136,0.08)" stroke="#00ff88" stroke-width="1.8" />
+                <polyline points="74,36 82,29 90,34 102,24" fill="none" stroke="#00ff88" stroke-width="2" />
+                <line x1="82" y1="52" x2="96" y2="52" stroke="#00e5ff" stroke-width="2" />
+              </svg>
             </div>
-            <figcaption>
-              <strong data-i18n="infra1_title">네트워크·통신 패킷 무결성 검증</strong>
-              <span data-i18n="infra1_desc">시퀀스 검증과 HMAC 확인으로 재전송·변조 트래픽을 걸러내는 기초 실습</span>
-            </figcaption>
-          </figure>
+            <div class="picto-body">
+              <span class="picto-tag">FIELD 01 // SOLUTION</span>
+              <h3 data-i18n="f1_title">보안 솔루션 엔지니어</h3>
+              <p data-i18n="f1_desc">네트워크·시스템 보호 체계 구축, 탐지 정책 운영 및 장애·보안 이슈 해결</p>
+            </div>
+          </article>
 
-          <figure class="infra-card reveal">
-            <div class="infra-img-wrap">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/PIA25136.jpg?width=900"
-                alt="지상 수신 안테나 인프라 참고 이미지"
-                onerror="this.style.display='none'"
-              />
-              <span class="infra-badge">LOG &amp; ACCESS CONTROL</span>
+          <!-- 픽토그램 2: 모의해킹 및 취약점 분석 및 진단 -->
+          <article class="picto-card">
+            <div class="picto-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 120 72" width="108" height="64">
+                <circle cx="30" cy="36" r="19" fill="none" stroke="#ff2e4c" stroke-width="2" />
+                <circle cx="30" cy="36" r="11" fill="none" stroke="#ff2e4c" stroke-width="1.5" />
+                <circle cx="30" cy="36" r="3.5" fill="#ff2e4c" />
+                <line x1="30" y1="12" x2="30" y2="60" stroke="#ff2e4c" stroke-width="1.4" />
+                <line x1="6" y1="36" x2="54" y2="36" stroke="#ff2e4c" stroke-width="1.4" />
+                <line x1="56" y1="36" x2="70" y2="36" stroke="#00e5ff" stroke-width="1.6" stroke-dasharray="3 2" />
+                <rect x="72" y="16" width="38" height="32" rx="3" fill="rgba(0,229,255,0.08)" stroke="#00e5ff" stroke-width="1.6" />
+                <circle cx="91" cy="32" r="10" fill="rgba(0,255,136,0.14)" stroke="#00ff88" stroke-width="2" />
+                <line x1="98" y1="39" x2="108" y2="51" stroke="#00ff88" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="91" cy="32" r="3" fill="#ff2e4c" />
+              </svg>
             </div>
-            <figcaption>
-              <strong data-i18n="infra2_title">로그 분석 체계화 및 최소 권한 설계</strong>
-              <span data-i18n="infra2_desc">반복 로그에서 이상 징후를 추려내고 권한·절차를 단계별로 나누는 연습</span>
-            </figcaption>
-          </figure>
+            <div class="picto-body">
+              <span class="picto-tag">FIELD 02 // PENTEST &amp; AUDIT</span>
+              <h3 data-i18n="f2_title">모의해킹 및 취약점 분석 및 진단</h3>
+              <p data-i18n="f2_desc">공격 시나리오 기반 취약점 재현, 원인 분석 및 보완 대책 검증</p>
+            </div>
+          </article>
+
+          <!-- 픽토그램 3: 우주방산 -->
+          <article class="picto-card">
+            <div class="picto-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 120 72" width="108" height="64">
+                <path d="M22 58 Q60 36 98 58" fill="none" stroke="#00e5ff" stroke-width="1.8" />
+                <rect x="52" y="20" width="16" height="12" rx="2" fill="rgba(0,255,136,0.18)" stroke="#00ff88" stroke-width="1.8" />
+                <rect x="28" y="22" width="20" height="8" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.5" />
+                <rect x="72" y="22" width="20" height="8" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.5" />
+                <path d="M54 32 Q60 39 66 32" fill="none" stroke="#00ff88" stroke-width="1.8" />
+                <path d="M51 39 Q60 45 69 39" fill="none" stroke="#00ff88" stroke-width="1.4" stroke-dasharray="2 2" />
+                <path d="M88 14 L102 18 V28 C102 35 96 40 88 43 C80 40 74 35 74 28 V18 Z" fill="rgba(0,255,136,0.12)" stroke="#00ff88" stroke-width="1.5" opacity="0.85" />
+              </svg>
+            </div>
+            <div class="picto-body">
+              <span class="picto-tag">FIELD 03 // AEROSPACE &amp; DEFENSE</span>
+              <h3 data-i18n="f3_title">우주방산</h3>
+              <p data-i18n="f3_desc">위성·항공 통신 링크 보호 및 국방·우주 기반시설 보안 아키텍처</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- 3. 핵심 성과 요약 지표 섹션 -->
-      <section class="metrics-section reveal" id="metrics" aria-label="실습 검증 근거 지표">
-        <div class="metric-item">
-          <div class="metric-top-row">
-            <span class="metric-tag">INTEGRITY</span>
-            <span class="metric-dot" aria-hidden="true"></span>
-          </div>
-          <span class="metric-num">100%</span>
-          <span class="metric-label" data-i18n="metric1_label">모의 재전송·변조 패킷 차단 (6건 → 0건)</span>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+      <!-- 02. 취미 (퍼즐 맞추기, 루미큐브 사진 1개, 별관측 동아리 사진 1개) -->
+      <section class="section-block reveal" id="hobby" aria-label="취미 및 동아리 활동">
+        <div class="section-header-compact">
+          <p class="section-eyebrow">02 // HOBBIES &amp; CLUB</p>
+          <h2 data-i18n="hobby_title">취미: 퍼즐 맞추기 · 루미큐브 · 별관측(동아리)</h2>
         </div>
-        <div class="metric-item">
-          <div class="metric-top-row">
-            <span class="metric-tag">DETECTION</span>
-            <span class="metric-dot" aria-hidden="true"></span>
-          </div>
-          <span class="metric-num">-92%</span>
-          <span class="metric-label" data-i18n="metric2_label">수신 로그 점검 시간 단축 (60분 → 5분 이내)</span>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 92%"></span></div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-top-row">
-            <span class="metric-tag">ACCESS</span>
-            <span class="metric-dot" aria-hidden="true"></span>
-          </div>
-          <span class="metric-num">-85%</span>
-          <span class="metric-label" data-i18n="metric3_label">권한·절차 문의 감소 (주간 14건 → 2건)</span>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 85%"></span></div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-top-row">
-            <span class="metric-tag">EVIDENCE</span>
-            <span class="metric-dot" aria-hidden="true"></span>
-          </div>
-          <span class="metric-num">3 CASES</span>
-          <span class="metric-label" data-i18n="metric4_label">상황·행동·결과 및 검증 로그 기록 보유</span>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 100%"></span></div>
+
+        <div class="hobby-grid-3">
+          <!-- 취미 1: 퍼즐 맞추기 -->
+          <article class="hobby-card hobby-card-text">
+            <div class="hobby-icon-badge" aria-hidden="true">🧩 PUZZLE</div>
+            <h3 data-i18n="h1_title">퍼즐 맞추기</h3>
+            <p data-i18n="h1_desc">수많은 조각 속에서 색상·윤곽 단서를 분류해 전체 그림을 완성하며 집중력과 끈기를 기릅니다.</p>
+          </article>
+
+          <!-- 취미 2: 루미큐브 (사진 1개) -->
+          <article class="hobby-card hobby-card-media">
+            <div class="media-slot">
+              <img
+                src="https://github.com/yujinkkkkkkk/security/blob/main/rummikub.jpg?raw=true"
+                alt="루미큐브 보드게임 사진"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback" style="display: none;">
+                <span>[ 루미큐브 사진 1장 ]</span>
+                <small>rummikub.jpg</small>
+              </div>
+              <span class="media-badge">🎲 RUMMIKUB</span>
+            </div>
+            <div class="hobby-media-body">
+              <h3 data-i18n="h2_title">루미큐브</h3>
+              <p data-i18n="h2_desc">숫자·색상 조합을 빠르게 재배열해 최적의 수를 찾아내는 논리적 패턴 사고를 즐깁니다.</p>
+            </div>
+          </article>
+
+          <!-- 취미 3: 별관측 동아리 (사진 1개) -->
+          <article class="hobby-card hobby-card-media">
+            <div class="media-slot">
+              <img
+                src="https://github.com/yujinkkkkkkk/security/blob/main/stargazing.jpg?raw=true"
+                alt="별관측 동아리 활동 사진"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback" style="display: none;">
+                <span>[ 별관측 동아리 사진 1장 ]</span>
+                <small>stargazing.jpg</small>
+              </div>
+              <span class="media-badge">🔭 ASTRONOMY CLUB</span>
+            </div>
+            <div class="hobby-media-body">
+              <h3 data-i18n="h3_title">별관측 (동아리)</h3>
+              <p data-i18n="h3_desc">밤하늘의 천체와 궤도를 직접 관측하며 우주방산 분야에 대한 관심과 탐구심을 넓히고 있습니다.</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- 4. 검증 사례 섹션 -->
-      <section class="cases-section reveal" id="cases" aria-label="실습 및 문제 해결 사례 3건">
+      <!-- 03. 보안관련 실습 2개 (각 사진 1개씩 포함) -->
+      <section class="section-block reveal" id="practice" aria-label="보안 관련 실습 2건">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">02 // PRACTICE &amp; VERIFICATION</p>
-            <h2 data-i18n="cases_title">장점과 기초 역량을 검증한 실습 사례</h2>
+            <p class="section-eyebrow">03 // SECURITY LAB &amp; VERIFICATION</p>
+            <h2 data-i18n="practice_title">보안 관련 실습 및 검증 기록</h2>
           </div>
           <button type="button" class="btn-outline" id="toggleAllBtn" aria-expanded="false">
             전체 검증 로그 펼치기
           </button>
         </div>
 
-        <div class="case-list">
-          <!-- CASE 01 -->
-          <article class="case-card reveal">
-            <div class="case-top">
-              <span class="case-num" data-i18n="c1_num">CASE 01 // 집요함 · 문제해결력</span>
-              <span class="case-badge" data-i18n="c1_badge">변조·재전송 통과 0건</span>
+        <div class="practice-grid-2">
+          <!-- 실습 1: 랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습 + 코드 사진 1개 -->
+          <article class="practice-card">
+            <div class="practice-media-col">
+              <img
+                src="https://github.com/yujinkkkkkkk/security/blob/main/lab-crypto-code.jpg?raw=true"
+                alt="C 및 OpenSSL 기반 암호·복호화 실습 코드 화면"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback" style="display: none;">
+                <span>[ 코드 사진 1장 ]</span>
+                <small>lab-crypto-code.jpg</small>
+              </div>
+              <span class="media-badge">C · OpenSSL · pthread</span>
             </div>
 
-            <h3 data-i18n="c1_title">패킷 시퀀스·무결성 검증 로직 구현 및 재전송 차단 테스트</h3>
+            <div class="practice-content-col">
+              <div class="case-top">
+                <span class="case-num">LAB 01 // CRYPTO &amp; VM RECOVERY</span>
+                <span class="case-badge">VM 스냅샷 검증 완료</span>
+              </div>
+              <h3 data-i18n="p1_title">랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습</h3>
+              <p class="practice-desc" data-i18n="p1_desc">
+                대학 가상환경에서 C와 OpenSSL(<code>-lcrypto</code>, <code>-lssl</code>), 스레드(<code>-pthread</code>) 기반으로
+                <code>dkuware</code> 암호화·복호화 실습 코드를 직접 구현하고 동작을 검증하며 암호화·파일 처리 메커니즘 이해,
+                안전한 격리 환경(VM) 검증, 방어 관점의 탐지·복구 흐름을 파악했습니다.
+              </p>
 
-            <dl class="sar-grid">
-              <div class="sar-block">
-                <dt data-i18n="sar_s">상황 (Situation)</dt>
-                <dd data-i18n="c1_s">모의 제어 프로토콜 실습 환경에서 시퀀스 번호 검증이 빠져 재전송 위험 6건이 재현되었습니다.</dd>
+              <div class="case-bottom">
+                <div class="proof-summary">
+                  <span class="proof-tag" data-i18n="proof_tag">검증</span>
+                  <span data-i18n="p1_proof">VM 스냅샷 암호·복호화 및 원복 검증 완료</span>
+                </div>
+                <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-p1">
+                  상세 검증 로그 보기
+                </button>
               </div>
-              <div class="sar-block">
-                <dt data-i18n="sar_a">행동 (Action)</dt>
-                <dd data-i18n="c1_a">증가 카운터와 메시지 인증 코드(HMAC)를 적용해 중복·변조 패킷을 즉시 폐기하도록 코드를 수정했습니다.</dd>
-              </div>
-              <div class="sar-block">
-                <dt data-i18n="sar_r">결과 (Result)</dt>
-                <dd data-i18n-html="c1_r"><strong>재전송·변조 테스트 20회 중 비정상 패킷 6종을 전량 차단</strong>하고 정상 처리 흐름을 유지했습니다.</dd>
-              </div>
-            </dl>
 
-            <div class="case-bottom">
-              <div class="proof-summary">
-                <span class="proof-tag" data-i18n="proof_tag">근거</span>
-                <span data-i18n="c1_proof">비인가 명령 패킷 6건 → 0건 (차단율 100%)</span>
-              </div>
-              <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-1">
-                상세 검증 로그 보기
-              </button>
+              <p class="verify-log" id="log-p1" hidden data-i18n="p1_log">
+                격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.
+              </p>
             </div>
-
-            <p class="verify-log" id="log-1" hidden data-i18n="c1_log">
-              동일 시퀀스 재전송 및 페이로드 1비트 변조 테스트 20회 수행 결과, 무결성 검증 단계에서 전량 DROP 처리됨을 확인했습니다.
-            </p>
           </article>
 
-          <!-- CASE 02 -->
-          <article class="case-card reveal">
-            <div class="case-top">
-              <span class="case-num" data-i18n="c2_num">CASE 02 // 체계화 · 침착함</span>
-              <span class="case-badge" data-i18n="c2_badge">점검 시간 92% 단축</span>
+          <!-- 실습 2: Cisco Packet Tracer 기반 계층 통신·라우팅·접근제어 검증 실습 + 시스코 실습 사진 1개 -->
+          <article class="practice-card">
+            <div class="practice-media-col">
+              <img
+                src="https://github.com/yujinkkkkkkk/security/blob/main/lab-packet-tracer.jpg?raw=true"
+                alt="Cisco Packet Tracer 네트워크 토폴로지 및 ACL 실습 화면"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback" style="display: none;">
+                <span>[ 시스코 실습 사진 1장 ]</span>
+                <small>lab-packet-tracer.jpg</small>
+              </div>
+              <span class="media-badge">VLAN · RIP/EIGRP/OSPF · ACL</span>
             </div>
 
-            <h3 data-i18n="c2_title">대량 수신 로그 분류 규칙화로 이상 징후 점검 시간 단축</h3>
+            <div class="practice-content-col">
+              <div class="case-top">
+                <span class="case-num">LAB 02 // NETWORK &amp; ZERO TRUST</span>
+                <span class="case-badge">ACL deny/permit 검증</span>
+              </div>
+              <h3 data-i18n="p2_title">Cisco Packet Tracer 기반 계층 통신·라우팅·접근제어 검증 실습</h3>
+              <dl class="mini-ar-list">
+                <div>
+                  <dt data-i18n="sar_a">행동 (Action)</dt>
+                  <dd data-i18n="p2_a">Cisco Packet Tracer에서 PC 간 다양한 조건으로 토폴로지를 설계하고, VLAN 분리와 RIP·EIGRP·OSPF 라우팅 구성 후 Access-Lists(deny/permit) 규칙을 적용해 통신 흐름을 테스트했습니다.</dd>
+                </div>
+                <div>
+                  <dt data-i18n="sar_r">결과 (Result)</dt>
+                  <dd data-i18n-html="p2_r"><strong>조건별 패킷 전달 및 차단 동작을 직접 확인</strong>하며, 망 분리와 명시적 허용 규칙이 결합된 제로트러스트 운영 기초를 확립했습니다.</dd>
+                </div>
+              </dl>
 
-            <dl class="sar-grid">
-              <div class="sar-block">
-                <dt data-i18n="sar_s">상황 (Situation)</dt>
-                <dd data-i18n="c2_s">실습마다 500여 줄씩 쌓이는 로그를 눈으로 일일이 훑느라 이상 징후 파악에 시간이 오래 걸렸습니다.</dd>
+              <div class="case-bottom">
+                <div class="proof-summary">
+                  <span class="proof-tag" data-i18n="proof_tag">검증</span>
+                  <span data-i18n="p2_proof">망 분리·라우팅·ACL 조건별 패킷 허용/차단 확인</span>
+                </div>
+                <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-p2">
+                  상세 검증 로그 보기
+                </button>
               </div>
-              <div class="sar-block">
-                <dt data-i18n="sar_a">행동 (Action)</dt>
-                <dd data-i18n="c2_a">체크섬 오류, 비인가 발신지, 반복 실패 기준을 분류 규칙과 표로 정리해 핵심 이벤트만 먼저 보게 했습니다.</dd>
-              </div>
-              <div class="sar-block">
-                <dt data-i18n="sar_r">결과 (Result)</dt>
-                <dd data-i18n-html="c2_r"><strong>한 회차 로그 점검 시간을 60분에서 5분 이내로 줄이고</strong> 탐지 누락 없이 기록을 남겼습니다.</dd>
-              </div>
-            </dl>
 
-            <div class="case-bottom">
-              <div class="proof-summary">
-                <span class="proof-tag" data-i18n="proof_tag">근거</span>
-                <span data-i18n="c2_proof">로그 점검 시간 60분 → 5분 이내 단축</span>
-              </div>
-              <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-2">
-                상세 검증 로그 보기
-              </button>
+              <p class="verify-log" id="log-p2" hidden data-i18n="p2_log">
+                7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.
+              </p>
             </div>
-
-            <p class="verify-log" id="log-2" hidden data-i18n="c2_log">
-              비정상 헤더 및 반복 인증 실패 5회 이상 항목을 우선 추출하도록 규칙을 적용해 6주간 점검 기준을 일정하게 유지했습니다.
-            </p>
-          </article>
-
-          <!-- CASE 03 -->
-          <article class="case-card reveal">
-            <div class="case-top">
-              <span class="case-num" data-i18n="c3_num">CASE 03 // 소통 · 유연함+뚝심</span>
-              <span class="case-badge" data-i18n="c3_badge">문의 85% 감소</span>
-            </div>
-
-            <h3 data-i18n="c3_title">최소 권한(PoLP) 3단계 분리 및 절차 안내 정리</h3>
-
-            <dl class="sar-grid">
-              <div class="sar-block">
-                <dt data-i18n="sar_s">상황 (Situation)</dt>
-                <dd data-i18n="c3_s">모의 환경에서 조회·실행·설정 권한이 섞여 있어 실수나 절차 문의가 반복되었습니다.</dd>
-              </div>
-              <div class="sar-block">
-                <dt data-i18n="sar_a">행동 (Action)</dt>
-                <dd data-i18n="c3_a">역할을 3단계로 나누고 팀원 피드백을 반영해 단계별 확인 기준과 키 갱신 순서를 문서화했습니다.</dd>
-              </div>
-              <div class="sar-block">
-                <dt data-i18n="sar_r">결과 (Result)</dt>
-                <dd data-i18n-html="c3_r"><strong>주간 권한·절차 문의가 14건에서 2건으로 줄고</strong> 작업 순서 혼선을 크게 낮췄습니다.</dd>
-              </div>
-            </dl>
-
-            <div class="case-bottom">
-              <div class="proof-summary">
-                <span class="proof-tag" data-i18n="proof_tag">근거</span>
-                <span data-i18n="c3_proof">주간 권한·절차 문의 14건 → 2건 감소</span>
-              </div>
-              <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-3">
-                상세 검증 로그 보기
-              </button>
-            </div>
-
-            <p class="verify-log" id="log-3" hidden data-i18n="c3_log">
-              권한 단계 분리와 키보드 초점 이동·명도 대비 기준을 함께 적용해 화면 조작과 절차 확인을 단순화했습니다.
-            </p>
           </article>
         </div>
       </section>
 
-      <!-- 5. 대상·목적 및 보안 공개 원칙 푸터 -->
+      <!-- 04. 장점 및 강점 3개 (티켓 변경 서류 사진 1개 + 팀플 유튜브 링크 1개) -->
+      <section class="section-block reveal" id="strengths" aria-label="장점 및 강점 3가지">
+        <div class="section-header-compact">
+          <p class="section-eyebrow">04 // CORE STRENGTHS &amp; EVIDENCE</p>
+          <h2 data-i18n="strength_title">장점 및 강점: 집요함 · 침착함 · 협동심</h2>
+        </div>
+
+        <div class="strength-grid-3">
+          <!-- 강점 1: 집요함 + 티켓 변경 확인 서류 사진 1개 -->
+          <article class="case-card">
+            <div class="case-top">
+              <span class="case-num">STRENGTH 01 // 집요함 · 문제해결력</span>
+              <span class="case-badge">무상 대체 탑승 성사</span>
+            </div>
+            <h3 data-i18n="s1_title">단편적 추측보다 직접 확인과 근거 확보로 돌파하는 태도</h3>
+
+            <div class="card-inline-media">
+              <img
+                src="https://github.com/yujinkkkkkkk/security/blob/main/ticket-proof.jpg?raw=true"
+                alt="유럽 열차 취소 증명 및 티켓 변경 확인 서류"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback" style="display: none;">
+                <span>[ 티켓 변경 확인 서류 사진 1장 ]</span>
+                <small>ticket-proof.jpg</small>
+              </div>
+            </div>
+
+            <p class="strength-body" data-i18n="s1_desc">
+              유럽에서 당일 열차 고장으로 예매한 기차가 취소되었을 때 행인으로부터 다시 예매하는 방법밖에 없다는 말을 들었지만,
+              끝까지 여러 사람에게 묻고 검색하며 안내 데스크까지 찾아가 기차 취소 증명서를 발급받아 추가 요금 없이 가장 빠른 기차에 다시 탑승했습니다.
+            </p>
+          </article>
+
+          <!-- 강점 2: 침착함 -->
+          <article class="case-card">
+            <div class="case-top">
+              <span class="case-num">STRENGTH 02 // 침착함 · 위기 대처</span>
+              <span class="case-badge">우회 경로 즉시 확보</span>
+            </div>
+            <h3 data-i18n="s2_title">긴급 상황에서 우선순위를 잡고 우회 경로를 빠르게 만드는 실행력</h3>
+
+            <p class="strength-body" data-i18n="s2_desc">
+              창원에서 서울까지 당일치기 일정 후 다음 날 등교해야 하는 상황에서 창원행 마지막 기차를 놓쳤을 때,
+              당황해 절망하려던 친구를 먼저 진정시키고 각자 부모님께 상황을 공유한 뒤 안내 데스크에서 일부 환불을 받고 부산행 버스를 연계해 창원에 무사히 도착했습니다.
+            </p>
+
+            <div class="strength-takeaway">
+              <span class="proof-tag">CORE</span>
+              <span data-i18n="s2_core">위기 인지 → 상황 공유 → 부분 환불·우회 노선 확보 → 목표 달성</span>
+            </div>
+          </article>
+
+          <!-- 강점 3: 협동심 + 팀플 영상 유튜브 링크 1개 -->
+          <article class="case-card">
+            <div class="case-top">
+              <span class="case-num">STRENGTH 03 // 협동심 · 책임감</span>
+              <span class="case-badge">팀 전체 우수 평가</span>
+            </div>
+            <h3 data-i18n="s3_title">역할 경계를 넘어 산출물의 빈틈과 오류까지 보완하는 협업</h3>
+
+            <p class="strength-body" data-i18n="s3_desc">
+              정보통신 문제를 조사하고 해결 방법을 논의해 발표 영상을 편집하는 팀 과제에서, 단순히 영상을 이어 붙이는 기본 역할을 넘어
+              추가 참고 영상을 찾아 삽입하고 자막을 제작했으며 PPT와 자료의 오류까지 직접 찾아 수정해 팀원 모두 높은 성적을 거두었습니다.
+            </p>
+
+            <div class="case-bottom">
+              <div class="proof-summary">
+                <span class="proof-tag">YOUTUBE</span>
+                <span data-i18n="s3_proof">팀플 발표 편집 결과물</span>
+              </div>
+              <a
+                class="btn-youtube"
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="s3_link"
+              >
+                ▶ 팀플 영상 보기 ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05. 대상·목적 및 공개/비공개 원칙 푸터 -->
       <footer class="site-footer reveal" id="opsec">
         <div class="footer-row">
-          <span class="footer-label" data-i18n="opsec_label">03 // 대상·목적 및 공개 원칙 (OPSEC)</span>
+          <span class="footer-label" data-i18n="opsec_label">05 // 대상·목적 및 공개 원칙 (OPSEC)</span>
           <p data-i18n-html="opsec_body">
-            <strong>대상 및 목적:</strong> 보안 엔지니어 채용 담당자 및 평가자에게 기초 역량과 문제 해결 검증 과정을 투명하게 전달하기 위해 제작했습니다. &nbsp;·&nbsp;
-            <strong>공개:</strong> 성명(강유진), 보안 엔지니어 준비 방향 및 관심 영역, 실습 사례 3건, 정량 검증 근거 &nbsp;·&nbsp;
-            <strong>비공개:</strong> 개인 연락처, 소속 기관명, 내부 계정·비밀키·실운영 좌표
+            <strong>대상과 목적:</strong> 문제를 분석하고 해결하는 과정을 즐기는 끈기있는 사람이라는 것을 보여 줍니다. &nbsp;·&nbsp;
+            <strong>공개 정보:</strong> 관심분야(보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산), 취미(퍼즐 · 루미큐브 · 별관측 동아리), 보안관련 실습(암호/복구 VM 실습 · Packet Tracer 실습), 장점 및 강점(집요함 · 침착함 · 협동심) &nbsp;·&nbsp;
+            <strong>비공개 정보 (공개 X):</strong> 전화번호, 집 주소, 개인계정 정보
           </p>
         </div>
       </footer>
