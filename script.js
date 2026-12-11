@@ -46,70 +46,70 @@ document.addEventListener("DOMContentLoaded", () => {
       cert_2: "리눅스 마스터 2급",
       cert_3: "SQLD",
       cert_4: "운전면허",
-      strip1_code: "관심분야 // 3 CORE DOMAINS",
+      strip1_code: "소개 · 관심분야",
       strip1_text: "보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산",
-      strip2_code: "보안 실습 // LAB & VERIFICATION",
-      strip2_text: "C·OpenSSL 암호/복구 VM 검증 · Packet Tracer VLAN·ACL 실습",
-      strip3_code: "강점 · 취미 // PERSISTENCE & LOGIC",
-      strip3_text: "집요함·침착함·협동심 · 퍼즐 · 루미큐브 · 별관측 동아리",
-      domain_title: "관심분야: 보안 솔루션 · 모의해킹 및 취약점 분석 · 우주방산",
+      strip2_code: "활동 · 보안 실습",
+      strip2_text: "랜섬웨어 암호·복구 VM 실습 · Cisco Packet Tracer VLAN·ACL 실습",
+      strip3_code: "근거 · 장점 및 강점",
+      strip3_text: "집요함(열차 취소 증명서) · 침착함(막차 우회 귀가) · 협동심(팀플 영상)",
+      domain_title: "관심분야",
       f1_title: "보안 솔루션 엔지니어",
-      f1_desc: "네트워크·시스템 보호 체계 구축, 탐지 정책 운영 및 장애·보안 이슈 해결",
+      f1_desc: "보안 체계 구축 및 운영 대응",
       f2_title: "모의해킹 및 취약점 분석 및 진단",
-      f2_desc: "공격 시나리오 기반 취약점 재현, 원인 분석 및 보완 대책 검증",
+      f2_desc: "취약점 재현·원인 분석·진단",
       f3_title: "우주방산",
-      f3_desc: "위성·항공 통신 링크 보호 및 국방·우주 기반시설 보안 아키텍처",
-      hobby_title: "취미: 퍼즐 맞추기 · 루미큐브 · 별관측(동아리)",
-      h1_title: "퍼즐 맞추기",
-      h1_desc: "수많은 조각 속에서 색상·윤곽 단서를 분류해 전체 그림을 완성하며 집중력과 끈기를 기릅니다.",
-      h2_title: "루미큐브",
-      h2_desc: "숫자·색상 조합을 빠르게 재배열해 최적의 수를 찾아내는 논리적 패턴 사고를 즐깁니다.",
-      h3_title: "별관측 (동아리)",
-      h3_desc: "밤하늘의 천체와 궤도를 직접 관측하며 우주방산 분야에 대한 관심과 탐구심을 넓히고 있습니다.",
-      practice_title: "보안 관련 실습 및 검증 기록",
-      toggle_all_open: "전체 검증 로그 접기",
-      toggle_all_closed: "전체 검증 로그 펼치기",
-      log_btn_open: "상세 검증 로그 접기",
+      f3_desc: "위성·항공·국방 보안 관심",
+      hobby_title: "취미",
+      h1_title: "퍼즐 맞추기 · 루미큐브",
+      h1_desc: "조각·숫자 패턴을 조합하며 집중력과 논리력을 키웁니다.",
+      h2_title: "별관측 (동아리)",
+      h2_desc: "밤하늘 관측으로 우주방산 분야의 탐구심을 넓힙니다.",
+      practice_title: "보안 관련 실습",
+      toggle_all_open: "전체 로그 접기",
+      toggle_all_closed: "전체 로그 펼치기",
+      log_btn_open: "상세 로그 접기",
       log_btn_closed: "상세 검증 로그 보기",
-      proof_tag: "검증",
-      sar_a: "행동 (Action)",
-      sar_r: "결과 (Result)",
       p1_title: "랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습",
-      p1_desc:
-        "대학 가상환경에서 C와 OpenSSL(-lcrypto, -lssl), 스레드(-pthread) 기반으로 dkuware 암호화·복호화 실습 코드를 직접 구현하고 동작을 검증하며 암호화·파일 처리 메커니즘 이해, 안전한 격리 환경(VM) 검증, 방어 관점의 탐지·복구 흐름을 파악했습니다.",
-      p1_proof: "VM 스냅샷 암호·복호화 및 원복 검증 완료",
-      p1_log: "격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.",
+      p1_summary:
+        "C·OpenSSL(-lcrypto, -lssl)·스레드(-pthread) 기반 dkuware 암호·복호화 코드를 구현하고 VM 격리 환경에서 동작과 스냅샷 복구를 파악해서 검증 완료 했습니다.",
+      p1_proof: "암호·복호화 및 스냅샷 원복 검증 완료",
+      p1_log:
+        "격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.",
       p2_title: "Cisco Packet Tracer 기반 계층 통신·라우팅·접근제어 검증 실습",
-      p2_a: "Cisco Packet Tracer에서 PC 간 다양한 조건으로 토폴로지를 설계하고, VLAN 분리와 RIP·EIGRP·OSPF 라우팅 구성 후 Access-Lists(deny/permit) 규칙을 적용해 통신 흐름을 테스트했습니다.",
-      p2_r: "<strong>조건별 패킷 전달 및 차단 동작을 직접 확인</strong>하며, 망 분리와 명시적 허용 규칙이 결합된 제로트러스트 운영 기초를 확립했습니다.",
-      p2_proof: "망 분리·라우팅·ACL 조건별 패킷 허용/차단 확인",
-      p2_log: "7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.",
-      strength_title: "장점 및 강점: 집요함 · 침착함 · 협동심",
-      s1_title: "단편적 추측보다 직접 확인과 근거 확보로 돌파하는 태도",
+      p2_summary:
+        "PC 간 다양한 조건의 토폴로지와 VLAN 분리, RIP·EIGRP·OSPF 라우팅 및 Access-Lists(deny/permit)를 구성해 통신 흐름과 제로트러스트 기초를 파악해서 검증 완료 했습니다.",
+      p2_proof: "VLAN·라우팅·ACL 조건별 통신 검증 완료",
+      p2_log:
+        "7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.",
+      strength_title: "장점 및 강점",
+      s1_keyword: "집요함 · 문제해결력",
       s1_desc:
-        "유럽에서 당일 열차 고장으로 예매한 기차가 취소되었을 때 행인으로부터 다시 예매하는 방법밖에 없다는 말을 들었지만, 끝까지 여러 사람에게 묻고 검색하며 안내 데스크까지 찾아가 기차 취소 증명서를 발급받아 추가 요금 없이 가장 빠른 기차에 다시 탑승했습니다.",
-      s2_title: "긴급 상황에서 우선순위를 잡고 우회 경로를 빠르게 만드는 실행력",
+        "유럽 열차 고장·취소 시 재예매만 가능하다는 말에 멈추지 않고 여러 곳을 확인해 취소 증명서를 받고 추가 요금 없이 가장 빠른 기차로 이동했습니다.",
+      s1_proof: "티켓 변경 확인 서류",
+      s1_log: "단편적 추측보다 직접 확인과 근거 확보로 해결 경로를 찾아낸 사례입니다.",
+      s2_keyword: "침착함 · 위기 대처",
       s2_desc:
-        "창원에서 서울까지 당일치기 일정 후 다음 날 등교해야 하는 상황에서 창원행 마지막 기차를 놓쳤을 때, 당황해 절망하려던 친구를 먼저 진정시키고 각자 부모님께 상황을 공유한 뒤 안내 데스크에서 일부 환불을 받고 부산행 버스를 연계해 창원에 무사히 도착했습니다.",
-      s2_core: "위기 인지 → 상황 공유 → 부분 환불·우회 노선 확보 → 목표 달성",
-      s3_title: "역할 경계를 넘어 산출물의 빈틈과 오류까지 보완하는 협업",
+        "창원행 막차를 놓친 급박한 상황에서 당황한 친구를 진정시키고 부모님께 알린 뒤 일부 환불과 부산행 버스를 연계해 다음 날 등교 일정에 맞춰 무사히 귀가했습니다.",
+      s2_proof: "우선순위 설정 및 우회 귀가",
+      s2_log: "긴급 상황에서도 침착하게 상황 공유·환불·대체 노선 확보 순으로 문제를 해결했습니다.",
+      s3_keyword: "협동심 · 책임감",
       s3_desc:
-        "정보통신 문제를 조사하고 해결 방법을 논의해 발표 영상을 편집하는 팀 과제에서, 단순히 영상을 이어 붙이는 기본 역할을 넘어 추가 참고 영상을 찾아 삽입하고 자막을 제작했으며 PPT와 자료의 오류까지 직접 찾아 수정해 팀원 모두 높은 성적을 거두었습니다.",
-      s3_proof: "팀플 발표 편집 결과물",
-      s3_link: "▶ 팀플 영상 보기 ↗",
-      opsec_label: "05 // 대상·목적 및 공개 원칙 (OPSEC)",
+        "정보통신 팀플 영상 편집을 맡아 단순 이어 붙이기를 넘어 참고 영상 추가, 자막 작업, PPT·자료 오류 수정까지 수행해 팀원 모두 좋은 성적을 받았습니다.",
+      s3_link: "▶ 팀플 영상 링크 ↗",
+      s3_log: "역할을 넘어 자료 오류와 완성도를 함께 끌어올려 팀 전체 성과를 높였습니다.",
+      opsec_label: "대상·목적 및 공개 원칙",
       opsec_body:
         "<strong>대상과 목적:</strong> 문제를 분석하고 해결하는 과정을 즐기는 끈기있는 사람이라는 것을 보여 줍니다. &nbsp;·&nbsp; " +
-        "<strong>공개 정보:</strong> 관심분야(보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산), 취미(퍼즐 · 루미큐브 · 별관측 동아리), 보안관련 실습(암호/복구 VM 실습 · Packet Tracer 실습), 장점 및 강점(집요함 · 침착함 · 협동심) &nbsp;·&nbsp; " +
-        "<strong>비공개 정보 (공개 X):</strong> 전화번호, 집 주소, 개인계정 정보",
+        "<strong>공개 정보:</strong> 관심분야(보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산), 취미(퍼즐 맞추기 · 루미큐브 · 별관측 동아리), 보안관련 실습(암호/복구 VM 실습 · Packet Tracer 실습), 장점 및 강점(집요함 · 침착함 · 협동심) &nbsp;·&nbsp; " +
+        "<strong>비공개 정보:</strong> 전화번호, 집 주소, 개인계정 정보",
     },
     en: {
       doc_title: "Yujin Kang | Security Engineer Portfolio",
       nav_domain: "Interests",
       nav_hobby: "Hobbies",
-      nav_practice: "Security Labs",
+      nav_practice: "Practice",
       nav_strengths: "Strengths",
-      nav_opsec: "OPSEC Policy",
+      nav_opsec: "OPSEC",
       btn_replay: "↻ Replay Intro",
       lang_btn: "🌐 KR",
       attack_word: "Attacks",
@@ -118,67 +118,67 @@ document.addEventListener("DOMContentLoaded", () => {
         'Bigger <span class="neon-sparkle-word" id="heroDefenseWord">Defense</span> for Bigger <span class="glitch-word" id="heroAttackWord" data-text="Attacks">Attacks</span>,<br />' +
         '<strong class="neon-sparkle-word hero-name" id="heroNameWord">Yujin Kang</strong> Turning <span class="glitch-word" id="heroVulnWord" data-text="Vulnerabilities">Vulnerabilities</span> into Strength',
       hero_lead:
-        "Preparing for a Security Engineer role built on core defensive fundamentals, expanding hands-on verification records across telecommunications and aerospace/defense security.",
-      cert_1: "Network Administrator Lv.2",
+        "Preparing for a Security Engineer role built on core defensive fundamentals, expanding verification records across telecom and aerospace/defense security.",
+      cert_1: "Network Admin Lv.2",
       cert_2: "Linux Master Lv.2",
       cert_3: "SQLD",
       cert_4: "Driver's License",
-      strip1_code: "INTERESTS // 3 CORE DOMAINS",
-      strip1_text: "Security Solutions Engineer · Penetration Testing & Vulnerability Analysis · Aerospace",
-      strip2_code: "SECURITY LABS // VM & NETWORK",
-      strip2_text: "C·OpenSSL Crypto/Recovery VM Lab · Packet Tracer VLAN & ACL Verification",
-      strip3_code: "STRENGTHS & HOBBIES // LOGIC",
-      strip3_text: "Persistence · Composure · Teamwork · Puzzles · Rummikub · Astronomy Club",
-      domain_title: "Interest Fields: Security Solutions · Pentest & Vulnerability Analysis · Aerospace",
+      strip1_code: "INTRO · INTERESTS",
+      strip1_text: "Security Solutions Engineer · Pentest & Vulnerability Analysis · Aerospace",
+      strip2_code: "ACTIVITY · LABS",
+      strip2_text: "Ransomware Crypto/Recovery VM Lab · Cisco Packet Tracer VLAN & ACL Lab",
+      strip3_code: "PROOF · STRENGTHS",
+      strip3_text: "Persistence (Train Certificate) · Composure (Reroute) · Teamwork (Team Video)",
+      domain_title: "Interest Fields",
       f1_title: "Security Solutions Engineer",
-      f1_desc: "Building network/system defense architectures, managing detection policies, and resolving incidents",
+      f1_desc: "Defense setup & incident response",
       f2_title: "Penetration Testing & Vulnerability Analysis",
-      f2_desc: "Reproducing attack scenarios, analyzing root causes, and verifying remediation controls",
-      f3_title: "Aerospace & Defense Security",
-      f3_desc: "Protecting satellite/aviation communication links and defense-aerospace infrastructure",
-      hobby_title: "Hobbies: Jigsaw Puzzles · Rummikub · Astronomy Club",
-      h1_title: "Jigsaw Puzzles",
-      h1_desc: "Building focus and persistence by classifying color and edge clues across complex pieces.",
-      h2_title: "Rummikub",
-      h2_desc: "Enjoying logical pattern recognition by rearranging number and color tiles into optimal sets.",
-      h3_title: "Stargazing (Astronomy Club)",
-      h3_desc: "Observing celestial objects and orbits, expanding curiosity toward aerospace and defense.",
-      practice_title: "Security Lab & Verification Records",
-      toggle_all_open: "Collapse All Verification Logs",
-      toggle_all_closed: "Expand All Verification Logs",
-      log_btn_open: "Hide Verification Log",
+      f2_desc: "Vulnerability reproduction & audit",
+      f3_title: "Aerospace & Defense",
+      f3_desc: "Satellite, aviation & defense security",
+      hobby_title: "Hobbies",
+      h1_title: "Puzzles · Rummikub",
+      h1_desc: "Building focus and pattern logic through pieces and tile sets.",
+      h2_title: "Astronomy Club",
+      h2_desc: "Observing night skies and expanding curiosity in aerospace.",
+      practice_title: "Security Practice",
+      toggle_all_open: "Collapse All Logs",
+      toggle_all_closed: "Expand All Logs",
+      log_btn_open: "Hide Log",
       log_btn_closed: "View Verification Log",
-      proof_tag: "PROOF",
-      sar_a: "Action",
-      sar_r: "Result",
       p1_title: "Ransomware Encryption Analysis & Isolated VM Recovery Lab",
-      p1_desc:
-        "Implemented and verified C + OpenSSL (-lcrypto, -lssl) + pthread encryption/decryption lab code (dkuware) in a university virtual machine to understand file encryption mechanics, isolated VM testing, and defensive detection/recovery workflows.",
-      p1_proof: "Verified encryption/decryption & VM snapshot rollback",
-      p1_log: "Verified encryption and decryption behavior inside an isolated VM and restored the snapshot with zero external leaks or residual changes.",
+      p1_summary:
+        "Implemented C + OpenSSL (-lcrypto, -lssl) + pthread dkuware encryption/decryption code and verified VM snapshot rollback.",
+      p1_proof: "Encryption/Decryption & Snapshot Verified",
+      p1_log:
+        "Verified encryption and decryption behavior inside an isolated VM and restored the snapshot with zero residual changes.",
       p2_title: "Cisco Packet Tracer Layered Routing & Access-Control Lab",
-      p2_a: "Designed multi-PC network topologies in Cisco Packet Tracer with VLAN segmentation, RIP/EIGRP/OSPF routing, and Access-Lists (deny/permit) rules to test traffic flows.",
-      p2_r: "<strong>Directly verified conditional packet forwarding and blocking</strong>, establishing Zero Trust operational fundamentals combining segmentation and explicit allow rules.",
-      p2_proof: "Verified VLAN segmentation, routing & ACL permit/deny rules",
-      p2_log: "Traced Layer-7 device operations and dynamic routing paths while verifying inter-segment packet filtering under Access-Lists.",
-      strength_title: "Core Strengths: Persistence · Composure · Teamwork",
-      s1_title: "Breaking Through with Direct Verification & Evidence",
+      p2_summary:
+        "Configured multi-PC topologies, VLANs, RIP/EIGRP/OSPF routing, and Access-Lists (deny/permit) to verify Zero Trust traffic control.",
+      p2_proof: "VLAN, Routing & ACL Verified",
+      p2_log:
+        "Traced device operations and dynamic routing paths while verifying inter-segment packet filtering under Access-Lists.",
+      strength_title: "Core Strengths",
+      s1_keyword: "Persistence · Problem Solving",
       s1_desc:
-        "When a train breakdown canceled my booked European train and bystanders claimed re-buying was the only option, I kept asking, researching, and visiting the service desk until obtaining an official cancellation certificate to board the next train at no extra cost.",
-      s2_title: "Setting Priorities & Building Fallback Routes Under Pressure",
+        "When a canceled European train was told to require re-booking, I checked further, obtained a cancellation certificate, and boarded the next train at no extra cost.",
+      s1_proof: "Ticket Change Certificate",
+      s1_log: "Resolved the issue by verifying facts and securing proof rather than relying on assumptions.",
+      s2_keyword: "Composure · Crisis Response",
       s2_desc:
-        "After missing the last train back to Changwon before a school morning, I calmed my panicking friend, updated our parents, secured a partial refund at the desk, and connected via a bus to Busan to return safely on time.",
-      s2_core: "Risk Detection → Status Sharing → Partial Refund & Reroute → Goal Met",
-      s3_title: "Going Beyond Assigned Scope to Fix Errors & Elevate Quality",
+        "After missing the last train to Changwon before school, I calmed my friend, updated our parents, got a partial refund, and took a bus via Busan to return safely.",
+      s2_proof: "Prioritized Reroute",
+      s2_log: "Stayed calm under urgency and executed status sharing, partial refund, and fallback routing.",
+      s3_keyword: "Teamwork · Ownership",
       s3_desc:
-        "In an ICT team video project, rather than simply concatenating clips, I sourced reference footage, added custom subtitles, and corrected errors across the slides and materials, helping the entire team earn top grades.",
-      s3_proof: "Team Presentation Video Deliverable",
-      s3_link: "▶ Watch Team Video ↗",
-      opsec_label: "05 // PURPOSE & DISCLOSURE POLICY (OPSEC)",
+        "In an ICT team video project, I added reference clips, subtitles, and slide/material error fixes beyond basic editing so the whole team earned top marks.",
+      s3_link: "▶ Team Video Link ↗",
+      s3_log: "Went beyond assigned scope to fix errors and elevate team quality.",
+      opsec_label: "Purpose & Disclosure Policy",
       opsec_body:
-        "<strong>Purpose:</strong> Demonstrates a persistent problem solver who enjoys analyzing and resolving complex challenges. &nbsp;·&nbsp; " +
-        "<strong>Public Info:</strong> Interests (Security Solutions · Pentest & Vulnerability Analysis · Aerospace), Hobbies (Puzzles · Rummikub · Astronomy Club), Security Labs (Crypto VM Lab · Packet Tracer Lab), Strengths (Persistence · Composure · Teamwork) &nbsp;·&nbsp; " +
-        "<strong>Redacted (Private):</strong> Phone number, home address, personal account credentials",
+        "<strong>Purpose:</strong> Demonstrates a persistent problem solver who enjoys analyzing and resolving challenges. &nbsp;·&nbsp; " +
+        "<strong>Public Info:</strong> Interests (Security Solutions · Pentest & Vulnerability Analysis · Aerospace), Hobbies (Puzzles & Rummikub · Astronomy Club), Practice (Crypto VM Lab · Packet Tracer Lab), Strengths (Persistence · Composure · Teamwork) &nbsp;·&nbsp; " +
+        "<strong>Private Info:</strong> Phone number, home address, personal account credentials",
     },
   };
 
@@ -231,17 +231,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroDefenseWord = document.getElementById("heroDefenseWord");
     const heroNameWord = document.getElementById("heroNameWord");
 
-    const glitchTargets = [
-      { el: heroAttackWord, text: dict.attack_word },
-      { el: heroVulnWord, text: dict.vuln_word },
-    ];
-    const sparkleTargets = [heroDefenseWord, heroNameWord];
-
-    sparkleTargets.forEach((el) => {
+    [heroDefenseWord, heroNameWord].forEach((el) => {
       if (el) el.classList.remove("is-sparkling");
     });
 
-    glitchTargets.forEach(({ el, text }) => {
+    [
+      { el: heroAttackWord, text: dict.attack_word },
+      { el: heroVulnWord, text: dict.vuln_word },
+    ].forEach(({ el, text }) => {
       if (!el) return;
       el.classList.remove("is-glitching");
       void el.offsetWidth;
@@ -250,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     sparkleDelayTimer = setTimeout(() => {
-      sparkleTargets.forEach((el) => {
+      [heroDefenseWord, heroNameWord].forEach((el) => {
         if (!el) return;
         el.classList.remove("is-sparkling");
         void el.offsetWidth;
@@ -351,12 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
       hudMainTitle.classList.remove("is-granted");
       runTypeFlicker(hudMainTitle, "OVERRIDING...", 720);
     }
-    if (hudMeterText) {
-      hudMeterText.textContent = "INJECTING PAYLOAD >";
-    }
-    if (bootTopStatus) {
-      bootTopStatus.textContent = "STATUS: [ BREACHING LINK... ]";
-    }
+    if (hudMeterText) hudMeterText.textContent = "INJECTING PAYLOAD >";
+    if (bootTopStatus) bootTopStatus.textContent = "STATUS: [ BREACHING LINK... ]";
 
     flickerElements.forEach((el) => {
       const targetText = el.getAttribute("data-final") || el.textContent;
@@ -373,17 +366,11 @@ document.addEventListener("DOMContentLoaded", () => {
       step += 1;
       const pct = Math.min(100, Math.round((step / TOTAL_TICKS) * 100));
 
-      if (ticks[step - 1]) {
-        ticks[step - 1].classList.add("filled");
-      }
-      if (hudPercent) {
-        hudPercent.textContent = `${pct}%`;
-      }
+      if (ticks[step - 1]) ticks[step - 1].classList.add("filled");
+      if (hudPercent) hudPercent.textContent = `${pct}%`;
 
       const logIdx = Math.floor(((step - 1) / TOTAL_TICKS) * hexLogItems.length);
-      if (hexLogItems[logIdx]) {
-        hexLogItems[logIdx].classList.add("active");
-      }
+      if (hexLogItems[logIdx]) hexLogItems[logIdx].classList.add("active");
 
       if (step >= TOTAL_TICKS) {
         clearInterval(uplinkTimer);
@@ -398,12 +385,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (hudSubCode) {
           runTypeFlicker(hudSubCode, "SATELLITE ROOT SHELL SPAWNED // LEO-SAT-01 SECURED", 380);
         }
-        if (hudMeterText) {
-          hudMeterText.textContent = "AEROSPACE PORTAL UNLOCKED >";
-        }
-        if (bootTopStatus) {
-          bootTopStatus.textContent = "STATUS: [ ACCESS GRANTED ] 0 PII LEAKS";
-        }
+        if (hudMeterText) hudMeterText.textContent = "AEROSPACE PORTAL UNLOCKED >";
+        if (bootTopStatus) bootTopStatus.textContent = "STATUS: [ ACCESS GRANTED ] 0 PII LEAKS";
 
         setTimeout(closeBootOverlay, 720);
       }
@@ -419,18 +402,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (skipBootBtn) {
-    skipBootBtn.addEventListener("click", closeBootOverlay);
-  }
+  if (skipBootBtn) skipBootBtn.addEventListener("click", closeBootOverlay);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && bootOverlay && !bootOverlay.classList.contains("is-hidden")) {
       closeBootOverlay();
     }
   });
 
-  if (replayBootBtn) {
-    replayBootBtn.addEventListener("click", runSatcomSequence);
-  }
+  if (replayBootBtn) replayBootBtn.addEventListener("click", runSatcomSequence);
 
   const logButtons = document.querySelectorAll(".btn-log");
   const toggleAllBtn = document.getElementById("toggleAllBtn");
@@ -462,14 +441,12 @@ document.addEventListener("DOMContentLoaded", () => {
         void logPanel.offsetWidth;
         logPanel.classList.add("is-collapsing");
 
-        if (logPanel.collapseTimer) {
-          clearTimeout(logPanel.collapseTimer);
-        }
+        if (logPanel.collapseTimer) clearTimeout(logPanel.collapseTimer);
         logPanel.collapseTimer = setTimeout(() => {
           logPanel.hidden = true;
           logPanel.classList.remove("is-collapsing");
           logPanel.collapseTimer = null;
-        }, 260);
+        }, 280);
       }
     }
   }
@@ -505,21 +482,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function clearSectionHighlight() {
     sectionLinks.forEach((link) => link.classList.remove("is-active"));
-    document.querySelectorAll(".is-targeted").forEach((el) => {
-      el.classList.remove("is-targeted");
-    });
+    document.querySelectorAll(".is-targeted").forEach((el) => el.classList.remove("is-targeted"));
   }
 
   function highlightSection(targetEl, hashId) {
     if (!targetEl) return;
-
     clearSectionHighlight();
-
     sectionLinks.forEach((link) => {
-      const isMatch = link.getAttribute("href") === hashId;
-      link.classList.toggle("is-active", isMatch);
+      link.classList.toggle("is-active", link.getAttribute("href") === hashId);
     });
-
     void targetEl.offsetWidth;
     targetEl.classList.add("is-targeted");
   }
@@ -528,7 +499,6 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.addEventListener("click", (e) => {
       const hash = anchor.getAttribute("href");
       if (!hash || hash === "#") return;
-
       const targetEl = document.querySelector(hash);
       if (!targetEl) return;
 
