@@ -1,632 +1,1762 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const bootOverlay = document.getElementById("bootOverlay");
-  const breachBox = document.getElementById("hudBreachBox");
-  const skipBootBtn = document.getElementById("skipBootBtn");
-  const replayBootBtn = document.getElementById("replayBootBtn");
-  const themeToggleBtn = document.getElementById("themeToggleBtn");
-  const langToggleBtn = document.getElementById("langToggleBtn");
-  const tickBar = document.getElementById("tickBar");
-  const hudPercent = document.getElementById("hudPercent");
-  const hudMainTitle = document.getElementById("hudMainTitle");
-  const hudSubCode = document.getElementById("hudSubCode");
-  const hudMeterText = document.getElementById("hudMeterText");
-  const bootTopStatus = document.getElementById("bootTopStatus");
-  const hexLogItems = document.querySelectorAll("#hexLogList li");
-  const flickerElements = document.querySelectorAll(".flicker-text");
-  const heroHeadline = document.getElementById("heroHeadline");
+:root {
+  --bg-main: #04070d;
+  --surface-card: #0b162c;
+  --surface-card-hover: #0e1c38;
+  --surface-subtle: #112242;
+  --border-subtle: #1f355c;
+  --neon-green: #00ff88;
+  --neon-cyan: #00e5ff;
+  --neon-glow-green: 0 0 18px rgba(0, 255, 136, 0.22);
+  --neon-glow-cyan: 0 0 20px rgba(0, 229, 255, 0.2);
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --focus: #00ff88;
 
-  const siteShell = document.getElementById("siteShell");
-  const heroBgImg = document.getElementById("heroBgImg");
-  const heroGlitchFlash = document.getElementById("heroGlitchFlash");
+  --hack-red: #ff2e4c;
+  --hack-green: #00ff66;
 
-  const HERO_IMAGES = {
-    dark: "https://github.com/yujinkkkkkkk/security/blob/main/hero-night.jpg?raw=true",
-    light: "https://github.com/yujinkkkkkkk/security/blob/main/hero-day.jpg?raw=true",
-  };
+  --font-sans: "Noto Sans KR", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const TOTAL_TICKS = 25;
-  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
-  let uplinkTimer = null;
-  let sparkleDelayTimer = null;
-  let themeGlitchTimer = null;
+/* ================= 밤모드와 대비되는 스틸 블루·딥 틸 낮모드 (네온 대신 딥 코발트·딥 틸 강조) ================= */
+html[data-theme="light"] {
+  --bg-main: #e6eef8;
+  --surface-card: #f6f9fd;
+  --surface-card-hover: #ffffff;
+  --surface-subtle: #dce6f3;
+  --border-subtle: #bccce0;
+  --neon-green: #0f766e;
+  --neon-cyan: #1d4ed8;
+  --neon-glow-green: 0 6px 16px rgba(15, 118, 110, 0.14);
+  --neon-glow-cyan: 0 6px 16px rgba(29, 78, 216, 0.14);
+  --text-primary: #0b192c;
+  --text-secondary: #24364d;
+  --text-muted: #3b526e;
+  --focus: #1d4ed8;
+  --hack-red: #be123c;
+}
 
-  let currentLang = "ko";
-  let currentTheme = "dark";
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  try {
-    if (localStorage.getItem("portfolio_lang") === "en") currentLang = "en";
-    if (localStorage.getItem("portfolio_theme") === "light") currentTheme = "light";
-  } catch (_) {}
+html {
+  scroll-behavior: smooth;
+}
 
-  const I18N = {
-    ko: {
-      doc_title: "강유진 | 보안 엔지니어 포트폴리오",
-      nav_domain: "관심 영역",
-      nav_metrics: "검증 근거",
-      nav_cases: "실습 사례",
-      nav_opsec: "공개 원칙",
-      btn_replay: "↻ 인트로 다시보기",
-      theme_to_light: "☀ 낮모드",
-      theme_to_dark: "🌙 야간모드",
-      lang_btn: "🌐 EN",
-      attack_word: "공격",
-      vuln_word: "취약점",
-      headline_html:
-        '더 큰 <span class="glitch-word" id="heroAttackWord" data-text="공격">공격</span>엔 더 큰 <span class="neon-sparkle-word" id="heroDefenseWord">방어</span>를,<br />' +
-        '<span class="glitch-word" id="heroVulnWord" data-text="취약점">취약점</span>을 가장 강력한 강점으로 바꿀 <strong class="neon-sparkle-word hero-name" id="heroNameWord">강유진</strong>입니다',
-      hero_lead:
-        "보안 기초 역량을 바탕으로 보안 엔지니어를 준비하고 있으며, 정보통신보안과 함께 항공우주·방산 분야에도 관심을 넓혀가며 실습과 검증 기록을 쌓고 있습니다.",
-      strip1_code: "활동 01 // 패킷 무결성 검증",
-      strip1_text: "재전송·변조 패킷 테스트 · 차단율 100% (6건 → 0건)",
-      strip2_code: "활동 02 // 로그 탐지 정리",
-      strip2_text: "수신 로그 분류 규칙화 · 점검 시간 60분 → 5분",
-      strip3_code: "활동 03 // 권한·절차 체계화",
-      strip3_text: "최소 권한(PoLP) 분리 실습 · 운영 문의 14건 → 2건",
-      domain_title: "기초를 다지며 넓혀가는 통신·시스템 보안 관심 영역",
-      infra1_title: "네트워크·통신 패킷 무결성 검증",
-      infra1_desc: "시퀀스 검증과 HMAC 확인으로 재전송·변조 트래픽을 걸러내는 기초 실습",
-      infra2_title: "로그 분석 체계화 및 최소 권한 설계",
-      infra2_desc: "반복 로그에서 이상 징후를 추려내고 권한·절차를 단계별로 나누는 연습",
-      metric1_label: "모의 재전송·변조 패킷 차단 (6건 → 0건)",
-      metric2_label: "수신 로그 점검 시간 단축 (60분 → 5분 이내)",
-      metric3_label: "권한·절차 문의 감소 (주간 14건 → 2건)",
-      metric4_label: "상황·행동·결과 및 검증 로그 기록 보유",
-      cases_title: "장점과 기초 역량을 검증한 실습 사례",
-      toggle_all_open: "전체 검증 로그 접기",
-      toggle_all_closed: "전체 검증 로그 펼치기",
-      log_btn_open: "상세 검증 로그 접기",
-      log_btn_closed: "상세 검증 로그 보기",
-      proof_tag: "근거",
-      sar_s: "상황 (Situation)",
-      sar_a: "행동 (Action)",
-      sar_r: "결과 (Result)",
-      c1_num: "CASE 01 // 집요함 · 문제해결력",
-      c1_badge: "변조·재전송 통과 0건",
-      c1_title: "패킷 시퀀스·무결성 검증 로직 구현 및 재전송 차단 테스트",
-      c1_s: "모의 제어 프로토콜 실습 환경에서 시퀀스 번호 검증이 빠져 재전송 위험 6건이 재현되었습니다.",
-      c1_a: "증가 카운터와 메시지 인증 코드(HMAC)를 적용해 중복·변조 패킷을 즉시 폐기하도록 코드를 수정했습니다.",
-      c1_r: "<strong>재전송·변조 테스트 20회 중 비정상 패킷 6종을 전량 차단</strong>하고 정상 처리 흐름을 유지했습니다.",
-      c1_proof: "비인가 명령 패킷 6건 → 0건 (차단율 100%)",
-      c1_log: "동일 시퀀스 재전송 및 페이로드 1비트 변조 테스트 20회 수행 결과, 무결성 검증 단계에서 전량 DROP 처리됨을 확인했습니다.",
-      c2_num: "CASE 02 // 체계화 · 침착함",
-      c2_badge: "점검 시간 92% 단축",
-      c2_title: "대량 수신 로그 분류 규칙화로 이상 징후 점검 시간 단축",
-      c2_s: "실습마다 500여 줄씩 쌓이는 로그를 눈으로 일일이 훑느라 이상 징후 파악에 시간이 오래 걸렸습니다.",
-      c2_a: "체크섬 오류, 비인가 발신지, 반복 실패 기준을 분류 규칙과 표로 정리해 핵심 이벤트만 먼저 보게 했습니다.",
-      c2_r: "<strong>한 회차 로그 점검 시간을 60분에서 5분 이내로 줄이고</strong> 탐지 누락 없이 기록을 남겼습니다.",
-      c2_proof: "로그 점검 시간 60분 → 5분 이내 단축",
-      c2_log: "비정상 헤더 및 반복 인증 실패 5회 이상 항목을 우선 추출하도록 규칙을 적용해 6주간 점검 기준을 일정하게 유지했습니다.",
-      c3_num: "CASE 03 // 소통 · 유연함+뚝심",
-      c3_badge: "문의 85% 감소",
-      c3_title: "최소 권한(PoLP) 3단계 분리 및 절차 안내 정리",
-      c3_s: "모의 환경에서 조회·실행·설정 권한이 섞여 있어 실수나 절차 문의가 반복되었습니다.",
-      c3_a: "역할을 3단계로 나누고 팀원 피드백을 반영해 단계별 확인 기준과 키 갱신 순서를 문서화했습니다.",
-      c3_r: "<strong>주간 권한·절차 문의가 14건에서 2건으로 줄고</strong> 작업 순서 혼선을 크게 낮췄습니다.",
-      c3_proof: "주간 권한·절차 문의 14건 → 2건 감소",
-      c3_log: "권한 단계 분리와 키보드 초점 이동·명도 대비 기준을 함께 적용해 화면 조작과 절차 확인을 단순화했습니다.",
-      opsec_label: "03 // 대상·목적 및 공개 원칙 (OPSEC)",
-      opsec_body:
-        "<strong>대상 및 목적:</strong> 보안 엔지니어 채용 담당자 및 평가자에게 기초 역량과 문제 해결 검증 과정을 투명하게 전달하기 위해 제작했습니다. &nbsp;·&nbsp; " +
-        "<strong>공개:</strong> 성명(강유진), 보안 엔지니어 준비 방향 및 관심 영역, 실습 사례 3건, 정량 검증 근거 &nbsp;·&nbsp; " +
-        "<strong>비공개:</strong> 개인 연락처, 소속 기관명, 내부 계정·비밀키·실운영 좌표",
-    },
-    en: {
-      doc_title: "Yujin Kang | Security Engineer Portfolio",
-      nav_domain: "Focus Areas",
-      nav_metrics: "Metrics",
-      nav_cases: "Case Studies",
-      nav_opsec: "OPSEC Policy",
-      btn_replay: "↻ Replay Intro",
-      theme_to_light: "☀ Day Mode",
-      theme_to_dark: "🌙 Night Mode",
-      lang_btn: "🌐 KR",
-      attack_word: "Attacks",
-      vuln_word: "Vulnerabilities",
-      headline_html:
-        'Bigger <span class="neon-sparkle-word" id="heroDefenseWord">Defense</span> for Bigger <span class="glitch-word" id="heroAttackWord" data-text="Attacks">Attacks</span>,<br />' +
-        '<strong class="neon-sparkle-word hero-name" id="heroNameWord">Yujin Kang</strong> Turning <span class="glitch-word" id="heroVulnWord" data-text="Vulnerabilities">Vulnerabilities</span> into Strength',
-      hero_lead:
-        "Preparing for a Security Engineer role built on core defensive fundamentals, expanding hands-on verification records across telecommunications and aerospace/defense security.",
-      strip1_code: "ACTIVITY 01 // PACKET INTEGRITY",
-      strip1_text: "Replay & tampering packet test · 100% blocked (6 → 0 cases)",
-      strip2_code: "ACTIVITY 02 // LOG TRIAGE",
-      strip2_text: "Structured ingress log rules · Review time 60m → 5m",
-      strip3_code: "ACTIVITY 03 // ACCESS & SOP",
-      strip3_text: "3-tier PoLP separation lab · Weekly inquiries 14 → 2",
-      domain_title: "Expanding Communications & System Security Focus Areas",
-      infra1_title: "Network & Telemetry Packet Integrity Verification",
-      infra1_desc: "Hands-on lab filtering replay and tampered traffic via sequence checks and HMAC validation",
-      infra2_title: "Structured Log Analysis & Least Privilege Design",
-      infra2_desc: "Isolating anomaly signals from high-volume logs and separating operational roles by tier",
-      metric1_label: "Simulated replay & tampered packets blocked (6 → 0)",
-      metric2_label: "Ingress log review time reduced (60m → under 5m)",
-      metric3_label: "Access & SOP inquiries reduced (14 → 2 / week)",
-      metric4_label: "Documented SAR cases with verification logs",
-      cases_title: "Hands-On Practice & Verification Case Studies",
-      toggle_all_open: "Collapse All Verification Logs",
-      toggle_all_closed: "Expand All Verification Logs",
-      log_btn_open: "Hide Verification Log",
-      log_btn_closed: "View Verification Log",
-      proof_tag: "PROOF",
-      sar_s: "Situation",
-      sar_a: "Action",
-      sar_r: "Result",
-      c1_num: "CASE 01 // PERSISTENCE · PROBLEM SOLVING",
-      c1_badge: "0 Tampered Packets Passed",
-      c1_title: "Packet Sequence & Integrity Validation Against Replay Attacks",
-      c1_s: "In a simulated control protocol lab, missing sequence validation exposed 6 replay vulnerability scenarios.",
-      c1_a: "Implemented monotonic sequence counters and HMAC verification to immediately drop duplicate or altered frames.",
-      c1_r: "<strong>Blocked 100% of 6 abnormal packet types across 20 replay/tampering trials</strong> while maintaining valid traffic flow.",
-      c1_proof: "Unauthorized command packets 6 → 0 (100% blocked)",
-      c1_log: "Verified across 20 trials of duplicate sequence replay and 1-bit payload tampering; all invalid frames were dropped at integrity check.",
-      c2_num: "CASE 02 // SYSTEMATIZATION · COMPOSURE",
-      c2_badge: "92% Review Time Saved",
-      c2_title: "Ingress Log Classification Rules to Accelerate Anomaly Triage",
-      c2_s: "Manually inspecting 500+ log lines per lab session caused delays in identifying critical security anomalies.",
-      c2_a: "Defined classification rules and priority tables for checksum errors, unauthorized sources, and repeated auth failures.",
-      c2_r: "<strong>Cut per-session log review time from 60 minutes to under 5 minutes</strong> with zero missed anomaly detections.",
-      c2_proof: "Log review time cut from 60m → under 5m",
-      c2_log: "Prioritized malformed headers and 5+ repeated auth failures, maintaining consistent triage baselines over 6 weeks.",
-      c3_num: "CASE 03 // COMMUNICATION · ADAPTABILITY",
-      c3_badge: "85% Fewer Inquiries",
-      c3_title: "3-Tier Least Privilege (PoLP) Separation & SOP Documentation",
-      c3_s: "Overlapping read, execute, and configuration permissions in the lab caused frequent operational confusion and questions.",
-      c3_a: "Separated roles into 3 privilege tiers and documented verification checklists and key rotation steps with team feedback.",
-      c3_r: "<strong>Reduced weekly access and SOP inquiries from 14 to 2</strong> and minimized workflow ordering errors.",
-      c3_proof: "Weekly access & SOP inquiries 14 → 2",
-      c3_log: "Combined role tiering with clear keyboard focus order and high-contrast visual cues to streamline operational verification.",
-      opsec_label: "03 // PURPOSE & DISCLOSURE POLICY (OPSEC)",
-      opsec_body:
-        "<strong>Purpose:</strong> Built for Security Engineer recruiters and evaluators to transparently review defensive fundamentals and verification logs. &nbsp;·&nbsp; " +
-        "<strong>Public:</strong> Name (Yujin Kang), security focus areas, 3 SAR lab cases, quantitative proof &nbsp;·&nbsp; " +
-        "<strong>Redacted:</strong> Personal contact info, affiliation names, internal credentials, secret keys, live coordinates",
-    },
-  };
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.05), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(0, 255, 136, 0.045), transparent 42%),
+    linear-gradient(rgba(31, 53, 92, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 53, 92, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  function updateThemeButtonLabel() {
-    if (!themeToggleBtn) return;
-    const dict = I18N[currentLang];
-    const isLight = currentTheme === "light";
-    themeToggleBtn.textContent = isLight ? dict.theme_to_dark : dict.theme_to_light;
-    themeToggleBtn.setAttribute("aria-pressed", String(isLight));
+/* 낮모드: 격자무늬 제거 + 밤모드와 대비되는 톤 */
+html[data-theme="light"] body {
+  background-image: linear-gradient(180deg, #dde8f5 0%, #eaf1f9 55%, #e2ebf5 100%);
+  background-size: auto;
+}
+
+/* ================= 낮모드 ↔ 야간모드 전환 시 짧고 은은한 전체 화면 지지직 효과 ================= */
+@keyframes themeSwitchGlitch {
+  0% {
+    filter: contrast(1.16) saturate(1.22);
   }
-
-  function triggerThemeGlitch() {
-    if (prefersReducedMotion.matches) return;
-
-    if (themeGlitchTimer) {
-      clearTimeout(themeGlitchTimer);
-      themeGlitchTimer = null;
-    }
-
-    if (siteShell) {
-      siteShell.classList.remove("is-theme-glitching");
-      void siteShell.offsetWidth;
-      siteShell.classList.add("is-theme-glitching");
-    }
-
-    if (heroBgImg) {
-      heroBgImg.classList.remove("is-img-glitching");
-      void heroBgImg.offsetWidth;
-      heroBgImg.classList.add("is-img-glitching");
-    }
-
-    if (heroGlitchFlash) {
-      heroGlitchFlash.classList.remove("is-flashing");
-      void heroGlitchFlash.offsetWidth;
-      heroGlitchFlash.classList.add("is-flashing");
-    }
-
-    themeGlitchTimer = setTimeout(() => {
-      if (siteShell) siteShell.classList.remove("is-theme-glitching");
-      if (heroBgImg) heroBgImg.classList.remove("is-img-glitching");
-      if (heroGlitchFlash) heroGlitchFlash.classList.remove("is-flashing");
-      themeGlitchTimer = null;
-    }, 240);
+  50% {
+    filter: contrast(1.28) saturate(1.32) brightness(1.03);
   }
-
-  function applyTheme(theme, withGlitch = false) {
-    currentTheme = theme === "light" ? "light" : "dark";
-
-    if (currentTheme === "light") {
-      document.documentElement.setAttribute("data-theme", "light");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-
-    if (heroBgImg) {
-      const nextSrc = HERO_IMAGES[currentTheme];
-      if (heroBgImg.getAttribute("src") !== nextSrc) {
-        heroBgImg.setAttribute("src", nextSrc);
-      }
-    }
-
-    if (withGlitch) {
-      triggerThemeGlitch();
-    }
-
-    try {
-      localStorage.setItem("portfolio_theme", currentTheme);
-    } catch (_) {}
-
-    updateThemeButtonLabel();
+  100% {
+    filter: none;
   }
+}
 
-  function runTypeFlicker(element, finalText, duration = 760) {
-    if (!element || prefersReducedMotion.matches) {
-      if (element) {
-        element.textContent = finalText;
-        element.setAttribute("data-text", finalText);
-      }
-      return;
-    }
-
-    const startTime = performance.now();
-    function update(now) {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const lockedCount = Math.floor(progress * finalText.length);
-      let output = "";
-
-      for (let i = 0; i < finalText.length; i++) {
-        const ch = finalText[i];
-        if (ch === " " || ch === "/" || ch === ":" || i < lockedCount) {
-          output += ch;
-        } else {
-          output += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        }
-      }
-
-      element.textContent = output;
-      element.setAttribute("data-text", output);
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        element.textContent = finalText;
-        element.setAttribute("data-text", finalText);
-      }
-    }
-    requestAnimationFrame(update);
+@keyframes heroImgGlitchSwap {
+  0% {
+    opacity: 0.84;
+    filter: contrast(1.24) saturate(1.2);
   }
-
-  function triggerHeroHighlight() {
-    if (sparkleDelayTimer) {
-      clearTimeout(sparkleDelayTimer);
-      sparkleDelayTimer = null;
-    }
-
-    const dict = I18N[currentLang];
-    const heroAttackWord = document.getElementById("heroAttackWord");
-    const heroVulnWord = document.getElementById("heroVulnWord");
-    const heroDefenseWord = document.getElementById("heroDefenseWord");
-    const heroNameWord = document.getElementById("heroNameWord");
-
-    const glitchTargets = [
-      { el: heroAttackWord, text: dict.attack_word },
-      { el: heroVulnWord, text: dict.vuln_word },
-    ];
-    const sparkleTargets = [heroDefenseWord, heroNameWord];
-
-    sparkleTargets.forEach((el) => {
-      if (el) el.classList.remove("is-sparkling");
-    });
-
-    glitchTargets.forEach(({ el, text }) => {
-      if (!el) return;
-      el.classList.remove("is-glitching");
-      void el.offsetWidth;
-      el.classList.add("is-glitching");
-      runTypeFlicker(el, text, 680);
-    });
-
-    sparkleDelayTimer = setTimeout(() => {
-      sparkleTargets.forEach((el) => {
-        if (!el) return;
-        el.classList.remove("is-sparkling");
-        void el.offsetWidth;
-        el.classList.add("is-sparkling");
-      });
-      sparkleDelayTimer = null;
-    }, 740);
+  50% {
+    opacity: 0.95;
+    filter: contrast(1.16);
   }
-
-  function applyLanguage(lang, runAnimation = false) {
-    currentLang = lang === "en" ? "en" : "ko";
-    const dict = I18N[currentLang];
-    document.documentElement.lang = currentLang;
-    document.title = dict.doc_title;
-
-    try {
-      localStorage.setItem("portfolio_lang", currentLang);
-    } catch (_) {}
-
-    if (langToggleBtn) {
-      langToggleBtn.textContent = dict.lang_btn;
-      langToggleBtn.setAttribute("aria-pressed", String(currentLang === "en"));
-    }
-
-    if (heroHeadline) {
-      heroHeadline.innerHTML = dict.headline_html;
-    }
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key]) {
-        el.textContent = dict[key];
-      }
-    });
-
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-html");
-      if (dict[key]) {
-        el.innerHTML = dict[key];
-      }
-    });
-
-    document.querySelectorAll(".btn-log").forEach((btn) => {
-      const isOpen = btn.getAttribute("aria-expanded") === "true";
-      btn.textContent = isOpen ? dict.log_btn_open : dict.log_btn_closed;
-    });
-
-    const masterBtn = document.getElementById("toggleAllBtn");
-    if (masterBtn) {
-      const allOpen = masterBtn.getAttribute("aria-expanded") === "true";
-      masterBtn.textContent = allOpen ? dict.toggle_all_open : dict.toggle_all_closed;
-    }
-
-    updateThemeButtonLabel();
-
-    if (runAnimation) {
-      triggerHeroHighlight();
-    } else {
-      const heroDefenseWord = document.getElementById("heroDefenseWord");
-      const heroNameWord = document.getElementById("heroNameWord");
-      if (heroDefenseWord) heroDefenseWord.classList.add("is-sparkling");
-      if (heroNameWord) heroNameWord.classList.add("is-sparkling");
-    }
+  100% {
+    opacity: 1;
+    filter: none;
   }
+}
 
-  if (tickBar) {
-    for (let i = 0; i < TOTAL_TICKS; i++) {
-      const tick = document.createElement("span");
-      tick.className = "tick";
-      tickBar.appendChild(tick);
-    }
+@keyframes heroFlashScan {
+  0% {
+    opacity: 0.26;
+    background-position: 0 0;
   }
-  const ticks = tickBar ? tickBar.querySelectorAll(".tick") : [];
-
-  function closeBootOverlay() {
-    if (uplinkTimer) {
-      clearInterval(uplinkTimer);
-      uplinkTimer = null;
-    }
-    if (bootOverlay) {
-      bootOverlay.classList.add("is-hidden");
-      bootOverlay.setAttribute("aria-hidden", "true");
-    }
-    triggerHeroHighlight();
+  100% {
+    opacity: 0;
+    background-position: 0 8px;
   }
+}
 
-  function runSatcomSequence() {
-    if (!bootOverlay) return;
+.site-shell.is-theme-glitching {
+  animation: themeSwitchGlitch 0.22s steps(2, end) forwards;
+}
 
-    if (prefersReducedMotion.matches) {
-      closeBootOverlay();
-      return;
-    }
+.hero-bg-img.is-img-glitching {
+  animation: heroImgGlitchSwap 0.22s steps(2, end) forwards;
+}
 
-    bootOverlay.classList.remove("is-hidden", "is-granted");
-    bootOverlay.removeAttribute("aria-hidden");
-    if (breachBox) breachBox.classList.remove("is-granted");
-
-    if (hudMainTitle) {
-      hudMainTitle.classList.remove("is-granted");
-      runTypeFlicker(hudMainTitle, "OVERRIDING...", 720);
-    }
-    if (hudMeterText) {
-      hudMeterText.textContent = "INJECTING PAYLOAD >";
-    }
-    if (bootTopStatus) {
-      bootTopStatus.textContent = "STATUS: [ BREACHING LINK... ]";
-    }
-
-    flickerElements.forEach((el) => {
-      const targetText = el.getAttribute("data-final") || el.textContent;
-      runTypeFlicker(el, targetText, 850);
-    });
-
-    ticks.forEach((t) => t.classList.remove("filled"));
-    hexLogItems.forEach((li) => li.classList.remove("active"));
-
-    let step = 0;
-    if (uplinkTimer) clearInterval(uplinkTimer);
-
-    uplinkTimer = setInterval(() => {
-      step += 1;
-      const pct = Math.min(100, Math.round((step / TOTAL_TICKS) * 100));
-
-      if (ticks[step - 1]) {
-        ticks[step - 1].classList.add("filled");
-      }
-      if (hudPercent) {
-        hudPercent.textContent = `${pct}%`;
-      }
-
-      const logIdx = Math.floor(((step - 1) / TOTAL_TICKS) * hexLogItems.length);
-      if (hexLogItems[logIdx]) {
-        hexLogItems[logIdx].classList.add("active");
-      }
-
-      if (step >= TOTAL_TICKS) {
-        clearInterval(uplinkTimer);
-        uplinkTimer = null;
-
-        bootOverlay.classList.add("is-granted");
-        if (breachBox) breachBox.classList.add("is-granted");
-        if (hudMainTitle) {
-          hudMainTitle.classList.add("is-granted");
-          runTypeFlicker(hudMainTitle, "ACCESS GRANTED", 380);
-        }
-        if (hudSubCode) {
-          runTypeFlicker(hudSubCode, "SATELLITE ROOT SHELL SPAWNED // LEO-SAT-01 SECURED", 380);
-        }
-        if (hudMeterText) {
-          hudMeterText.textContent = "AEROSPACE PORTAL UNLOCKED >";
-        }
-        if (bootTopStatus) {
-          bootTopStatus.textContent = "STATUS: [ ACCESS GRANTED ] 0 PII LEAKS";
-        }
-
-        setTimeout(closeBootOverlay, 720);
-      }
-    }, 62);
-  }
-
-  applyTheme(currentTheme, false);
-  applyLanguage(currentLang, false);
-  closeBootOverlay();
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", () => {
-      applyTheme(currentTheme === "light" ? "dark" : "light", true);
-    });
-  }
-
-  if (langToggleBtn) {
-    langToggleBtn.addEventListener("click", () => {
-      applyLanguage(currentLang === "ko" ? "en" : "ko", true);
-    });
-  }
-
-  if (skipBootBtn) {
-    skipBootBtn.addEventListener("click", closeBootOverlay);
-  }
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && bootOverlay && !bootOverlay.classList.contains("is-hidden")) {
-      closeBootOverlay();
-    }
-  });
-
-  if (replayBootBtn) {
-    replayBootBtn.addEventListener("click", runSatcomSequence);
-  }
-
-  const logButtons = document.querySelectorAll(".btn-log");
-  const toggleAllBtn = document.getElementById("toggleAllBtn");
-
-  function setLogState(button, expand) {
-    const targetId = button.getAttribute("aria-controls");
-    const logPanel = document.getElementById(targetId);
-    if (!logPanel) return;
-
-    const dict = I18N[currentLang];
-    button.setAttribute("aria-expanded", String(expand));
-    button.textContent = expand ? dict.log_btn_open : dict.log_btn_closed;
-
-    if (expand) {
-      if (logPanel.collapseTimer) {
-        clearTimeout(logPanel.collapseTimer);
-        logPanel.collapseTimer = null;
-      }
-      logPanel.classList.remove("is-collapsing");
-      logPanel.hidden = false;
-    } else {
-      if (logPanel.hidden) return;
-
-      if (prefersReducedMotion.matches) {
-        logPanel.classList.remove("is-collapsing");
-        logPanel.hidden = true;
-      } else {
-        logPanel.classList.remove("is-collapsing");
-        void logPanel.offsetWidth;
-        logPanel.classList.add("is-collapsing");
-
-        if (logPanel.collapseTimer) {
-          clearTimeout(logPanel.collapseTimer);
-        }
-        logPanel.collapseTimer = setTimeout(() => {
-          logPanel.hidden = true;
-          logPanel.classList.remove("is-collapsing");
-          logPanel.collapseTimer = null;
-        }, 270);
-      }
-    }
-  }
-
-  function syncMasterBtn() {
-    if (!toggleAllBtn) return;
-    const dict = I18N[currentLang];
-    const allOpen = Array.from(logButtons).every(
-      (btn) => btn.getAttribute("aria-expanded") === "true"
+.hero-glitch-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 255, 136, 0.12) 0px,
+      rgba(0, 255, 136, 0.12) 2px,
+      rgba(0, 229, 255, 0.08) 2px,
+      rgba(0, 229, 255, 0.08) 4px,
+      transparent 4px,
+      transparent 9px
     );
-    toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
-    toggleAllBtn.textContent = allOpen ? dict.toggle_all_open : dict.toggle_all_closed;
+}
+
+.hero-glitch-flash.is-flashing {
+  animation: heroFlashScan 0.2s steps(2, end) forwards;
+}
+
+/* ================= SCROLL REVEAL ================= */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================= RED -> NEON GREEN HACKING BOOT OVERLAY ================= */
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #020503;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(0, 255, 102, 0.08), transparent 62%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 255, 102, 0.025) 0px,
+      rgba(0, 255, 102, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  color: var(--hack-green);
+  font-family: var(--font-mono);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.boot-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-frame {
+  width: 100%;
+  max-width: 1280px;
+  height: 100%;
+  max-height: 700px;
+  border: 1px solid #065f46;
+  background: rgba(3, 10, 6, 0.97);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 16px;
+  box-shadow: 0 0 45px rgba(0, 255, 102, 0.16);
+}
+
+.boot-topbar,
+.boot-bottombar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border: 1px solid #064e3b;
+  background: #04130b;
+}
+
+.boot-status {
+  color: var(--hack-red);
+  text-shadow: 0 0 10px rgba(255, 46, 76, 0.65);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.boot-overlay.is-granted .boot-status {
+  color: var(--hack-green);
+  text-shadow: 0 0 12px rgba(0, 255, 102, 0.75);
+}
+
+.boot-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.64fr 0.88fr;
+  gap: 14px;
+  align-items: center;
+  flex: 1;
+  padding: 10px 0;
+  overflow: hidden;
+}
+
+.boot-col {
+  height: 100%;
+  border: 1px solid #064e3b;
+  background: #030b06;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.col-caption {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #34d399;
+  border-bottom: 1px solid #064e3b;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+
+.hex-log-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.71rem;
+}
+
+.hex-log-list li {
+  display: grid;
+  grid-template-columns: 74px 1fr 64px;
+  gap: 5px;
+  align-items: center;
+  color: #6ee7b7;
+  opacity: 0.35;
+}
+
+.hex-log-list li.active {
+  opacity: 1;
+  color: #ecfdf5;
+}
+
+.hex-log-list .hex {
+  color: #10b981;
+}
+
+.hex-log-list .st {
+  text-align: right;
+  color: var(--hack-green);
+  font-weight: 800;
+}
+
+.boot-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hud-breach-box {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--hack-red);
+  background: #120407;
+  padding: 9px;
+}
+
+.hud-breach-box.is-granted {
+  border-color: var(--hack-green);
+  background: #04140b;
+}
+
+.corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: var(--hack-red);
+  border-style: solid;
+}
+
+.hud-breach-box.is-granted .corner {
+  border-color: var(--hack-green);
+}
+
+.corner.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+.corner.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+.corner.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+.corner.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+.hud-breach-head {
+  background: var(--hack-red);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.hud-breach-box.is-granted .hud-breach-head {
+  background: var(--hack-green);
+  color: #021208;
+}
+
+.hud-breach-body {
+  padding: 6px 14px 11px;
+  text-align: center;
+}
+
+.satellite-stage {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2px;
+  color: var(--hack-red);
+}
+
+.hud-breach-box.is-granted .satellite-stage {
+  color: var(--hack-green);
+}
+
+.hud-main-title {
+  position: relative;
+  display: inline-block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--hack-red);
+  line-height: 1.12;
+  margin-bottom: 3px;
+}
+
+.hud-main-title.is-granted {
+  color: var(--hack-green);
+}
+
+.hud-sub-code {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: #fda4af;
+  margin-bottom: 9px;
+}
+
+.hud-breach-box.is-granted .hud-sub-code {
+  color: #a7f3d0;
+}
+
+.hud-meter-wrap {
+  border: 1px solid #7f1d1d;
+  background: #090204;
+  padding: 7px 11px;
+  margin-bottom: 9px;
+  text-align: left;
+}
+
+.hud-breach-box.is-granted .hud-meter-wrap {
+  border-color: #065f46;
+  background: #020b06;
+}
+
+.hud-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fecdd3;
+  margin-bottom: 5px;
+}
+
+.hud-breach-box.is-granted .hud-meter-label {
+  color: #6ee7b7;
+}
+
+.hud-percent {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--hack-red);
+}
+
+.hud-breach-box.is-granted .hud-percent {
+  color: var(--hack-green);
+}
+
+.tick-bar {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 3px;
+  height: 14px;
+}
+
+.tick {
+  background: #2b0910;
+}
+
+.tick.filled {
+  background: var(--hack-red);
+}
+
+.hud-breach-box.is-granted .tick.filled {
+  background: var(--hack-green);
+}
+
+.hazard-stripe {
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--hack-red),
+    var(--hack-red) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.hud-breach-box.is-granted .hazard-stripe {
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--hack-green),
+    var(--hack-green) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.module-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.71rem;
+}
+
+.module-list li {
+  display: flex;
+  justify-content: space-between;
+  color: #a7f3d0;
+}
+
+.mod-on {
+  color: var(--hack-green);
+  font-weight: 800;
+}
+
+.kinetic-block {
+  border-top: 1px solid #064e3b;
+  padding-top: 10px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  line-height: 1.7;
+  color: #ecfdf5;
+}
+
+.hl-red { background: var(--hack-red); color: #ffffff; padding: 0 4px; }
+.hl-green { background: var(--hack-green); color: #020804; padding: 0 4px; }
+.hl-amber { background: #facc15; color: #020804; padding: 0 4px; }
+.hl-white { background: #f8fafc; color: #020804; padding: 0 4px; }
+
+.boot-hw {
+  color: #34d399;
+  font-size: 0.7rem;
+}
+
+.skip-boot-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #020804;
+  background: var(--hack-green);
+  border: none;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+/* ================= SHELL & HEADER ================= */
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  flex-shrink: 0;
+  z-index: 100;
+  background: rgba(4, 7, 13, 0.96);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-theme="light"] .site-header {
+  background: rgba(219, 231, 246, 0.95);
+  border-bottom: 1px solid #b4c6dc;
+  box-shadow: 0 2px 10px rgba(11, 25, 44, 0.06);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.brand-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 8px var(--neon-green);
+}
+
+html[data-theme="light"] .brand-dot {
+  box-shadow: none;
+}
+
+.brand-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+@keyframes ledPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--neon-green);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px var(--neon-green);
+  }
+}
+
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+
+html[data-theme="light"] .live-status-pill {
+  background: rgba(15, 118, 110, 0.1);
+  border-color: rgba(15, 118, 110, 0.35);
+}
+
+.pulse-led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  animation: ledPulse 2.2s ease-in-out infinite;
+}
+
+html[data-theme="light"] .pulse-led {
+  animation: none;
+}
+
+.header-sections {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+html[data-theme="light"] .header-sections {
+  border-left-color: #b4c6dc;
+  border-right-color: #b4c6dc;
+}
+
+.section-link {
+  position: relative;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.section-link:hover {
+  color: var(--text-primary);
+}
+
+.section-link.is-active {
+  color: var(--neon-green);
+  font-weight: 700;
+  background: rgba(0, 255, 136, 0.12);
+}
+
+html[data-theme="light"] .section-link.is-active {
+  background: rgba(15, 118, 110, 0.12);
+}
+
+.section-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -2px;
+  height: 2px;
+  background: var(--neon-green);
+}
+
+html[data-theme="light"] .section-link.is-active::after {
+  box-shadow: none;
+}
+
+.header-utils {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.text-link {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-right: 2px;
+}
+
+.text-link:hover {
+  color: var(--neon-cyan);
+}
+
+.btn-util-pill {
+  font-family: var(--font-sans);
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+  padding: 2px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-util-pill:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+html[data-theme="light"] .btn-util-pill {
+  background: #edf3fa;
+  border-color: #9cb3cf;
+  color: #0b192c;
+}
+
+html[data-theme="light"] .btn-util-pill:hover {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+.btn-neon-sm {
+  font-family: var(--font-sans);
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.5);
+  border-radius: 5px;
+  padding: 2px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-neon-sm:hover {
+  background: rgba(0, 255, 136, 0.2);
+}
+
+html[data-theme="light"] .btn-neon-sm {
+  background: rgba(15, 118, 110, 0.1);
+  border-color: rgba(15, 118, 110, 0.45);
+  font-weight: 600;
+}
+
+/* ================= 1. HERO BAND (한 화면 구도 + 글 하단 배치 + 지구·위성·태양 선명 노출) ================= */
+.hero-fullscreen {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: clamp(290px, 34vh, 360px);
+  background-color: #040914;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+html[data-theme="light"] .hero-fullscreen {
+  background-color: #cbdcf0;
+  border-bottom: 1px solid #b4c6dc;
+  box-shadow: 0 6px 20px rgba(11, 25, 44, 0.08);
+}
+
+/* 밤에는 지구의 반짝이는 야경과 위성이, 낮에는 밝은 지구와 태양 구도가 잘 보이도록 배치 */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 48%;
+  display: block;
+}
+
+html[data-theme="light"] .hero-bg-img {
+  object-position: 62% 38%;
+}
+
+/* 밤모드: 지구 본체와 반짝임이 보이도록 좌측 하단만 은은하게 어둡게 처리 */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 7, 13, 0.78) 0%,
+      rgba(4, 7, 13, 0.42) 45%,
+      rgba(4, 7, 13, 0.04) 75%,
+      rgba(4, 7, 13, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 35%,
+      rgba(4, 7, 13, 0.76) 100%
+    );
+  pointer-events: none;
+}
+
+/* 낮모드: 글자 뒤에 흰 배경을 깔지 않고, 하단 텍스트 가독성만 살짝 확보 */
+html[data-theme="light"] .hero-scrim {
+  background: linear-gradient(
+    180deg,
+    transparent 52%,
+    rgba(226, 237, 250, 0.48) 100%
+  );
+}
+
+.hero-hud-grid {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 229, 255, 0.025) 0px,
+    rgba(0, 229, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+html[data-theme="light"] .hero-hud-grid {
+  display: none;
+}
+
+/* 글 위치: 아래로 내려 위쪽 여백을 살리고 빈 느낌 해소 */
+.hero-content-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 18px 14px;
+}
+
+.hero-copy {
+  max-width: 700px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #22d3ee;
+  margin-bottom: 5px;
+}
+
+html[data-theme="light"] .hero-eyebrow {
+  color: #1d4ed8;
+}
+
+/* 사진이 커진 만큼 히어로 제목 및 설명 글씨 크기 확대 */
+.hero-copy h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.42rem, 1.9vw, 1.78rem);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 7px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="light"] .hero-copy h1 {
+  color: #0b192c;
+  font-weight: 500;
+  text-shadow: none;
+}
+
+/* ================= 히어로 '공격·취약점' 지지직 + '방어·강유진' 강조 ================= */
+.glitch-word {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+  transition: color 0.25s ease;
+}
+
+html[data-theme="light"] .glitch-word {
+  color: #0b192c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(190, 18, 60, 0.45);
+  text-underline-offset: 4px;
+}
+
+.neon-sparkle-word {
+  display: inline-block;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+html[data-theme="light"] .neon-sparkle-word {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.hero-name {
+  font-weight: 700;
+}
+
+html[data-theme="light"] .hero-name {
+  color: #1d4ed8;
+  border-bottom: 2px solid #1d4ed8;
+  padding-bottom: 1px;
+}
+
+@keyframes vulnGlitchPatch {
+  0% {
+    color: var(--hack-red);
+    transform: translate(0, 0) skewX(0deg);
+    text-shadow: -2px 0 var(--hack-red), 2px 0 #00e5ff;
+  }
+  20% {
+    color: var(--hack-red);
+    transform: translate(-3px, 1px) skewX(-12deg);
+    text-shadow: 3px 0 var(--hack-red), -3px 0 #00e5ff;
+  }
+  40% {
+    color: #00e5ff;
+    transform: translate(3px, -1px) skewX(10deg);
+    text-shadow: -2px 0 var(--hack-red), 2px 0 #00ff88;
+  }
+  60% {
+    color: var(--hack-red);
+    transform: translate(-2px, 0) skewX(-6deg);
+    text-shadow: 2px 0 #00e5ff;
+  }
+  80% {
+    color: #00ff88;
+    transform: translate(1px, 0) skewX(3deg);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+  }
+  100% {
+    color: inherit;
+    transform: translate(0, 0) skewX(0deg);
+    text-shadow: none;
+  }
+}
+
+.glitch-word.is-glitching {
+  animation: vulnGlitchPatch 0.75s steps(2, end) forwards;
+}
+
+/* 낮모드에서는 네온 발광 애니메이션 대신 짙은 색·언더라인 강조만 적용 */
+html[data-theme="light"] .glitch-word.is-glitching {
+  animation: none;
+  color: #be123c;
+}
+
+@keyframes neonTextSparkle {
+  0% {
+    color: #ffffff;
+    text-shadow: none;
+  }
+  15% {
+    color: #00ff88;
+    text-shadow: 0 0 18px rgba(0, 255, 136, 1), 0 0 6px rgba(255, 255, 255, 0.9);
+  }
+  30% {
+    color: #a7f3d0;
+    text-shadow: 0 0 5px rgba(0, 255, 136, 0.35);
+  }
+  48% {
+    color: #00ff88;
+    text-shadow: 0 0 22px rgba(0, 255, 136, 1), 0 0 8px rgba(0, 229, 255, 0.8);
+  }
+  66% {
+    color: #a7f3d0;
+    text-shadow: 0 0 6px rgba(0, 255, 136, 0.4);
+  }
+  84% {
+    color: #00ff88;
+    text-shadow: 0 0 18px rgba(0, 255, 136, 0.95), 0 0 5px rgba(255, 255, 255, 0.85);
+  }
+  100% {
+    color: #00ff88;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.7), 0 0 3px rgba(0, 255, 136, 0.9);
+  }
+}
+
+.neon-sparkle-word.is-sparkling {
+  color: #00ff88;
+  text-shadow: 0 0 12px rgba(0, 255, 136, 0.7), 0 0 3px rgba(0, 255, 136, 0.9);
+  animation: neonTextSparkle 1.35s ease-in-out forwards;
+}
+
+/* 낮모드 전용: 네온 대신 딥 틸 / 딥 코발트 + 굵기·언더라인 강조 */
+html[data-theme="light"] .neon-sparkle-word.is-sparkling {
+  animation: none;
+  color: #0f766e;
+  text-shadow: none;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .hero-name.is-sparkling {
+  color: #1d4ed8;
+  text-shadow: none;
+  border-bottom: 2px solid #1d4ed8;
+  padding-bottom: 1px;
+}
+
+.hero-lead {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.42;
+  color: #f1f5f9;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="light"] .hero-lead {
+  font-weight: 400;
+  color: #16283e;
+  text-shadow: none;
+}
+
+.hero-bottom-strip {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(4, 7, 13, 0.9);
+}
+
+html[data-theme="light"] .hero-bottom-strip {
+  border-top: 1px solid #b4c6dc;
+  background: rgba(226, 237, 250, 0.88);
+}
+
+.hero-strip-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  flex: 1;
+}
+
+.strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 8px;
+  border-left: 2px solid rgba(0, 229, 255, 0.45);
+}
+
+html[data-theme="light"] .strip-item {
+  border-left-color: #1d4ed8;
+}
+
+.strip-code {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #22d3ee;
+}
+
+html[data-theme="light"] .strip-code {
+  color: #1d4ed8;
+}
+
+.strip-text {
+  font-size: 0.7rem;
+  line-height: 1.24;
+  color: #f1f5f9;
+}
+
+html[data-theme="light"] .strip-text {
+  color: #16283e;
+  font-weight: 500;
+}
+
+/* ================= MAIN CONTAINER (한 화면에 들어오도록 컴팩트 배치) ================= */
+.container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 18px 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+/* 2. 관심 영역 섹션 */
+.infra-section {
+  padding: 3px 6px 7px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.section-header-compact {
+  margin-bottom: 5px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--neon-cyan);
+  margin-bottom: 1px;
+}
+
+h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 1.2vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] h2 {
+  font-weight: 700;
+}
+
+.infra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.infra-card {
+  position: relative;
+  background: linear-gradient(135deg, #0e1d3a 0%, #081122 100%);
+  border: 1px solid #264373;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  min-height: 58px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="light"] .infra-card {
+  background: #f6f9fd;
+  border: 1px solid #bccce0;
+  border-left: 4px solid #1d4ed8;
+  box-shadow: 0 3px 10px rgba(11, 25, 44, 0.06);
+}
+
+.infra-card:hover {
+  border-color: rgba(0, 229, 255, 0.65);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(0, 229, 255, 0.14);
+}
+
+html[data-theme="light"] .infra-card:hover {
+  border-color: #1d4ed8;
+  border-left-color: #0f766e;
+  box-shadow: 0 6px 16px rgba(11, 25, 44, 0.1);
+}
+
+.infra-img-wrap {
+  position: relative;
+  width: 122px;
+  flex-shrink: 0;
+  background: #070e1c;
+  border-right: 1px solid #1f355c;
+  overflow: hidden;
+}
+
+html[data-theme="light"] .infra-img-wrap {
+  border-right-color: #cbd8e8;
+}
+
+.infra-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.infra-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  color: #00ff88;
+  background: rgba(6, 13, 27, 0.94);
+  border: 1px solid rgba(0, 255, 136, 0.5);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+html[data-theme="light"] .infra-badge {
+  color: #ffffff;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.infra-card figcaption {
+  padding: 5px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.infra-card figcaption strong {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .infra-card figcaption strong {
+  font-weight: 700;
+}
+
+.infra-card figcaption span {
+  font-size: 0.7rem;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .infra-card figcaption span {
+  font-weight: 400;
+}
+
+/* 3. 핵심 지표 섹션 */
+.metrics-section {
+  padding: 3px 6px 7px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.metric-item {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 29, 58, 0.92) 0%, rgba(8, 17, 34, 0.95) 100%);
+  border: 1px solid #223b66;
+  border-top: 2.5px solid var(--neon-green);
+  border-radius: 7px;
+  padding: 5px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  box-shadow: inset 0 1px 0 rgba(0, 255, 136, 0.12);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="light"] .metric-item {
+  background: #f6f9fd;
+  border: 1px solid #bccce0;
+  border-top: 3px solid #0f766e;
+  box-shadow: 0 3px 10px rgba(11, 25, 44, 0.06);
+}
+
+.metric-item:hover {
+  border-color: rgba(0, 255, 136, 0.75);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 255, 136, 0.14);
+}
+
+html[data-theme="light"] .metric-item:hover {
+  border-color: #0f766e;
+  box-shadow: 0 6px 16px rgba(11, 25, 44, 0.1);
+}
+
+.metric-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-tag {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--neon-cyan);
+}
+
+.metric-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 6px var(--neon-green);
+}
+
+html[data-theme="light"] .metric-dot {
+  box-shadow: none;
+}
+
+.metric-num {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--neon-green);
+  line-height: 1.12;
+  text-shadow: 0 0 12px rgba(0, 255, 136, 0.22);
+}
+
+html[data-theme="light"] .metric-num {
+  text-shadow: none;
+}
+
+.metric-label {
+  font-size: 0.68rem;
+  font-weight: 300;
+  line-height: 1.22;
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .metric-label {
+  font-weight: 400;
+}
+
+.metric-bar {
+  margin-top: 3px;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+html[data-theme="light"] .metric-bar {
+  background: #d2dfee;
+}
+
+.metric-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+}
+
+html[data-theme="light"] .metric-bar span {
+  background: linear-gradient(90deg, #1d4ed8, #0f766e);
+  box-shadow: none;
+}
+
+/* 4. 검증 사례 섹션 */
+.cases-section {
+  flex: 1;
+  padding: 3px 6px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.btn-outline {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--neon-cyan);
+  background: rgba(11, 22, 44, 0.94);
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  border-radius: 5px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html[data-theme="light"] .btn-outline {
+  background: #f6f9fd;
+  border-color: #1d4ed8;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(11, 25, 44, 0.05);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 229, 255, 0.14);
+}
+
+.case-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.case-card {
+  position: relative;
+  background: linear-gradient(180deg, #0e1d3a 0%, #081122 100%);
+  border: 1px solid #264373;
+  border-radius: 7px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+html[data-theme="light"] .case-card {
+  background: #f6f9fd;
+  border: 1px solid #bccce0;
+  border-top: 3px solid #1d4ed8;
+  box-shadow: 0 3px 10px rgba(11, 25, 44, 0.06);
+}
+
+.case-card:hover {
+  border-color: rgba(0, 255, 136, 0.65);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 255, 136, 0.14);
+}
+
+html[data-theme="light"] .case-card:hover {
+  border-color: #0f766e;
+  border-top-color: #0f766e;
+  box-shadow: 0 8px 18px rgba(11, 25, 44, 0.1);
+}
+
+.case-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.case-num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+}
+
+.case-badge {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.12);
+  border: 1px solid rgba(0, 255, 136, 0.45);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .case-badge {
+  background: #e6f4f1;
+  border-color: #0f766e;
+  color: #0f766e;
+  font-weight: 700;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.26;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+html[data-theme="light"] h3 {
+  font-weight: 700;
+}
+
+.sar-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e345c;
+  flex: 1;
+}
+
+html[data-theme="light"] .sar-grid {
+  border-bottom-color: #cbd8e8;
+}
+
+.sar-block dt {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 1px;
+}
+
+html[data-theme="light"] .sar-block dt {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.sar-block dd {
+  font-size: 0.71rem;
+  font-weight: 300;
+  line-height: 1.32;
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .sar-block dd {
+  font-weight: 400;
+}
+
+.sar-block dd strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+html[data-theme="light"] .sar-block dd strong {
+  color: #0f766e;
+  font-weight: 700;
+  border-bottom: 1.5px solid rgba(15, 118, 110, 0.45);
+}
+
+.case-bottom {
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.proof-summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.69rem;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .proof-summary {
+  font-weight: 600;
+}
+
+.proof-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.14);
+  border-radius: 3px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .proof-tag {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-log {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: #132547;
+  border: 1px solid #2e4f88;
+  border-radius: 5px;
+  padding: 2px 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+html[data-theme="light"] .btn-log {
+  background: #e2ebf5;
+  border-color: #9cb3cf;
+  color: #0b192c;
+  font-weight: 600;
+}
+
+.btn-log:hover {
+  border-color: var(--neon-cyan);
+}
+
+.btn-log[aria-expanded="true"] {
+  background: var(--neon-green);
+  border-color: var(--neon-green);
+  color: #030705;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .btn-log[aria-expanded="true"] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.verify-log {
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: #070f1e;
+  border: 1px solid #223b66;
+  border-left: 2px solid var(--neon-green);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  line-height: 1.34;
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .verify-log {
+  background: #eaf1f9;
+  border-color: #b4c6dc;
+  border-left: 3px solid #0f766e;
+}
+
+.verify-log[hidden] {
+  display: none;
+}
+
+/* ================= 상세 검증 로그 접힐 때 박스 지지직(CRT GLITCH CLOSE) 효과 ================= */
+@keyframes logGlitchCollapse {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scaleY(1);
+    filter: none;
+  }
+  20% {
+    opacity: 0.9;
+    transform: translateX(-4px) skewX(-6deg) scaleY(0.95);
+    border-color: var(--hack-red);
+    box-shadow: -3px 0 0 rgba(255, 46, 76, 0.7), 3px 0 0 rgba(0, 229, 255, 0.7);
+  }
+  45% {
+    opacity: 0.75;
+    transform: translateX(4px) skewX(8deg) scaleY(0.65);
+    border-color: var(--neon-cyan);
+  }
+  75% {
+    opacity: 0.55;
+    transform: translateX(-2px) scaleY(0.18);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 14px rgba(0, 255, 136, 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0) scaleY(0.02);
+  }
+}
+
+.verify-log.is-collapsing {
+  overflow: hidden;
+  transform-origin: center center;
+  pointer-events: none;
+  animation: logGlitchCollapse 0.28s steps(4, end) forwards;
+}
+
+/* ================= 섹션 이동 클릭 시 지속 타겟 강조 ================= */
+@keyframes sectionTargetEnter {
+  0% {
+    box-shadow: 0 0 0 2px var(--neon-cyan), 0 0 20px rgba(0, 229, 255, 0.3);
+    background-color: rgba(0, 229, 255, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.55), 0 0 14px rgba(0, 255, 136, 0.14);
+    background-color: rgba(0, 255, 136, 0.04);
+  }
+}
+
+.is-targeted {
+  border-radius: 8px;
+  padding-left: 8px;
+  padding-right: 8px;
+  box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.55), 0 0 14px rgba(0, 255, 136, 0.14);
+  background-color: rgba(0, 255, 136, 0.04);
+  animation: sectionTargetEnter 0.45s ease-out forwards;
+}
+
+html[data-theme="light"] .is-targeted {
+  animation: none;
+  box-shadow: 0 0 0 1.5px #1d4ed8;
+  background-color: rgba(29, 78, 216, 0.04);
+}
+
+/* 5. 푸터 */
+.site-footer {
+  margin-top: auto;
+  padding: 6px 6px 2px;
+  border-top: 1px solid var(--border-subtle);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.footer-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  flex-shrink: 0;
+}
+
+.footer-row strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  logButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const isOpen = btn.getAttribute("aria-expanded") === "true";
-      setLogState(btn, !isOpen);
-      syncMasterBtn();
-    });
-  });
-
-  if (toggleAllBtn) {
-    toggleAllBtn.addEventListener("click", () => {
-      const shouldExpand = toggleAllBtn.getAttribute("aria-expanded") !== "true";
-      logButtons.forEach((btn) => setLogState(btn, shouldExpand));
-      syncMasterBtn();
-    });
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  const sectionLinks = document.querySelectorAll(".section-link");
-  const jumpAnchors = document.querySelectorAll('a[href^="#"]');
-
-  function clearSectionHighlight() {
-    sectionLinks.forEach((link) => link.classList.remove("is-active"));
-    document.querySelectorAll(".is-targeted").forEach((el) => {
-      el.classList.remove("is-targeted");
-    });
+  .site-shell.is-theme-glitching,
+  .hero-bg-img.is-img-glitching,
+  .hero-glitch-flash.is-flashing,
+  .verify-log.is-collapsing {
+    animation: none !important;
   }
 
-  function highlightSection(targetEl, hashId) {
-    if (!targetEl) return;
-
-    clearSectionHighlight();
-
-    sectionLinks.forEach((link) => {
-      const isMatch = link.getAttribute("href") === hashId;
-      link.classList.toggle("is-active", isMatch);
-    });
-
-    void targetEl.offsetWidth;
-    targetEl.classList.add("is-targeted");
+  .is-targeted {
+    animation: none !important;
+    box-shadow: 0 0 0 2px var(--neon-green);
+    background-color: rgba(0, 255, 136, 0.05);
   }
 
-  jumpAnchors.forEach((anchor) => {
-    anchor.addEventListener("click", (e) => {
-      const hash = anchor.getAttribute("href");
-      if (!hash || hash === "#") return;
+  .glitch-word.is-glitching,
+  .neon-sparkle-word.is-sparkling {
+    animation: none !important;
+  }
+}
 
-      const targetEl = document.querySelector(hash);
-      if (!targetEl) return;
-
-      e.preventDefault();
-      targetEl.scrollIntoView({
-        behavior: prefersReducedMotion.matches ? "auto" : "smooth",
-        block: "nearest",
-      });
-
-      if (hash === "#hero") {
-        clearSectionHighlight();
-      } else {
-        highlightSection(targetEl, hash);
-      }
-    });
-  });
-
-  document.querySelectorAll(".reveal").forEach((el) => {
-    el.classList.add("is-revealed");
-  });
-});
+@media (max-width: 960px) {
+  .boot-grid {
+    grid-template-columns: 1fr;
+  }
+  .boot-col,
+  .header-sections,
+  .live-status-pill {
+    display: none;
+  }
+  .strip-grid,
+  .infra-grid,
+  .case-list {
+    grid-template-columns: 1fr;
+  }
+  .metrics-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
