@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (heroBgImg) heroBgImg.classList.remove("is-img-glitching");
       if (heroGlitchFlash) heroGlitchFlash.classList.remove("is-flashing");
       themeGlitchTimer = null;
-    }, 410);
+    }, 250);
   }
 
   function applyTheme(theme, withGlitch = false) {
