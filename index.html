@@ -16,7 +16,7 @@
 </head>
 <body>
   <!-- ================= RED -> NEON GREEN HACKING & SATELLITE BOOT HUD ================= -->
-  <div class="boot-overlay is-hidden" id="bootOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="보안 링크 승인 화면">
+  <div class="boot-overlay" id="bootOverlay" role="dialog" aria-modal="true" aria-label="보안 링크 승인 화면">
     <div class="boot-frame">
       <div class="boot-topbar">
         <span class="flicker-text" data-final="SEC.LINK v9.4 // PACKET & LOG VERIFICATION">SEC.LINK v9.4 // PACKET &amp; LOG VERIFICATION</span>
@@ -215,14 +215,14 @@
       </div>
     </header>
 
-    <!-- 1. 히어로 섹션 (야간모드: 밤의 지구 야경 + 위성 / 낮모드: 밝은 낮 지구 + 위성) -->
+    <!-- 1. 히어로 섹션 -->
     <section class="hero-fullscreen" id="hero" aria-label="소개, 주요 활동 및 근거 요약">
-     <img
-  class="hero-bg-img"
-  id="heroBgImg"
-  src="https://raw.githubusercontent.com/yujinkkkkkkk/security/b8cdc24d8497b7bd307999b35de75651272a3e8d/hero-night.jpg"
-  alt="궤도상 인공위성과 지구 전경"
-/>
+      <img
+        class="hero-bg-img"
+        id="heroBgImg"
+        src="./hero-night.jpg"
+        alt="궤도상 인공위성과 지구 전경"
+      />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-hud-grid" aria-hidden="true"></div>
       <div class="hero-glitch-flash" id="heroGlitchFlash" aria-hidden="true"></div>
@@ -273,7 +273,7 @@
           <figure class="infra-card reveal">
             <div class="infra-img-wrap">
               <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/SGANT_Ku-band_antennas_on_ISS_(ISS050-E-000940).jpg?width=900"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/SGANT_Ku-band_antennas_on_ISS_(ISS050-E-000940).jpg?width=1200"
                 alt="궤도 통신 안테나 구조 참고 이미지"
                 onerror="this.style.display='none'"
               />
@@ -288,7 +288,7 @@
           <figure class="infra-card reveal">
             <div class="infra-img-wrap">
               <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/PIA25136.jpg?width=900"
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/PIA25136.jpg?width=1200"
                 alt="지상 수신 안테나 인프라 참고 이미지"
                 onerror="this.style.display='none'"
               />
