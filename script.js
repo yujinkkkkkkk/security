@@ -20,9 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroGlitchFlash = document.getElementById("heroGlitchFlash");
 
   const HERO_IMAGES = {
-    dark: "./hero-night.jpg",
-    light: "./hero-day.jpg",
-  };
+  dark: "https://github.com/yujinkkkkkkk/security/blob/main/hero-night.jpg?raw=true",
+  light: "https://github.com/yujinkkkkkkk/security/blob/main/hero-day.jpg?raw=true",
+};
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
