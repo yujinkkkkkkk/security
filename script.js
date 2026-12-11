@@ -20,9 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroGlitchFlash = document.getElementById("heroGlitchFlash");
 
   const HERO_IMAGES = {
-  dark: "https://github.com/yujinkkkkkkk/security/blob/main/hero-night.jpg?raw=true",
-  light: "https://github.com/yujinkkkkkkk/security/blob/main/hero-day.jpg?raw=true",
-};
+    dark: "https://github.com/yujinkkkkkkk/security/blob/main/hero-night.jpg?raw=true",
+    light: "https://github.com/yujinkkkkkkk/security/blob/main/hero-day.jpg?raw=true",
+  };
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (heroBgImg) heroBgImg.classList.remove("is-img-glitching");
       if (heroGlitchFlash) heroGlitchFlash.classList.remove("is-flashing");
       themeGlitchTimer = null;
-    }, 380);
+    }, 410);
   }
 
   function applyTheme(theme, withGlitch = false) {
@@ -471,8 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   applyTheme(currentTheme, false);
   applyLanguage(currentLang, false);
-  // 처음 페이지 진입 시 인트로 화면이 먼저 자동으로 재생되도록 실행
-  runSatcomSequence();
+  closeBootOverlay();
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
@@ -536,7 +535,7 @@ document.addEventListener("DOMContentLoaded", () => {
           logPanel.hidden = true;
           logPanel.classList.remove("is-collapsing");
           logPanel.collapseTimer = null;
-        }, 250);
+        }, 270);
       }
     }
   }
