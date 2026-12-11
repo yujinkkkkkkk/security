@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const breachBox = document.getElementById("hudBreachBox");
   const skipBootBtn = document.getElementById("skipBootBtn");
   const replayBootBtn = document.getElementById("replayBootBtn");
-  const themeToggleBtn = document.getElementById("themeToggleBtn");
   const langToggleBtn = document.getElementById("langToggleBtn");
   const tickBar = document.getElementById("tickBar");
   const hudPercent = document.getElementById("hudPercent");
@@ -15,28 +14,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const flickerElements = document.querySelectorAll(".flicker-text");
   const heroHeadline = document.getElementById("heroHeadline");
 
-  const siteShell = document.getElementById("siteShell");
-  const heroBgImg = document.getElementById("heroBgImg");
-  const heroGlitchFlash = document.getElementById("heroGlitchFlash");
-
-  const HERO_IMAGES = {
-    dark: "https://github.com/yujinkkkkkkk/security/blob/main/hero-night.jpg?raw=true",
-    light: "https://github.com/yujinkkkkkkk/security/blob/main/hero-day.jpg?raw=true",
-  };
-
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
   let uplinkTimer = null;
   let sparkleDelayTimer = null;
-  let themeGlitchTimer = null;
 
   let currentLang = "ko";
-  let currentTheme = "dark";
-
   try {
     if (localStorage.getItem("portfolio_lang") === "en") currentLang = "en";
-    if (localStorage.getItem("portfolio_theme") === "light") currentTheme = "light";
   } catch (_) {}
 
   const I18N = {
@@ -47,8 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
       nav_cases: "실습 사례",
       nav_opsec: "공개 원칙",
       btn_replay: "↻ 인트로 다시보기",
-      theme_to_light: "☀ 낮모드",
-      theme_to_dark: "🌙 야간모드",
       lang_btn: "🌐 EN",
       attack_word: "공격",
       vuln_word: "취약점",
@@ -118,8 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
       nav_cases: "Case Studies",
       nav_opsec: "OPSEC Policy",
       btn_replay: "↻ Replay Intro",
-      theme_to_light: "☀ Day Mode",
-      theme_to_dark: "🌙 Night Mode",
       lang_btn: "🌐 KR",
       attack_word: "Attacks",
       vuln_word: "Vulnerabilities",
@@ -183,75 +165,6 @@ document.addEventListener("DOMContentLoaded", () => {
         "<strong>Redacted:</strong> Personal contact info, affiliation names, internal credentials, secret keys, live coordinates",
     },
   };
-
-  function updateThemeButtonLabel() {
-    if (!themeToggleBtn) return;
-    const dict = I18N[currentLang];
-    const isLight = currentTheme === "light";
-    themeToggleBtn.textContent = isLight ? dict.theme_to_dark : dict.theme_to_light;
-    themeToggleBtn.setAttribute("aria-pressed", String(isLight));
-  }
-
-  function triggerThemeGlitch() {
-    if (prefersReducedMotion.matches) return;
-
-    if (themeGlitchTimer) {
-      clearTimeout(themeGlitchTimer);
-      themeGlitchTimer = null;
-    }
-
-    if (siteShell) {
-      siteShell.classList.remove("is-theme-glitching");
-      void siteShell.offsetWidth;
-      siteShell.classList.add("is-theme-glitching");
-    }
-
-    if (heroBgImg) {
-      heroBgImg.classList.remove("is-img-glitching");
-      void heroBgImg.offsetWidth;
-      heroBgImg.classList.add("is-img-glitching");
-    }
-
-    if (heroGlitchFlash) {
-      heroGlitchFlash.classList.remove("is-flashing");
-      void heroGlitchFlash.offsetWidth;
-      heroGlitchFlash.classList.add("is-flashing");
-    }
-
-    themeGlitchTimer = setTimeout(() => {
-      if (siteShell) siteShell.classList.remove("is-theme-glitching");
-      if (heroBgImg) heroBgImg.classList.remove("is-img-glitching");
-      if (heroGlitchFlash) heroGlitchFlash.classList.remove("is-flashing");
-      themeGlitchTimer = null;
-    }, 240);
-  }
-
-  function applyTheme(theme, withGlitch = false) {
-    currentTheme = theme === "light" ? "light" : "dark";
-
-    if (currentTheme === "light") {
-      document.documentElement.setAttribute("data-theme", "light");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-
-    if (heroBgImg) {
-      const nextSrc = HERO_IMAGES[currentTheme];
-      if (heroBgImg.getAttribute("src") !== nextSrc) {
-        heroBgImg.setAttribute("src", nextSrc);
-      }
-    }
-
-    if (withGlitch) {
-      triggerThemeGlitch();
-    }
-
-    try {
-      localStorage.setItem("portfolio_theme", currentTheme);
-    } catch (_) {}
-
-    updateThemeButtonLabel();
-  }
 
   function runTypeFlicker(element, finalText, duration = 760) {
     if (!element || prefersReducedMotion.matches) {
@@ -375,8 +288,6 @@ document.addEventListener("DOMContentLoaded", () => {
       masterBtn.textContent = allOpen ? dict.toggle_all_open : dict.toggle_all_closed;
     }
 
-    updateThemeButtonLabel();
-
     if (runAnimation) {
       triggerHeroHighlight();
     } else {
@@ -483,15 +394,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 62);
   }
 
-  applyTheme(currentTheme, false);
   applyLanguage(currentLang, false);
   closeBootOverlay();
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", () => {
-      applyTheme(currentTheme === "light" ? "dark" : "light", true);
-    });
-  }
 
   if (langToggleBtn) {
     langToggleBtn.addEventListener("click", () => {
