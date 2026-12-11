@@ -19,10 +19,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroBgImg = document.getElementById("heroBgImg");
   const heroGlitchFlash = document.getElementById("heroGlitchFlash");
 
-  const HERO_IMAGES = {
-    dark: "https://github.com/yujinkkkkkkk/portfolio-assets/blob/main/hero-night.jpg?raw=true",
-    light: "https://github.com/yujinkkkkkkk/portfolio-assets/blob/main/hero-day.jpg?raw=true",
-  };
+ const HERO_IMAGES = {
+  dark: "https://raw.githubusercontent.com/yujinkkkkkkk/security/b8cdc24d8497b7bd307999b35de75651272a3e8d/hero-night.jpg",
+  light: "https://raw.githubusercontent.com/yujinkkkkkkk/security/b8cdc24d8497b7bd307999b35de75651272a3e8d/hero-day.jpg",
+};
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
