@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
-  const INTRO_SEEN_KEY = "yujin_portfolio_intro_seen_v2";
+  const INTRO_SEEN_KEY = "yujin_portfolio_intro_seen_v3";
   let uplinkTimer = null;
   let bootAutoCloseTimer = null;
   let sparkleDelayTimer = null;
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
       strip1_text: "보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산",
       strip2_code: "활동 · 보안관련 실습",
       strip2_text: "랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습 · Cisco Packet Tracer 실습",
-      strip3_code: "근거 · 장점 및 강점",
+      strip3_code: "장점 및 강점",
       strip3_text: "집요함 · 침착함 · 협동심",
       domain_title: "관심분야",
       f1_title: "보안 솔루션 엔지니어",
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
       hobby_title: "취미",
       h1_title: "퍼즐 맞추기 · 루미큐브",
       h1_desc: "조각·숫자 패턴을 조합하며 집중력과 논리력을 키웁니다.",
-      h2_title: "별관측 동아리",
+      h2_title: "별관측",
       h2_desc: "밤하늘 관측으로 우주방산 분야의 탐구심을 넓힙니다.",
       practice_title: "보안관련 실습",
       toggle_all_open: "전체 로그 접기",
