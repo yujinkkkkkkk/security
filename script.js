@@ -29,8 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
-  const INTRO_SEEN_KEY = "yujin_portfolio_intro_seen_v1";
+  const INTRO_SEEN_KEY = "yujin_portfolio_intro_seen_v2";
   let uplinkTimer = null;
+  let bootAutoCloseTimer = null;
   let sparkleDelayTimer = null;
 
   let currentLang = "ko";
@@ -352,6 +353,10 @@ document.addEventListener("DOMContentLoaded", () => {
       clearInterval(uplinkTimer);
       uplinkTimer = null;
     }
+    if (bootAutoCloseTimer) {
+      clearTimeout(bootAutoCloseTimer);
+      bootAutoCloseTimer = null;
+    }
     markIntroSeen();
     if (bootOverlay) {
       bootOverlay.classList.add("is-hidden");
@@ -367,6 +372,9 @@ document.addEventListener("DOMContentLoaded", () => {
       closeBootOverlay();
       return;
     }
+
+    if (uplinkTimer) clearInterval(uplinkTimer);
+    if (bootAutoCloseTimer) clearTimeout(bootAutoCloseTimer);
 
     bootOverlay.classList.remove("is-hidden", "is-granted");
     bootOverlay.removeAttribute("aria-hidden");
@@ -388,7 +396,6 @@ document.addEventListener("DOMContentLoaded", () => {
     hexLogItems.forEach((li) => li.classList.remove("active"));
 
     let step = 0;
-    if (uplinkTimer) clearInterval(uplinkTimer);
 
     uplinkTimer = setInterval(() => {
       step += 1;
@@ -408,17 +415,17 @@ document.addEventListener("DOMContentLoaded", () => {
         if (breachBox) breachBox.classList.add("is-granted");
         if (hudMainTitle) {
           hudMainTitle.classList.add("is-granted");
-          runTypeFlicker(hudMainTitle, "ACCESS GRANTED", 380);
+          runTypeFlicker(hudMainTitle, "ACCESS GRANTED", 360);
         }
         if (hudSubCode) {
-          runTypeFlicker(hudSubCode, "SATELLITE ROOT SHELL SPAWNED // LEO-SAT-01 SECURED", 380);
+          runTypeFlicker(hudSubCode, "SATELLITE ROOT SHELL SPAWNED // LEO-SAT-01 SECURED", 360);
         }
         if (hudMeterText) hudMeterText.textContent = "AEROSPACE PORTAL UNLOCKED >";
         if (bootTopStatus) bootTopStatus.textContent = "STATUS: [ ACCESS GRANTED ] 0 PII LEAKS";
 
-        setTimeout(closeBootOverlay, 720);
+        bootAutoCloseTimer = setTimeout(closeBootOverlay, 680);
       }
-    }, 62);
+    }, 58);
   }
 
   applyLanguage(currentLang, false);
@@ -440,10 +447,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") {
       if (bootOverlay && !bootOverlay.classList.contains("is-hidden")) {
         closeBootOverlay();
-      } else if (lightboxModal && !lightboxModal.hidden) {
+      } else if (lightboxModal && !lightboxModal.classList.contains("is-closed")) {
         closeLightbox();
       }
-    } else if (!lightboxModal.hidden) {
+    } else if (lightboxModal && !lightboxModal.classList.contains("is-closed")) {
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
     }
@@ -451,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (replayBootBtn) replayBootBtn.addEventListener("click", runSatcomSequence);
 
-  /* ================= 사진 확대 & 다중 사진 슬라이드 모달 ================= */
+  /* ================= 사진 가운데 팝업 & 다중 사진 슬라이드 모달 ================= */
   let activeGalleryItems = [];
   let activeGalleryIdx = 0;
 
@@ -494,13 +501,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activeGalleryIdx = Math.max(0, Math.min(startIndex, activeGalleryItems.length - 1));
     renderLightboxItem();
-    lightboxModal.hidden = false;
+    lightboxModal.classList.remove("is-closed");
     lightboxModal.setAttribute("aria-hidden", "false");
   }
 
   function closeLightbox() {
     if (!lightboxModal) return;
-    lightboxModal.hidden = true;
+    lightboxModal.classList.add("is-closed");
     lightboxModal.setAttribute("aria-hidden", "true");
   }
 
