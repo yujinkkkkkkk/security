@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxFallbackSub = document.getElementById("lightboxFallbackSub");
   const lightboxCaption = document.getElementById("lightboxCaption");
   const lightboxCounter = document.getElementById("lightboxCounter");
+  const lightboxBottomDesc = document.getElementById("lightboxBottomDesc");
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
@@ -75,9 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
       f3_desc: "위성·항공·국방 보안 관심",
       hobby_title: "취미",
       h1_title: "퍼즐 맞추기 · 루미큐브",
-      h1_desc: "조각·숫자 패턴을 조합하며 집중력과 논리력을 키웁니다.",
-      h2_title: "별관측",
-      h2_desc: "밤하늘 관측으로 우주방산 분야의 탐구심을 넓힙니다.",
+      h1_desc:
+        "조각을 하나하나 맞추며 완성되어가는 퍼즐에 성취감을 느끼고, 숫자 패턴의 규칙을 찾아 공략법을 찾아낸 것에 뿌듯함을 느낍니다. (사진은 지난 1년동안 사용한 루미큐브 게임 계정입니다)",
+      h2_title: "별 관측",
+      h2_desc:
+        "고등학교 시절부터 항공우주 분야에 깊은 관심을 가지고 별관측 동아리를 직접 만들어 맑은 밤마다 별자리를 관측했습니다. 현재도 당시 동아리 친구들과 꾸준히 만나 천문대를 방문하는 등 밤하늘 관측을 이어가며 분야에 대한 탐구심을 넓히고 있습니다. (사진은 동아리 별관측 중 찍은 사진입니다)",
       practice_title: "보안관련 실습",
       toggle_all_open: "전체 로그 접기",
       toggle_all_closed: "전체 로그 펼치기",
@@ -85,32 +88,34 @@ document.addEventListener("DOMContentLoaded", () => {
       log_btn_closed: "상세 검증 로그 보기",
       p1_title: "랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습",
       p1_summary:
-        "C·OpenSSL(-lcrypto, -lssl)·스레드(-pthread) 기반 dkuware 암호·복호화 코드를 구현하고 VM 격리 환경에서 동작과 스냅샷 복구를 파악해서 검증 완료 했습니다.",
+        "C·OpenSSL(-lcrypto, -lssl)·POSIX 스레드(-pthread) 기반의 dkuware 암호·복호화 실습 코드를 구현하고, 멀티스레드 동기화(mutex)와 AES-128 블록 암호화 로직을 격리된 VM 환경에서 검증한 뒤 스냅샷으로 원복했습니다.",
       p1_proof: "VM 스냅샷 검증 및 원복 완료",
       p1_log:
-        "격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.",
+        "pthread 기반 멀티스레드 환경에서 mutex(stats_lock, log_lock)로 공유 자원 충돌을 제어하고, OpenSSL AES-128 함수(AES_encrypt, AES_decrypt)로 target 디렉토리 내 파일의 16바이트 블록 암·복호화 동작을 검증한 뒤 격리된 VM 스냅샷으로 안전하게 원복했습니다.",
       p2_title: "Cisco Packet Tracer 기반 계층 통신·라우팅·접근제어 검증 실습",
       p2_summary:
-        "PC 간 다양한 조건의 토폴로지와 VLAN 분리, RIP·EIGRP·OSPF 라우팅 및 Access-Lists(deny/permit)를 구성해 통신 흐름과 제로트러스트 기초를 파악해서 검증 완료 했습니다.",
-      p2_proof: "VLAN·라우팅·ACL 통신 검증 완료",
+        "Cisco Packet Tracer 환경에서 다중 서브넷(192.168.10.0/24~40.0/24) 토폴로지를 구축하고, 서비스·대역별 확장 Access-Lists(deny/permit) 패킷 제어와 OSPF·EIGRP 라우팅 및 GRE Tunnel(Tunnel 0) 통신 연결을 검증 완료했습니다.",
+      p2_proof: "확장 ACL·OSPF/EIGRP·GRE Tunnel 검증 완료",
       p2_log:
-        "7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.",
+        "확장 ACL을 적용해 대상 서버별 Ping 차단·Web 전용 허용, 특정 대역 FTP 차단 및 인가 서브넷(192.168.20.0/24, 192.168.30.0/24) 한정 L3 스위치(3560-24PS) Telnet 접속 제어 결과를 검증했으며, OSPF(Area 0)·EIGRP 라우팅 연동과 GRE Tunnel(Tunnel 0) 구성을 통해 분리된 원격 네트워크 간 종단간 통신을 확인했습니다.",
       strength_title: "장점 및 강점",
       s1_keyword: "집요함",
       s1_desc:
-        "유럽 열차 고장·취소 시 재예매만 가능하다는 말에 멈추지 않고 여러 곳을 확인해 취소 증명서를 받고 추가 요금 없이 가장 빠른 기차로 이동했습니다.",
+        "유럽 여행 중 당일 열차가 고장으로 취소되는 돌발 상황이 발생했습니다. 처음에는 주변 사람들로부터 재예매 외에는 방법이 없다는 답변을 들었지만, 이에 쉽게 포기하지 않고 여러 사람에게 거듭 문의하고 관련 정보를 직접 검색하는 한편, 안내 데스크까지 찾아가 해결 방법을 확인했습니다. 그 결과, 열차 취소 증명서를 발급받아 추가 비용 없이 가장 빠른 다음 열차에 탑승할 수 있었습니다.",
       s1_proof: "티켓 변경 확인 서류",
-      s1_log: "단편적 추측보다 직접 확인과 근거 확보로 돌파한 사례입니다.",
+      s1_log: "단편적 추측보다 집요한 직접 확인과 근거 확보로 돌파한 사례입니다.",
       s2_keyword: "침착함",
       s2_desc:
-        "창원행 막차를 놓친 상황에서 당황한 친구를 진정시키고 부모님께 알린 뒤 일부 환불과 부산행 버스를 연계해 다음 날 등교 일정에 맞춰 무사히 귀가했습니다.",
+        "예상치 못하게 귀가하는 마지막 기차를 놓치는 상황에서 가장 먼저 당황한 일행을 진정시키고, 안내 데스크에서 환불 절차를 확인한 뒤 대체 교통편을 신속하게 확보해 무사히 귀가했습니다.",
       s2_proof: "우선순위 설정 및 우회 귀가",
       s2_log: "긴급 상황에서도 침착하게 상황 공유·일부 환불·대체 노선 확보 순으로 문제를 해결했습니다.",
       s3_keyword: "협동심",
       s3_desc:
-        "정보통신 팀플 영상 편집을 맡아 단순 이어 붙이기를 넘어 참고 영상 추가, 자막 작업, PPT·자료 오류 수정까지 수행해 팀원 모두 좋은 성적을 받았습니다.",
+        "정보통신 관련 문제를 조사하고 해결 방안을 논의해 발표 영상을 제작하는 팀 과제에서 영상 편집을 담당했습니다. 단순히 발표 영상을 이어 붙이는 역할에 그치지 않고, 추가 참고 영상을 삽입하고 자막을 제작하는 한편 발표 자료의 오류까지 검토·수정했습니다. 그 결과 완성도 높은 결과물을 제출해 팀원 모두 좋은 평가를 받을 수 있었습니다.",
       s3_link: "▶ 팀플 영상 링크 ↗",
-      s3_log: "역할을 넘어 자료 오류와 완성도를 함께 끌어올려 팀 전체 성과를 높였습니다.",
+      s3_thumb_badge: "▶ YouTube 영상 바로보기 ↗",
+      s3_log:
+        "주어진 역할과 업무 범위에 안주하지 않고, 결과물의 완성도를 높이기 위해 스스로 개선점을 찾아 추가적인 노력을 기울였습니다.",
       purpose_label: "페이지의 대상과 목적",
       purpose_body:
         "<strong>대상과 목적:</strong> 문제를 분석하고 해결하는 과정을 즐기는 끈기있는 사람이라는 것을 보여 줍니다. &nbsp;·&nbsp; " +
@@ -141,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
       strip1_text: "Security Solutions Engineer · Pentest & Vulnerability Analysis · Aerospace",
       strip2_code: "ACTIVITY · LABS",
       strip2_text: "Ransomware Crypto/Recovery VM Lab · Cisco Packet Tracer Lab",
-      strip3_code: "PROOF · STRENGTHS",
+      strip3_code: "STRENGTHS",
       strip3_text: "Persistence · Composure · Teamwork",
       domain_title: "Interest Fields",
       f1_title: "Security Solutions Engineer",
@@ -153,8 +158,8 @@ document.addEventListener("DOMContentLoaded", () => {
       hobby_title: "Hobbies",
       h1_title: "Puzzles · Rummikub",
       h1_desc: "Building focus and pattern logic through pieces and tile sets.",
-      h2_title: "Astronomy Club",
-      h2_desc: "Observing night skies and expanding curiosity in aerospace.",
+      h2_title: "Stargazing",
+      h2_desc: "Founded a high school astronomy club and still visit observatories to deepen aerospace curiosity.",
       practice_title: "Security Practice",
       toggle_all_open: "Collapse All Logs",
       toggle_all_closed: "Expand All Logs",
@@ -162,31 +167,32 @@ document.addEventListener("DOMContentLoaded", () => {
       log_btn_closed: "View Verification Log",
       p1_title: "Ransomware Encryption Analysis & Isolated VM Recovery Lab",
       p1_summary:
-        "Implemented C + OpenSSL (-lcrypto, -lssl) + pthread dkuware encryption/decryption code and verified VM snapshot rollback.",
+        "Implemented C + OpenSSL (-lcrypto, -lssl) + pthread dkuware code with mutex synchronization and AES-128 block encryption, verified via VM snapshot rollback.",
       p1_proof: "VM Snapshot Verified",
       p1_log:
-        "Verified encryption and decryption behavior inside an isolated VM and restored the snapshot with zero residual changes.",
+        "Controlled shared stats/log race conditions with mutexes and verified 16-byte AES-128 block encryption/decryption inside an isolated VM before clean snapshot rollback.",
       p2_title: "Cisco Packet Tracer Layered Routing & Access-Control Lab",
       p2_summary:
-        "Configured multi-PC topologies, VLANs, RIP/EIGRP/OSPF routing, and Access-Lists (deny/permit) to verify Zero Trust traffic control.",
-      p2_proof: "VLAN, Routing & ACL Verified",
+        "Built multi-subnet topologies and verified service/subnet Extended ACL packet control, OSPF/EIGRP routing, and GRE Tunnel connectivity.",
+      p2_proof: "Extended ACL, OSPF/EIGRP & GRE Verified",
       p2_log:
-        "Traced device operations and dynamic routing paths while verifying inter-segment packet filtering under Access-Lists.",
+        "Verified Extended ACL policies (Ping block, Web-only allow, FTP block, 3560-24PS Telnet restriction) alongside OSPF Area 0, EIGRP, and GRE Tunnel end-to-end routing.",
       strength_title: "Core Strengths",
       s1_keyword: "Persistence",
       s1_desc:
         "When a canceled European train was told to require re-booking, I checked further, obtained a cancellation certificate, and boarded the next train at no extra cost.",
       s1_proof: "Ticket Change Certificate",
-      s1_log: "Resolved the issue by verifying facts and securing proof rather than relying on assumptions.",
+      s1_log: "Resolved the issue by verifying facts and securing official proof rather than relying on assumptions.",
       s2_keyword: "Composure",
       s2_desc:
-        "After missing the last train to Changwon before school, I calmed my friend, updated our parents, got a partial refund, and took a bus via Busan to return safely.",
+        "After missing the last train home, I calmed my panicked companion, checked refund procedures at the desk, and quickly secured fallback transit.",
       s2_proof: "Prioritized Reroute",
       s2_log: "Stayed calm under urgency and executed status sharing, partial refund, and fallback routing.",
       s3_keyword: "Teamwork",
       s3_desc:
         "In an ICT team video project, I added reference clips, subtitles, and slide/material error fixes beyond basic editing so the whole team earned top marks.",
       s3_link: "▶ Team Video Link ↗",
+      s3_thumb_badge: "▶ Watch on YouTube ↗",
       s3_log: "Went beyond assigned scope to fix errors and elevate team quality.",
       purpose_label: "Purpose & Audience",
       purpose_body:
@@ -458,7 +464,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (replayBootBtn) replayBootBtn.addEventListener("click", runSatcomSequence);
 
-  /* ================= 사진 가운데 팝업 & 다중 사진 슬라이드 모달 ================= */
+  /* ================= 사진 풀스크린급 팝업 + 하단 설명 + 마지막 장 이후 자동 복귀 ================= */
   let activeGalleryItems = [];
   let activeGalleryIdx = 0;
 
@@ -471,11 +477,28 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxImg.src = item.src;
     lightboxImg.alt = item.alt;
     lightboxCaption.textContent = item.alt;
+    if (lightboxBottomDesc) {
+      lightboxBottomDesc.textContent = item.desc || item.alt;
+    }
 
-    const multi = activeGalleryItems.length > 1;
-    lightboxPrevBtn.hidden = !multi;
-    lightboxNextBtn.hidden = !multi;
-    lightboxCounter.textContent = `${activeGalleryIdx + 1} / ${activeGalleryItems.length}`;
+    const total = activeGalleryItems.length;
+    const isMulti = total > 1;
+    const isLast = activeGalleryIdx >= total - 1;
+
+    lightboxPrevBtn.hidden = !isMulti || activeGalleryIdx === 0;
+    lightboxNextBtn.hidden = !isMulti;
+
+    if (isMulti && isLast) {
+      lightboxNextBtn.classList.add("is-finish");
+      lightboxNextBtn.setAttribute("aria-label", "마지막 사진 · 닫고 돌아가기");
+      lightboxNextBtn.title = "클릭하면 닫고 웹사이트로 돌아갑니다";
+    } else {
+      lightboxNextBtn.classList.remove("is-finish");
+      lightboxNextBtn.setAttribute("aria-label", "다음 사진");
+      lightboxNextBtn.title = "다음 사진";
+    }
+
+    lightboxCounter.textContent = `${activeGalleryIdx + 1} / ${total}`;
   }
 
   lightboxImg.addEventListener("error", () => {
@@ -492,9 +515,12 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     activeGalleryItems = triggers.map((btn) => {
       const img = btn.querySelector("img");
+      const altText = img ? img.getAttribute("alt") : "";
+      const descText = btn.getAttribute("data-photo-desc") || altText;
       return {
         src: img ? img.getAttribute("src") : "",
-        alt: img ? img.getAttribute("alt") : "",
+        alt: altText,
+        desc: descText,
       };
     });
     if (!activeGalleryItems.length) return;
@@ -513,8 +539,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function stepLightbox(delta) {
     if (activeGalleryItems.length <= 1) return;
-    activeGalleryIdx =
-      (activeGalleryIdx + delta + activeGalleryItems.length) % activeGalleryItems.length;
+    const nextIdx = activeGalleryIdx + delta;
+
+    if (nextIdx < 0) {
+      return;
+    }
+    if (nextIdx >= activeGalleryItems.length) {
+      closeLightbox();
+      return;
+    }
+
+    activeGalleryIdx = nextIdx;
     renderLightboxItem();
   }
 
