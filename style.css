@@ -966,15 +966,6 @@ button {
   line-height: 1.52;
 }
 
-.practice-inline-summary code {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.14);
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
 .case-bottom {
   display: flex;
   align-items: center;
