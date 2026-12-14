@@ -249,7 +249,7 @@ body {
   cursor: pointer;
 }
 
-/* ================= LIGHTBOX MODAL (글씨 선명하게 보이는 대형 팝업) ================= */
+/* ================= LIGHTBOX MODAL (화면 꽉 차게 크게 표시) ================= */
 .lightbox-modal {
   position: fixed;
   inset: 0;
@@ -257,10 +257,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 10px;
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.18s ease, visibility 0.18s ease;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
 }
 
 .lightbox-modal.is-closed {
@@ -272,22 +272,23 @@ body {
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(4, 10, 22, 0.45);
+  background: rgba(3, 8, 18, 0.78);
 }
 
 .lightbox-panel {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: min(94vw, 1180px);
-  background: rgba(11, 24, 48, 0.98);
+  width: 98vw;
+  height: 94vh;
+  max-width: 1720px;
+  background: rgba(9, 20, 42, 0.99);
   border: 2.5px solid var(--neon-cyan);
   border-radius: 12px;
-  padding: 14px 16px;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), 0 0 30px rgba(0, 229, 255, 0.4);
+  padding: 10px 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 229, 255, 0.45);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .lightbox-top-bar {
@@ -295,36 +296,37 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .lightbox-top-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .lightbox-caption {
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--neon-cyan);
 }
 
 .lightbox-counter {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--neon-green);
 }
 
 .lightbox-close {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 800;
   color: #ffffff;
   background: #17315e;
   border: 1.5px solid var(--neon-cyan);
   border-radius: 6px;
-  padding: 3px 10px;
+  padding: 4px 12px;
   cursor: pointer;
 }
 
@@ -334,17 +336,19 @@ body {
 }
 
 .lightbox-stage {
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .lightbox-img-wrap {
+  flex: 1;
   width: 100%;
-  height: 76vh;
-  max-height: 760px;
-  background: #060e1f;
+  height: 100%;
+  background: #050c1a;
   border: 1px solid #2b4c82;
   border-radius: 8px;
   overflow: hidden;
@@ -361,14 +365,14 @@ body {
 
 .lightbox-nav {
   font-family: var(--font-mono);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 800;
   color: var(--neon-cyan);
   background: #091529;
   border: 2px solid var(--neon-cyan);
   border-radius: 8px;
-  width: 44px;
-  height: 54px;
+  width: 48px;
+  height: 68px;
   flex-shrink: 0;
   cursor: pointer;
 }
@@ -382,7 +386,7 @@ body {
 .lightbox-nav.is-finish {
   border-color: var(--neon-green);
   color: var(--neon-green);
-  background: rgba(0, 255, 136, 0.12);
+  background: rgba(0, 255, 136, 0.14);
 }
 
 .lightbox-nav[hidden] {
@@ -1052,6 +1056,46 @@ h3 { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
   white-space: nowrap;
 }
 
+/* 팀플 유튜브 썸네일 카드 */
+.youtube-thumb-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 112px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 46, 76, 0.75);
+  background: #050c1a;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.youtube-thumb-card:hover {
+  border-color: var(--neon-green);
+  transform: scale(1.015);
+}
+
+.youtube-thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.youtube-play-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 46, 76, 0.85);
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+
 .verify-log {
   margin-top: 2px;
   padding: 8px 10px;
@@ -1140,5 +1184,5 @@ button:focus-visible {
   .pictogram-grid-3,
   .practice-grid-2,
   .strength-grid-3 { grid-template-columns: 1fr; }
-  .lightbox-img-wrap { height: 55vh; }
+  .lightbox-panel { height: 86vh; }
 }
