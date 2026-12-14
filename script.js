@@ -14,9 +14,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const flickerElements = document.querySelectorAll(".flicker-text");
   const heroHeadline = document.getElementById("heroHeadline");
 
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  const lightboxPrevBtn = document.getElementById("lightboxPrevBtn");
+  const lightboxNextBtn = document.getElementById("lightboxNextBtn");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxFallback = document.getElementById("lightboxFallback");
+  const lightboxFallbackTitle = document.getElementById("lightboxFallbackTitle");
+  const lightboxFallbackSub = document.getElementById("lightboxFallbackSub");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
+  const INTRO_SEEN_KEY = "yujin_portfolio_intro_seen_v1";
   let uplinkTimer = null;
   let sparkleDelayTimer = null;
 
@@ -30,9 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
       doc_title: "강유진 | 보안 엔지니어 포트폴리오",
       nav_domain: "관심분야",
       nav_hobby: "취미",
-      nav_practice: "보안 실습",
-      nav_strengths: "장점·강점",
-      nav_opsec: "공개 원칙",
+      nav_practice: "보안관련 실습",
+      nav_strengths: "장점 및 강점",
+      nav_purpose: "페이지의 대상과 목적",
       btn_replay: "↻ 인트로 다시보기",
       lang_btn: "🌐 EN",
       attack_word: "공격",
@@ -48,10 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
       cert_4: "운전면허",
       strip1_code: "소개 · 관심분야",
       strip1_text: "보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산",
-      strip2_code: "활동 · 보안 실습",
-      strip2_text: "랜섬웨어 암호·복구 VM 실습 · Cisco Packet Tracer VLAN·ACL 실습",
+      strip2_code: "활동 · 보안관련 실습",
+      strip2_text: "랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습 · Cisco Packet Tracer 실습",
       strip3_code: "근거 · 장점 및 강점",
-      strip3_text: "집요함(열차 취소 증명서) · 침착함(막차 우회 귀가) · 협동심(팀플 영상)",
+      strip3_text: "집요함 · 침착함 · 협동심",
       domain_title: "관심분야",
       f1_title: "보안 솔루션 엔지니어",
       f1_desc: "보안 체계 구축 및 운영 대응",
@@ -62,9 +75,9 @@ document.addEventListener("DOMContentLoaded", () => {
       hobby_title: "취미",
       h1_title: "퍼즐 맞추기 · 루미큐브",
       h1_desc: "조각·숫자 패턴을 조합하며 집중력과 논리력을 키웁니다.",
-      h2_title: "별관측 (동아리)",
+      h2_title: "별관측 동아리",
       h2_desc: "밤하늘 관측으로 우주방산 분야의 탐구심을 넓힙니다.",
-      practice_title: "보안 관련 실습",
+      practice_title: "보안관련 실습",
       toggle_all_open: "전체 로그 접기",
       toggle_all_closed: "전체 로그 펼치기",
       log_btn_open: "상세 로그 접기",
@@ -72,36 +85,36 @@ document.addEventListener("DOMContentLoaded", () => {
       p1_title: "랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습",
       p1_summary:
         "C·OpenSSL(-lcrypto, -lssl)·스레드(-pthread) 기반 dkuware 암호·복호화 코드를 구현하고 VM 격리 환경에서 동작과 스냅샷 복구를 파악해서 검증 완료 했습니다.",
-      p1_proof: "암호·복호화 및 스냅샷 원복 검증 완료",
+      p1_proof: "VM 스냅샷 검증 및 원복 완료",
       p1_log:
         "격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.",
       p2_title: "Cisco Packet Tracer 기반 계층 통신·라우팅·접근제어 검증 실습",
       p2_summary:
         "PC 간 다양한 조건의 토폴로지와 VLAN 분리, RIP·EIGRP·OSPF 라우팅 및 Access-Lists(deny/permit)를 구성해 통신 흐름과 제로트러스트 기초를 파악해서 검증 완료 했습니다.",
-      p2_proof: "VLAN·라우팅·ACL 조건별 통신 검증 완료",
+      p2_proof: "VLAN·라우팅·ACL 통신 검증 완료",
       p2_log:
         "7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.",
       strength_title: "장점 및 강점",
-      s1_keyword: "집요함 · 문제해결력",
+      s1_keyword: "집요함",
       s1_desc:
         "유럽 열차 고장·취소 시 재예매만 가능하다는 말에 멈추지 않고 여러 곳을 확인해 취소 증명서를 받고 추가 요금 없이 가장 빠른 기차로 이동했습니다.",
       s1_proof: "티켓 변경 확인 서류",
-      s1_log: "단편적 추측보다 직접 확인과 근거 확보로 해결 경로를 찾아낸 사례입니다.",
-      s2_keyword: "침착함 · 위기 대처",
+      s1_log: "단편적 추측보다 직접 확인과 근거 확보로 돌파한 사례입니다.",
+      s2_keyword: "침착함",
       s2_desc:
-        "창원행 막차를 놓친 급박한 상황에서 당황한 친구를 진정시키고 부모님께 알린 뒤 일부 환불과 부산행 버스를 연계해 다음 날 등교 일정에 맞춰 무사히 귀가했습니다.",
+        "창원행 막차를 놓친 상황에서 당황한 친구를 진정시키고 부모님께 알린 뒤 일부 환불과 부산행 버스를 연계해 다음 날 등교 일정에 맞춰 무사히 귀가했습니다.",
       s2_proof: "우선순위 설정 및 우회 귀가",
-      s2_log: "긴급 상황에서도 침착하게 상황 공유·환불·대체 노선 확보 순으로 문제를 해결했습니다.",
-      s3_keyword: "협동심 · 책임감",
+      s2_log: "긴급 상황에서도 침착하게 상황 공유·일부 환불·대체 노선 확보 순으로 문제를 해결했습니다.",
+      s3_keyword: "협동심",
       s3_desc:
         "정보통신 팀플 영상 편집을 맡아 단순 이어 붙이기를 넘어 참고 영상 추가, 자막 작업, PPT·자료 오류 수정까지 수행해 팀원 모두 좋은 성적을 받았습니다.",
       s3_link: "▶ 팀플 영상 링크 ↗",
       s3_log: "역할을 넘어 자료 오류와 완성도를 함께 끌어올려 팀 전체 성과를 높였습니다.",
-      opsec_label: "대상·목적 및 공개 원칙",
-      opsec_body:
+      purpose_label: "페이지의 대상과 목적",
+      purpose_body:
         "<strong>대상과 목적:</strong> 문제를 분석하고 해결하는 과정을 즐기는 끈기있는 사람이라는 것을 보여 줍니다. &nbsp;·&nbsp; " +
-        "<strong>공개 정보:</strong> 관심분야(보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산), 취미(퍼즐 맞추기 · 루미큐브 · 별관측 동아리), 보안관련 실습(암호/복구 VM 실습 · Packet Tracer 실습), 장점 및 강점(집요함 · 침착함 · 협동심) &nbsp;·&nbsp; " +
-        "<strong>비공개 정보:</strong> 전화번호, 집 주소, 개인계정 정보",
+        "<strong>공개정보:</strong> 관심분야 · 취미 · 보안관련 실습 · 장점 및 관점 &nbsp;·&nbsp; " +
+        "<strong>비공개 정보:</strong> 전화번호 · 집 주소 · 개인계정 정보",
     },
     en: {
       doc_title: "Yujin Kang | Security Engineer Portfolio",
@@ -109,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nav_hobby: "Hobbies",
       nav_practice: "Practice",
       nav_strengths: "Strengths",
-      nav_opsec: "OPSEC",
+      nav_purpose: "Purpose",
       btn_replay: "↻ Replay Intro",
       lang_btn: "🌐 KR",
       attack_word: "Attacks",
@@ -126,9 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
       strip1_code: "INTRO · INTERESTS",
       strip1_text: "Security Solutions Engineer · Pentest & Vulnerability Analysis · Aerospace",
       strip2_code: "ACTIVITY · LABS",
-      strip2_text: "Ransomware Crypto/Recovery VM Lab · Cisco Packet Tracer VLAN & ACL Lab",
+      strip2_text: "Ransomware Crypto/Recovery VM Lab · Cisco Packet Tracer Lab",
       strip3_code: "PROOF · STRENGTHS",
-      strip3_text: "Persistence (Train Certificate) · Composure (Reroute) · Teamwork (Team Video)",
+      strip3_text: "Persistence · Composure · Teamwork",
       domain_title: "Interest Fields",
       f1_title: "Security Solutions Engineer",
       f1_desc: "Defense setup & incident response",
@@ -149,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       p1_title: "Ransomware Encryption Analysis & Isolated VM Recovery Lab",
       p1_summary:
         "Implemented C + OpenSSL (-lcrypto, -lssl) + pthread dkuware encryption/decryption code and verified VM snapshot rollback.",
-      p1_proof: "Encryption/Decryption & Snapshot Verified",
+      p1_proof: "VM Snapshot Verified",
       p1_log:
         "Verified encryption and decryption behavior inside an isolated VM and restored the snapshot with zero residual changes.",
       p2_title: "Cisco Packet Tracer Layered Routing & Access-Control Lab",
@@ -159,26 +172,26 @@ document.addEventListener("DOMContentLoaded", () => {
       p2_log:
         "Traced device operations and dynamic routing paths while verifying inter-segment packet filtering under Access-Lists.",
       strength_title: "Core Strengths",
-      s1_keyword: "Persistence · Problem Solving",
+      s1_keyword: "Persistence",
       s1_desc:
         "When a canceled European train was told to require re-booking, I checked further, obtained a cancellation certificate, and boarded the next train at no extra cost.",
       s1_proof: "Ticket Change Certificate",
       s1_log: "Resolved the issue by verifying facts and securing proof rather than relying on assumptions.",
-      s2_keyword: "Composure · Crisis Response",
+      s2_keyword: "Composure",
       s2_desc:
         "After missing the last train to Changwon before school, I calmed my friend, updated our parents, got a partial refund, and took a bus via Busan to return safely.",
       s2_proof: "Prioritized Reroute",
       s2_log: "Stayed calm under urgency and executed status sharing, partial refund, and fallback routing.",
-      s3_keyword: "Teamwork · Ownership",
+      s3_keyword: "Teamwork",
       s3_desc:
         "In an ICT team video project, I added reference clips, subtitles, and slide/material error fixes beyond basic editing so the whole team earned top marks.",
       s3_link: "▶ Team Video Link ↗",
       s3_log: "Went beyond assigned scope to fix errors and elevate team quality.",
-      opsec_label: "Purpose & Disclosure Policy",
-      opsec_body:
+      purpose_label: "Purpose & Audience",
+      purpose_body:
         "<strong>Purpose:</strong> Demonstrates a persistent problem solver who enjoys analyzing and resolving challenges. &nbsp;·&nbsp; " +
-        "<strong>Public Info:</strong> Interests (Security Solutions · Pentest & Vulnerability Analysis · Aerospace), Hobbies (Puzzles & Rummikub · Astronomy Club), Practice (Crypto VM Lab · Packet Tracer Lab), Strengths (Persistence · Composure · Teamwork) &nbsp;·&nbsp; " +
-        "<strong>Private Info:</strong> Phone number, home address, personal account credentials",
+        "<strong>Public Info:</strong> Interests · Hobbies · Security Practice · Strengths &amp; Perspective &nbsp;·&nbsp; " +
+        "<strong>Private Info:</strong> Phone number · Home address · Personal account credentials",
     },
   };
 
@@ -320,11 +333,26 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const ticks = tickBar ? tickBar.querySelectorAll(".tick") : [];
 
+  function markIntroSeen() {
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    } catch (_) {}
+  }
+
+  function hasSeenIntro() {
+    try {
+      return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
   function closeBootOverlay() {
     if (uplinkTimer) {
       clearInterval(uplinkTimer);
       uplinkTimer = null;
     }
+    markIntroSeen();
     if (bootOverlay) {
       bootOverlay.classList.add("is-hidden");
       bootOverlay.setAttribute("aria-hidden", "true");
@@ -394,7 +422,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   applyLanguage(currentLang, false);
-  closeBootOverlay();
+
+  if (!hasSeenIntro()) {
+    runSatcomSequence();
+  } else {
+    closeBootOverlay();
+  }
 
   if (langToggleBtn) {
     langToggleBtn.addEventListener("click", () => {
@@ -404,13 +437,94 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (skipBootBtn) skipBootBtn.addEventListener("click", closeBootOverlay);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && bootOverlay && !bootOverlay.classList.contains("is-hidden")) {
-      closeBootOverlay();
+    if (e.key === "Escape") {
+      if (bootOverlay && !bootOverlay.classList.contains("is-hidden")) {
+        closeBootOverlay();
+      } else if (lightboxModal && !lightboxModal.hidden) {
+        closeLightbox();
+      }
+    } else if (!lightboxModal.hidden) {
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
     }
   });
 
   if (replayBootBtn) replayBootBtn.addEventListener("click", runSatcomSequence);
 
+  /* ================= 사진 확대 & 다중 사진 슬라이드 모달 ================= */
+  let activeGalleryItems = [];
+  let activeGalleryIdx = 0;
+
+  function renderLightboxItem() {
+    const item = activeGalleryItems[activeGalleryIdx];
+    if (!item) return;
+
+    lightboxImg.style.display = "block";
+    lightboxFallback.style.display = "none";
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt;
+    lightboxCaption.textContent = item.alt;
+
+    const multi = activeGalleryItems.length > 1;
+    lightboxPrevBtn.hidden = !multi;
+    lightboxNextBtn.hidden = !multi;
+    lightboxCounter.textContent = `${activeGalleryIdx + 1} / ${activeGalleryItems.length}`;
+  }
+
+  lightboxImg.addEventListener("error", () => {
+    const item = activeGalleryItems[activeGalleryIdx];
+    lightboxImg.style.display = "none";
+    lightboxFallback.style.display = "flex";
+    lightboxFallbackTitle.textContent = item ? item.alt : "[ 사진 준비 중 ]";
+    lightboxFallbackSub.textContent = item ? item.src : "";
+  });
+
+  function openLightbox(groupName, startIndex = 0) {
+    const triggers = Array.from(
+      document.querySelectorAll(`.photo-zoom-trigger[data-photo-group="${groupName}"]`)
+    );
+    activeGalleryItems = triggers.map((btn) => {
+      const img = btn.querySelector("img");
+      return {
+        src: img ? img.getAttribute("src") : "",
+        alt: img ? img.getAttribute("alt") : "",
+      };
+    });
+    if (!activeGalleryItems.length) return;
+
+    activeGalleryIdx = Math.max(0, Math.min(startIndex, activeGalleryItems.length - 1));
+    renderLightboxItem();
+    lightboxModal.hidden = false;
+    lightboxModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.hidden = true;
+    lightboxModal.setAttribute("aria-hidden", "true");
+  }
+
+  function stepLightbox(delta) {
+    if (activeGalleryItems.length <= 1) return;
+    activeGalleryIdx =
+      (activeGalleryIdx + delta + activeGalleryItems.length) % activeGalleryItems.length;
+    renderLightboxItem();
+  }
+
+  document.querySelectorAll(".photo-zoom-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const group = btn.getAttribute("data-photo-group");
+      const idx = parseInt(btn.getAttribute("data-photo-index") || "0", 10);
+      openLightbox(group, Number.isNaN(idx) ? 0 : idx);
+    });
+  });
+
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
+  if (lightboxPrevBtn) lightboxPrevBtn.addEventListener("click", () => stepLightbox(-1));
+  if (lightboxNextBtn) lightboxNextBtn.addEventListener("click", () => stepLightbox(1));
+
+  /* ================= 상세 검증 로그 토글 + 지지직 닫기 효과 ================= */
   const logButtons = document.querySelectorAll(".btn-log");
   const toggleAllBtn = document.getElementById("toggleAllBtn");
 
