@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
       strip1_text: "보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산",
       strip2_code: "활동 · 보안관련 실습",
       strip2_text: "랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습 · Cisco Packet Tracer 실습",
-      strip3_code: "장점 및 강점",
+      strip3_code: "근거 · 장점 및 강점",
       strip3_text: "집요함 · 침착함 · 협동심",
       domain_title: "관심분야",
       f1_title: "보안 솔루션 엔지니어",
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
       hobby_title: "취미",
       h1_title: "퍼즐 맞추기 · 루미큐브",
       h1_desc: "조각·숫자 패턴을 조합하며 집중력과 논리력을 키웁니다.",
-      h2_title: "별관측",
+      h2_title: "별관측 동아리",
       h2_desc: "밤하늘 관측으로 우주방산 분야의 탐구심을 넓힙니다.",
       practice_title: "보안관련 실습",
       toggle_all_open: "전체 로그 접기",
@@ -458,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (replayBootBtn) replayBootBtn.addEventListener("click", runSatcomSequence);
 
-  /* ================= 사진 가운데 팝업 & 다중 사진 슬라이드 모달 ================= */
+  /* ================= 사진 대형 팝업 & 마지막 장 이후 자동 복귀 ================= */
   let activeGalleryItems = [];
   let activeGalleryIdx = 0;
 
@@ -472,10 +472,24 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxImg.alt = item.alt;
     lightboxCaption.textContent = item.alt;
 
-    const multi = activeGalleryItems.length > 1;
-    lightboxPrevBtn.hidden = !multi;
-    lightboxNextBtn.hidden = !multi;
-    lightboxCounter.textContent = `${activeGalleryIdx + 1} / ${activeGalleryItems.length}`;
+    const total = activeGalleryItems.length;
+    const isMulti = total > 1;
+    const isLast = activeGalleryIdx >= total - 1;
+
+    lightboxPrevBtn.hidden = !isMulti || activeGalleryIdx === 0;
+    lightboxNextBtn.hidden = !isMulti;
+
+    if (isMulti && isLast) {
+      lightboxNextBtn.classList.add("is-finish");
+      lightboxNextBtn.setAttribute("aria-label", "마지막 사진 · 닫고 돌아가기");
+      lightboxNextBtn.title = "클릭하면 닫고 웹사이트로 돌아갑니다";
+    } else {
+      lightboxNextBtn.classList.remove("is-finish");
+      lightboxNextBtn.setAttribute("aria-label", "다음 사진");
+      lightboxNextBtn.title = "다음 사진";
+    }
+
+    lightboxCounter.textContent = `${activeGalleryIdx + 1} / ${total}`;
   }
 
   lightboxImg.addEventListener("error", () => {
@@ -513,8 +527,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function stepLightbox(delta) {
     if (activeGalleryItems.length <= 1) return;
-    activeGalleryIdx =
-      (activeGalleryIdx + delta + activeGalleryItems.length) % activeGalleryItems.length;
+    const nextIdx = activeGalleryIdx + delta;
+
+    if (nextIdx < 0) {
+      return;
+    }
+    if (nextIdx >= activeGalleryItems.length) {
+      closeLightbox();
+      return;
+    }
+
+    activeGalleryIdx = nextIdx;
     renderLightboxItem();
   }
 
