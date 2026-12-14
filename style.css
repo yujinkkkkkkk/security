@@ -249,7 +249,7 @@ body {
   cursor: pointer;
 }
 
-/* ================= LIGHTBOX MODAL (글씨 선명하게 보이는 대형 팝업) ================= */
+/* ================= LIGHTBOX MODAL (글씨 선명하게 보이는 대형 팝업 + 하단 설명) ================= */
 .lightbox-modal {
   position: fixed;
   inset: 0;
@@ -342,8 +342,8 @@ body {
 
 .lightbox-img-wrap {
   width: 100%;
-  height: 76vh;
-  max-height: 760px;
+  height: 70vh;
+  max-height: 700px;
   background: #060e1f;
   border: 1px solid #2b4c82;
   border-radius: 8px;
@@ -357,6 +357,22 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.lightbox-desc {
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: rgba(6, 14, 31, 0.92);
+  border: 1px solid #2b4c82;
+  border-left: 3px solid var(--neon-green);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.lightbox-desc:empty {
+  display: none;
 }
 
 .lightbox-nav {
@@ -853,9 +869,9 @@ h3 { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
   align-items: center;
 }
 
-.hobby-mini-text { display: flex; flex-direction: column; gap: 2px; }
+.hobby-mini-text { display: flex; flex-direction: column; gap: 3px; }
 .hobby-mini-text h3 { font-size: 0.8rem; color: var(--neon-cyan); }
-.hobby-mini-text p { font-size: 0.68rem; font-weight: 300; line-height: 1.3; color: var(--text-secondary); }
+.hobby-mini-text p { font-size: 0.68rem; font-weight: 300; line-height: 1.34; color: var(--text-secondary); }
 
 .photo-zoom-trigger {
   cursor: pointer;
@@ -992,7 +1008,7 @@ h3 { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
 .strength-simple-desc {
   font-size: 0.72rem;
   font-weight: 300;
-  line-height: 1.38;
+  line-height: 1.42;
   color: var(--text-secondary);
 }
 
@@ -1052,6 +1068,46 @@ h3 { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
   white-space: nowrap;
 }
 
+/* 협동심 상세 로그 내 유튜브 썸네일 */
+.youtube-thumb-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 112px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 46, 76, 0.75);
+  background: #050c1a;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.youtube-thumb-card:hover {
+  border-color: var(--neon-green);
+  transform: scale(1.015);
+}
+
+.youtube-thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.youtube-play-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 46, 76, 0.85);
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+
 .verify-log {
   margin-top: 2px;
   padding: 8px 10px;
@@ -1060,7 +1116,7 @@ h3 { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
   border-left: 2.5px solid var(--neon-green);
   border-radius: 5px;
   font-size: 0.69rem;
-  line-height: 1.36;
+  line-height: 1.38;
   color: var(--text-secondary);
   display: flex;
   flex-direction: column;
@@ -1140,5 +1196,5 @@ button:focus-visible {
   .pictogram-grid-3,
   .practice-grid-2,
   .strength-grid-3 { grid-template-columns: 1fr; }
-  .lightbox-img-wrap { height: 55vh; }
+  .lightbox-img-wrap { height: 52vh; }
 }
