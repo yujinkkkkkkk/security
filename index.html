@@ -15,7 +15,7 @@
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <!-- ================= RED -> NEON GREEN HACKING & SATELLITE BOOT HUD ================= -->
+  <!-- ================= HACKING BOOT OVERLAY (최초 접속 시 1회 자동 실행) ================= -->
   <div class="boot-overlay is-hidden" id="bootOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="보안 링크 승인 화면">
     <div class="boot-frame">
       <div class="boot-topbar">
@@ -52,21 +52,11 @@
             <div class="hud-breach-body">
               <div class="satellite-stage" aria-hidden="true">
                 <svg viewBox="0 0 560 144" width="520" height="134">
-                  <defs>
-                    <pattern id="solarCellGrid" width="7" height="7" patternUnits="userSpaceOnUse">
-                      <path d="M 7 0 L 0 0 0 7" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.55" />
-                    </pattern>
-                    <pattern id="busMesh" width="5" height="5" patternUnits="userSpaceOnUse">
-                      <path d="M 5 0 L 0 0 0 5" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.45" />
-                    </pattern>
-                  </defs>
                   <path d="M 16 128 Q 280 12 544 128" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.45" />
                   <line x1="280" y1="4" x2="280" y2="140" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.3" />
                   <line x1="24" y1="76" x2="536" y2="76" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.3" />
                   <rect x="26" y="52" width="166" height="48" fill="rgba(0, 0, 0, 0.45)" stroke="currentColor" stroke-width="1.4" />
-                  <rect x="26" y="52" width="166" height="48" fill="url(#solarCellGrid)" />
                   <rect x="368" y="52" width="166" height="48" fill="rgba(0, 0, 0, 0.45)" stroke="currentColor" stroke-width="1.4" />
-                  <rect x="368" y="52" width="166" height="48" fill="url(#solarCellGrid)" />
                   <rect x="228" y="48" width="104" height="56" rx="3" fill="#040a07" stroke="currentColor" stroke-width="1.8" />
                   <circle cx="280" cy="76" r="15" fill="#020504" stroke="currentColor" stroke-width="1.5" />
                   <circle cx="280" cy="76" r="3.5" fill="currentColor" />
@@ -120,6 +110,31 @@
     </div>
   </div>
 
+  <!-- ================= 취미 / 실습 사진 확대 & 슬라이드 모달 ================= -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="사진 크게 보기">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-panel">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="닫기">✕</button>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="이전 사진" hidden>◀</button>
+        <div class="lightbox-img-wrap">
+          <img id="lightboxImg" src="" alt="" />
+          <div class="media-fallback lightbox-fallback" id="lightboxFallback" style="display: none;">
+            <span id="lightboxFallbackTitle">[ 사진 준비 중 ]</span>
+            <small id="lightboxFallbackSub"></small>
+          </div>
+        </div>
+        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="다음 사진" hidden>▶</button>
+      </div>
+
+      <div class="lightbox-footer">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MAIN PORTFOLIO ================= -->
   <div class="site-shell" id="siteShell">
     <header class="site-header" id="siteHeader">
@@ -138,9 +153,9 @@
         <nav class="header-sections" aria-label="포트폴리오 섹션 이동">
           <a class="section-link" href="#domain" data-i18n="nav_domain">관심분야</a>
           <a class="section-link" href="#hobby" data-i18n="nav_hobby">취미</a>
-          <a class="section-link" href="#practice" data-i18n="nav_practice">보안 실습</a>
-          <a class="section-link" href="#strengths" data-i18n="nav_strengths">장점·강점</a>
-          <a class="section-link" href="#opsec" data-i18n="nav_opsec">공개 원칙</a>
+          <a class="section-link" href="#practice" data-i18n="nav_practice">보안관련 실습</a>
+          <a class="section-link" href="#strengths" data-i18n="nav_strengths">장점 및 강점</a>
+          <a class="section-link" href="#purpose" data-i18n="nav_purpose">페이지의 대상과 목적</a>
         </nav>
 
         <div class="header-utils" aria-label="외부 링크 및 화면 제어">
@@ -157,13 +172,13 @@
       </div>
     </header>
 
-    <!-- 1. 소개(히어로 + 네온 자격증 카드) & 첫 화면 활동·근거 요약 바 -->
+    <!-- 1. 소개(히어로 + 파란색 네온 자격증 카드) & 첫 화면 활동·근거 요약 바 -->
     <section class="hero-fullscreen" id="hero" aria-label="소개 및 활동·근거 요약">
       <img
         class="hero-bg-img"
         id="heroBgImg"
         src="https://github.com/yujinkkkkkkk/security/blob/main/hero-night.jpg?raw=true"
-        alt="궤도상 인공위성과 지구 전경"
+        alt="궤도상 인공위성과 반짝이는 지구 전경"
       />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-hud-grid" aria-hidden="true"></div>
@@ -180,7 +195,7 @@
             우주방산 분야에도 관심을 넓혀가며 실습과 검증 기록을 쌓고 있습니다.
           </p>
 
-          <!-- 작은 네온 자격증 카드 4개 (이름만, 두꺼운 네온 테두리) -->
+          <!-- 파란색 네온 자격증 카드 4개 -->
           <div class="cert-card-row" aria-label="보유 자격증">
             <span class="cert-neon-card" data-i18n="cert_1">네트워크관리사 2급</span>
             <span class="cert-neon-card" data-i18n="cert_2">리눅스 마스터 2급</span>
@@ -199,12 +214,12 @@
               <span class="strip-text" data-i18n="strip1_text">보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산</span>
             </a>
             <a class="strip-item strip-link" href="#practice">
-              <span class="strip-code" data-i18n="strip2_code">활동 · 보안 실습</span>
-              <span class="strip-text" data-i18n="strip2_text">랜섬웨어 암호·복구 VM 실습 · Cisco Packet Tracer VLAN·ACL 실습</span>
+              <span class="strip-code" data-i18n="strip2_code">활동 · 보안관련 실습</span>
+              <span class="strip-text" data-i18n="strip2_text">랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습 · Cisco Packet Tracer 실습</span>
             </a>
             <a class="strip-item strip-link" href="#strengths">
               <span class="strip-code" data-i18n="strip3_code">근거 · 장점 및 강점</span>
-              <span class="strip-text" data-i18n="strip3_text">집요함(열차 취소 증명서) · 침착함(막차 우회 귀가) · 협동심(팀플 영상)</span>
+              <span class="strip-text" data-i18n="strip3_text">집요함 · 침착함 · 협동심</span>
             </a>
           </div>
         </div>
@@ -212,61 +227,66 @@
     </section>
 
     <main class="container" id="mainContent">
-      <!-- 관심분야(큰 칸) + 취미(작은 칸) 나란히 배치 -->
+      <!-- 관심분야(큰 칸) + 취미(작은 칸) -->
       <div class="split-top-row">
-        <!-- 관심분야 (크게 배치, 픽토그램 3개) -->
+        <!-- 관심분야 (더 큰 칸, 픽토그램 3개 + 제목 옆 작은 픽토그램) -->
         <section class="section-block domain-col reveal" id="domain" aria-label="관심분야">
-          <div class="section-header-compact">
-            <p class="section-eyebrow">INTEREST FIELDS</p>
-            <h2 data-i18n="domain_title">관심분야</h2>
+          <div class="section-heading-with-picto">
+            <span class="mini-picto-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17">
+                <path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z" fill="none" stroke="#00e5ff" stroke-width="2" />
+              </svg>
+            </span>
+            <h2 class="big-section-title" data-i18n="domain_title">관심분야</h2>
           </div>
 
           <div class="pictogram-grid-3">
             <article class="picto-card">
-              <div class="picto-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 120 72" width="100" height="58">
-                  <path d="M26 14 L44 20 V36 C44 47 36 55 26 59 C16 55 8 47 8 36 V20 Z" fill="rgba(0,229,255,0.12)" stroke="#00e5ff" stroke-width="2" />
-                  <circle cx="26" cy="36" r="5" fill="#00ff88" />
-                  <line x1="48" y1="36" x2="64" y2="36" stroke="#00ff88" stroke-width="1.6" stroke-dasharray="3 2" />
-                  <rect x="68" y="18" width="42" height="28" rx="3" fill="rgba(0,255,136,0.08)" stroke="#00ff88" stroke-width="1.8" />
-                  <polyline points="74,36 82,29 90,34 102,24" fill="none" stroke="#00ff88" stroke-width="2" />
-                </svg>
+              <div class="picto-img-box">
+                <img
+                  src="2af65a5d-c65f-4a8d-8acb-b1449ed6791c.webp"
+                  alt="보안 솔루션 엔지니어 픽토그램"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="media-fallback" style="display: none;">
+                  <span>[ 보안 솔루션 픽토그램 ]</span>
+                </div>
               </div>
               <div class="picto-body">
-                <span class="picto-tag">SOLUTION</span>
                 <h3 data-i18n="f1_title">보안 솔루션 엔지니어</h3>
                 <p data-i18n="f1_desc">보안 체계 구축 및 운영 대응</p>
               </div>
             </article>
 
             <article class="picto-card">
-              <div class="picto-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 120 72" width="100" height="58">
-                  <circle cx="30" cy="36" r="18" fill="none" stroke="#ff2e4c" stroke-width="2" />
-                  <circle cx="30" cy="36" r="9" fill="none" stroke="#ff2e4c" stroke-width="1.5" />
-                  <circle cx="30" cy="36" r="3" fill="#ff2e4c" />
-                  <circle cx="88" cy="32" r="11" fill="rgba(0,255,136,0.14)" stroke="#00ff88" stroke-width="2" />
-                  <line x1="96" y1="40" x2="106" y2="51" stroke="#00ff88" stroke-width="2.6" stroke-linecap="round" />
-                </svg>
+              <div class="picto-img-box">
+                <img
+                  src="모의해킹.webp"
+                  alt="모의해킹 및 취약점 분석 및 진단 픽토그램"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="media-fallback" style="display: none;">
+                  <span>[ 모의해킹·취약점 픽토그램 ]</span>
+                </div>
               </div>
               <div class="picto-body">
-                <span class="picto-tag">PENTEST &amp; AUDIT</span>
                 <h3 data-i18n="f2_title">모의해킹 및 취약점 분석 및 진단</h3>
                 <p data-i18n="f2_desc">취약점 재현·원인 분석·진단</p>
               </div>
             </article>
 
             <article class="picto-card">
-              <div class="picto-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 120 72" width="100" height="58">
-                  <path d="M22 58 Q60 36 98 58" fill="none" stroke="#00e5ff" stroke-width="1.8" />
-                  <rect x="52" y="20" width="16" height="12" rx="2" fill="rgba(0,255,136,0.18)" stroke="#00ff88" stroke-width="1.8" />
-                  <rect x="28" y="22" width="20" height="8" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.5" />
-                  <rect x="72" y="22" width="20" height="8" fill="rgba(0,229,255,0.14)" stroke="#00e5ff" stroke-width="1.5" />
-                </svg>
+              <div class="picto-img-box">
+                <img
+                  src="우주항공.webp"
+                  alt="우주방산 픽토그램"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="media-fallback" style="display: none;">
+                  <span>[ 우주방산 픽토그램 ]</span>
+                </div>
               </div>
               <div class="picto-body">
-                <span class="picto-tag">AEROSPACE</span>
                 <h3 data-i18n="f3_title">우주방산</h3>
                 <p data-i18n="f3_desc">위성·항공·국방 보안 관심</p>
               </div>
@@ -274,61 +294,81 @@
           </div>
         </section>
 
-        <!-- 취미 (작게 배치, 퍼즐 맞추기 + 루미큐브 함께, 별관측 동아리) -->
+        <!-- 취미 (작은 칸, 퍼즐 맞추기 + 루미큐브 함께, 별관측 동아리, 사진 클릭 시 크게 보기) -->
         <section class="section-block hobby-col reveal" id="hobby" aria-label="취미">
-          <div class="section-header-compact">
-            <p class="section-eyebrow">HOBBIES</p>
-            <h2 data-i18n="hobby_title">취미</h2>
+          <div class="section-heading-with-picto">
+            <span class="mini-picto-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17">
+                <circle cx="12" cy="12" r="8" fill="none" stroke="#00ff88" stroke-width="2" />
+                <circle cx="12" cy="12" r="2.5" fill="#00e5ff" />
+              </svg>
+            </span>
+            <h2 class="big-section-title" data-i18n="hobby_title">취미</h2>
           </div>
 
           <div class="hobby-compact-stack">
             <article class="hobby-mini-card">
               <div class="hobby-mini-text">
-                <span class="hobby-pill">🧩 + 🎲</span>
                 <h3 data-i18n="h1_title">퍼즐 맞추기 · 루미큐브</h3>
                 <p data-i18n="h1_desc">조각·숫자 패턴을 조합하며 집중력과 논리력을 키웁니다.</p>
               </div>
-              <div class="hobby-mini-thumb">
+              <button
+                type="button"
+                class="hobby-mini-thumb photo-zoom-trigger"
+                data-photo-group="hobby-rummikub"
+                data-photo-index="0"
+                title="클릭하여 크게 보기"
+              >
                 <img
                   src="https://github.com/yujinkkkkkkk/security/blob/main/rummikub.jpg?raw=true"
-                  alt="퍼즐 맞추기 및 루미큐브 활동 사진"
+                  alt="퍼즐 맞추기 및 루미큐브 사진"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <div class="media-fallback" style="display: none;">
                   <span>[ 루미큐브 사진 ]</span>
-                  <small>rummikub.jpg</small>
+                  <small>클릭 확대</small>
                 </div>
-              </div>
+              </button>
             </article>
 
             <article class="hobby-mini-card">
               <div class="hobby-mini-text">
-                <span class="hobby-pill">🔭 CLUB</span>
-                <h3 data-i18n="h2_title">별관측 (동아리)</h3>
+                <h3 data-i18n="h2_title">별관측 동아리</h3>
                 <p data-i18n="h2_desc">밤하늘 관측으로 우주방산 분야의 탐구심을 넓힙니다.</p>
               </div>
-              <div class="hobby-mini-thumb">
+              <button
+                type="button"
+                class="hobby-mini-thumb photo-zoom-trigger"
+                data-photo-group="hobby-club"
+                data-photo-index="0"
+                title="클릭하여 크게 보기"
+              >
                 <img
                   src="https://github.com/yujinkkkkkkk/security/blob/main/stargazing.jpg?raw=true"
-                  alt="별관측 동아리 활동 사진"
+                  alt="별관측 동아리 사진"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <div class="media-fallback" style="display: none;">
-                  <span>[ 별관측 사진 ]</span>
-                  <small>stargazing.jpg</small>
+                  <span>[ 동아리 사진 ]</span>
+                  <small>클릭 확대</small>
                 </div>
-              </div>
+              </button>
             </article>
           </div>
         </section>
       </div>
 
-      <!-- 보안 관련 실습 (제목 | 요약 설명 형태, 로그 열 때 사진 노출, 옆칸 크기 불변) -->
-      <section class="section-block reveal" id="practice" aria-label="보안 관련 실습">
+      <!-- 보안관련 실습 (제목 | 요약 설명, 상세 검증 로그 보기 시 다중 사진 썸네일 & 클릭 시 중앙 확대 + 좌우 넘기기) -->
+      <section class="section-block reveal" id="practice" aria-label="보안관련 실습">
         <div class="section-header">
-          <div>
-            <p class="section-eyebrow">SECURITY PRACTICE</p>
-            <h2 data-i18n="practice_title">보안 관련 실습</h2>
+          <div class="section-heading-with-picto">
+            <span class="mini-picto-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17">
+                <rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="#00e5ff" stroke-width="2" />
+                <path d="M8 21h8" stroke="#00ff88" stroke-width="2" />
+              </svg>
+            </span>
+            <h2 class="big-section-title" data-i18n="practice_title">보안관련 실습</h2>
           </div>
           <button type="button" class="btn-outline" id="toggleAllBtn" aria-expanded="false">
             전체 로그 펼치기
@@ -347,30 +387,50 @@
             </div>
 
             <div class="case-bottom">
-              <div class="proof-summary">
-                <span class="proof-tag">VM LAB</span>
-                <span data-i18n="p1_proof">암호·복호화 및 스냅샷 원복 검증 완료</span>
-              </div>
+              <span class="proof-inline" data-i18n="p1_proof">VM 스냅샷 검증 및 원복 완료</span>
               <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-p1">
                 상세 검증 로그 보기
               </button>
             </div>
 
             <div class="verify-log" id="log-p1" hidden>
-              <div class="log-photo-box">
-                <img
-                  src="https://github.com/yujinkkkkkkk/security/blob/main/lab-crypto-code.jpg?raw=true"
-                  alt="랜섬웨어 암호·복호화 실습 코드 사진"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div class="media-fallback" style="display: none;">
-                  <span>[ 코드 사진 ]</span>
-                  <small>lab-crypto-code.jpg</small>
-                </div>
-              </div>
               <p data-i18n="p1_log">
-                격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.
+                격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다. (사진 클릭 시 크게 보기 및 좌우 넘기기)
               </p>
+              <div class="multi-photo-strip">
+                <button
+                  type="button"
+                  class="multi-photo-btn photo-zoom-trigger"
+                  data-photo-group="lab-crypto"
+                  data-photo-index="0"
+                >
+                  <img
+                    src="https://github.com/yujinkkkkkkk/security/blob/main/lab-crypto-code.jpg?raw=true"
+                    alt="암호·복호화 실습 코드 사진 1"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback" style="display: none;">
+                    <span>[ 실습 사진 1 ]</span>
+                    <small>lab-crypto-code.jpg</small>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  class="multi-photo-btn photo-zoom-trigger"
+                  data-photo-group="lab-crypto"
+                  data-photo-index="1"
+                >
+                  <img
+                    src="https://github.com/yujinkkkkkkk/security/blob/main/lab-crypto-vm.jpg?raw=true"
+                    alt="VM 격리 복구 실습 사진 2"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback" style="display: none;">
+                    <span>[ 실습 사진 2 ]</span>
+                    <small>lab-crypto-vm.jpg</small>
+                  </div>
+                </button>
+              </div>
             </div>
           </article>
 
@@ -385,49 +445,70 @@
             </div>
 
             <div class="case-bottom">
-              <div class="proof-summary">
-                <span class="proof-tag">NET LAB</span>
-                <span data-i18n="p2_proof">VLAN·라우팅·ACL 조건별 통신 검증 완료</span>
-              </div>
+              <span class="proof-inline" data-i18n="p2_proof">VLAN·라우팅·ACL 통신 검증 완료</span>
               <button type="button" class="btn-log" aria-expanded="false" aria-controls="log-p2">
                 상세 검증 로그 보기
               </button>
             </div>
 
             <div class="verify-log" id="log-p2" hidden>
-              <div class="log-photo-box">
-                <img
-                  src="https://github.com/yujinkkkkkkk/security/blob/main/lab-packet-tracer.jpg?raw=true"
-                  alt="Cisco Packet Tracer 실습 화면 사진"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div class="media-fallback" style="display: none;">
-                  <span>[ 시스코 실습 사진 ]</span>
-                  <small>lab-packet-tracer.jpg</small>
-                </div>
-              </div>
               <p data-i18n="p2_log">
-                7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.
+                7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다. (사진 클릭 시 크게 보기 및 좌우 넘기기)
               </p>
+              <div class="multi-photo-strip">
+                <button
+                  type="button"
+                  class="multi-photo-btn photo-zoom-trigger"
+                  data-photo-group="lab-packet"
+                  data-photo-index="0"
+                >
+                  <img
+                    src="https://github.com/yujinkkkkkkk/security/blob/main/lab-packet-tracer.jpg?raw=true"
+                    alt="Cisco Packet Tracer 토폴로지 사진 1"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback" style="display: none;">
+                    <span>[ 실습 사진 1 ]</span>
+                    <small>lab-packet-tracer.jpg</small>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  class="multi-photo-btn photo-zoom-trigger"
+                  data-photo-group="lab-packet"
+                  data-photo-index="1"
+                >
+                  <img
+                    src="https://github.com/yujinkkkkkkk/security/blob/main/lab-packet-acl.jpg?raw=true"
+                    alt="Access-Lists deny/permit 검증 사진 2"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback" style="display: none;">
+                    <span>[ 실습 사진 2 ]</span>
+                    <small>lab-packet-acl.jpg</small>
+                  </div>
+                </button>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- 장점 및 강점 (큰 핵심 장점 글자 + 밑에 간단한 설명, 로그 열 때 사진 노출, 옆칸 크기 불변) -->
+      <!-- 장점 및 강점 (큰 핵심 장점 글자 + 밑에 간단한 설명, 괄호 없이 깔끔하게) -->
       <section class="section-block reveal" id="strengths" aria-label="장점 및 강점">
-        <div class="section-header-compact">
-          <p class="section-eyebrow">CORE STRENGTHS</p>
-          <h2 data-i18n="strength_title">장점 및 강점</h2>
+        <div class="section-heading-with-picto">
+          <span class="mini-picto-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17">
+              <polygon points="12,3 15,9 22,10 17,15 18,22 12,18 6,22 7,15 2,10 9,9" fill="none" stroke="#00ff88" stroke-width="2" />
+            </svg>
+          </span>
+          <h2 class="big-section-title" data-i18n="strength_title">장점 및 강점</h2>
         </div>
 
         <div class="strength-grid-3">
-          <!-- 강점 1: 집요함, 문제해결력 -->
+          <!-- 강점 1: 집요함 -->
           <article class="case-card">
-            <div class="strength-hero-head">
-              <span class="strength-badge">EVIDENCE</span>
-              <h3 class="strength-big-keyword" data-i18n="s1_keyword">집요함 · 문제해결력</h3>
-            </div>
+            <h3 class="strength-big-keyword" data-i18n="s1_keyword">집요함</h3>
             <p class="strength-simple-desc" data-i18n="s1_desc">
               유럽 열차 고장·취소 시 재예매만 가능하다는 말에 멈추지 않고 여러 곳을 확인해 취소 증명서를 받고 추가 요금 없이 가장 빠른 기차로 이동했습니다.
             </p>
@@ -438,29 +519,33 @@
               </button>
             </div>
             <div class="verify-log" id="log-s1" hidden>
-              <div class="log-photo-box">
-                <img
-                  src="https://github.com/yujinkkkkkkk/security/blob/main/ticket-proof.jpg?raw=true"
-                  alt="유럽 열차 티켓 변경 확인 서류 사진"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div class="media-fallback" style="display: none;">
-                  <span>[ 티켓 변경 확인 서류 사진 ]</span>
-                  <small>ticket-proof.jpg</small>
-                </div>
+              <p data-i18n="s1_log">단편적 추측보다 직접 확인과 근거 확보로 돌파한 사례입니다.</p>
+              <div class="multi-photo-strip">
+                <button
+                  type="button"
+                  class="multi-photo-btn photo-zoom-trigger"
+                  data-photo-group="strength-ticket"
+                  data-photo-index="0"
+                >
+                  <img
+                    src="https://github.com/yujinkkkkkkk/security/blob/main/ticket-proof.jpg?raw=true"
+                    alt="티켓 변경 확인 서류 사진"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="media-fallback" style="display: none;">
+                    <span>[ 서류 사진 ]</span>
+                    <small>ticket-proof.jpg</small>
+                  </div>
+                </button>
               </div>
-              <p data-i18n="s1_log">단편적 추측보다 직접 확인과 근거 확보로 해결 경로를 찾아낸 사례입니다.</p>
             </div>
           </article>
 
-          <!-- 강점 2: 침착함, 위기 대처 -->
+          <!-- 강점 2: 침착함 -->
           <article class="case-card">
-            <div class="strength-hero-head">
-              <span class="strength-badge">FALLBACK</span>
-              <h3 class="strength-big-keyword" data-i18n="s2_keyword">침착함 · 위기 대처</h3>
-            </div>
+            <h3 class="strength-big-keyword" data-i18n="s2_keyword">침착함</h3>
             <p class="strength-simple-desc" data-i18n="s2_desc">
-              창원행 막차를 놓친 급박한 상황에서 당황한 친구를 진정시키고 부모님께 알린 뒤 일부 환불과 부산행 버스를 연계해 다음 날 등교 일정에 맞춰 무사히 귀가했습니다.
+              창원행 막차를 놓친 상황에서 당황한 친구를 진정시키고 부모님께 알린 뒤 일부 환불과 부산행 버스를 연계해 다음 날 등교 일정에 맞춰 무사히 귀가했습니다.
             </p>
             <div class="case-bottom">
               <span class="proof-inline" data-i18n="s2_proof">우선순위 설정 및 우회 귀가</span>
@@ -469,16 +554,13 @@
               </button>
             </div>
             <div class="verify-log" id="log-s2" hidden>
-              <p data-i18n="s2_log">긴급 상황에서도 침착하게 상황 공유·환불·대체 노선 확보 순으로 문제를 해결했습니다.</p>
+              <p data-i18n="s2_log">긴급 상황에서도 침착하게 상황 공유·일부 환불·대체 노선 확보 순으로 문제를 해결했습니다.</p>
             </div>
           </article>
 
-          <!-- 강점 3: 협동심, 책임감 -->
+          <!-- 강점 3: 협동심 -->
           <article class="case-card">
-            <div class="strength-hero-head">
-              <span class="strength-badge">TEAMWORK</span>
-              <h3 class="strength-big-keyword" data-i18n="s3_keyword">협동심 · 책임감</h3>
-            </div>
+            <h3 class="strength-big-keyword" data-i18n="s3_keyword">협동심</h3>
             <p class="strength-simple-desc" data-i18n="s3_desc">
               정보통신 팀플 영상 편집을 맡아 단순 이어 붙이기를 넘어 참고 영상 추가, 자막 작업, PPT·자료 오류 수정까지 수행해 팀원 모두 좋은 성적을 받았습니다.
             </p>
@@ -503,14 +585,14 @@
         </div>
       </section>
 
-      <!-- 대상·목적 및 공개/비공개 원칙 푸터 -->
-      <footer class="site-footer reveal" id="opsec">
+      <!-- 페이지의 대상과 목적 푸터 -->
+      <footer class="site-footer reveal" id="purpose">
         <div class="footer-row">
-          <span class="footer-label" data-i18n="opsec_label">대상·목적 및 공개 원칙</span>
-          <p data-i18n-html="opsec_body">
+          <span class="footer-label" data-i18n="purpose_label">페이지의 대상과 목적</span>
+          <p data-i18n-html="purpose_body">
             <strong>대상과 목적:</strong> 문제를 분석하고 해결하는 과정을 즐기는 끈기있는 사람이라는 것을 보여 줍니다. &nbsp;·&nbsp;
-            <strong>공개 정보:</strong> 관심분야(보안 솔루션 엔지니어 · 모의해킹 및 취약점 분석·진단 · 우주방산), 취미(퍼즐 맞추기 · 루미큐브 · 별관측 동아리), 보안관련 실습(암호/복구 VM 실습 · Packet Tracer 실습), 장점 및 강점(집요함 · 침착함 · 협동심) &nbsp;·&nbsp;
-            <strong>비공개 정보:</strong> 전화번호, 집 주소, 개인계정 정보
+            <strong>공개정보:</strong> 관심분야 · 취미 · 보안관련 실습 · 장점 및 관점 &nbsp;·&nbsp;
+            <strong>비공개 정보:</strong> 전화번호 · 집 주소 · 개인계정 정보
           </p>
         </div>
       </footer>
