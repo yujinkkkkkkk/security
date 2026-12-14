@@ -110,7 +110,7 @@
     </div>
   </div>
 
-  <!-- ================= 사진 중앙 팝업 (뒷배경 그대로, 중간 크기) ================= -->
+  <!-- ================= 사진 중앙 팝업 (뒷배경 그대로 + 하단 설명 표시) ================= -->
   <div class="lightbox-modal is-closed" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="사진 보기">
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox-panel">
@@ -133,6 +133,8 @@
         </div>
         <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="다음 사진">▶</button>
       </div>
+
+      <p class="lightbox-desc" id="lightboxDesc"></p>
     </div>
   </div>
 
@@ -173,8 +175,8 @@
       </div>
     </header>
 
-    <!-- 1. 소개(히어로 + 네온 반짝 자격증 카드) & 첫 화면 활동·근거 요약 바 -->
-    <section class="hero-fullscreen" id="hero" aria-label="소개 및 활동·근거 요약">
+    <!-- 1. 소개(히어로 + 네온 반짝 자격증 카드) & 첫 화면 활동·강점 요약 바 -->
+    <section class="hero-fullscreen" id="hero" aria-label="소개 및 활동·강점 요약">
       <img
         class="hero-bg-img"
         id="heroBgImg"
@@ -207,7 +209,7 @@
         </div>
       </div>
 
-      <!-- 1366×768 첫 화면에서 소개·활동·근거가 함께 보이도록 구성한 하단 바 -->
+      <!-- 1366×768 첫 화면에서 소개·활동·장점 및 강점이 함께 보이도록 구성한 하단 바 -->
       <div class="hero-bottom-strip">
         <div class="hero-strip-inner">
           <div class="strip-grid">
@@ -220,7 +222,7 @@
               <span class="strip-text" data-i18n="strip2_text">랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습 · Cisco Packet Tracer 실습</span>
             </a>
             <a class="strip-item strip-link" href="#strengths">
-              <span class="strip-code" data-i18n="strip3_code">근거 · 장점 및 강점</span>
+              <span class="strip-code" data-i18n="strip3_code">장점 및 강점</span>
               <span class="strip-text" data-i18n="strip3_text">집요함 · 침착함 · 협동심</span>
             </a>
           </div>
@@ -296,7 +298,7 @@
           </div>
         </section>
 
-        <!-- 취미 (퍼즐 픽토그램 + 사진 클릭 시 가운데 중간 크기 팝업) -->
+        <!-- 취미 -->
         <section class="section-block hobby-col reveal" id="hobby" aria-label="취미">
           <div class="section-heading-with-picto">
             <span class="mini-picto-badge" aria-hidden="true">
@@ -317,13 +319,16 @@
             <article class="hobby-mini-card">
               <div class="hobby-mini-text">
                 <h3 data-i18n="h1_title">퍼즐 맞추기 · 루미큐브</h3>
-                <p data-i18n="h1_desc">조각·숫자 패턴을 조합하며 집중력과 논리력을 키웁니다.</p>
+                <p data-i18n="h1_desc">
+                  조각을 하나하나 맞추며 완성되어가는 퍼즐에 성취감을 느끼고, 숫자 패턴의 규칙을 찾아 공략법을 찾아낸 것에 뿌듯함을 느낍니다. (사진은 지난 1년동안 사용한 루미큐브 게임 계정입니다)
+                </p>
               </div>
               <button
                 type="button"
                 class="hobby-mini-thumb photo-zoom-trigger"
                 data-photo-group="hobby-rummikub"
                 data-photo-index="0"
+                data-caption="지난 1년동안 사용한 루미큐브 게임 계정 기록입니다."
                 title="클릭하여 사진 보기"
               >
                 <img
@@ -340,23 +345,26 @@
 
             <article class="hobby-mini-card">
               <div class="hobby-mini-text">
-                <h3 data-i18n="h2_title">별관측 동아리</h3>
-                <p data-i18n="h2_desc">밤하늘 관측으로 우주방산 분야의 탐구심을 넓힙니다.</p>
+                <h3 data-i18n="h2_title">별관측</h3>
+                <p data-i18n="h2_desc">
+                  고등학교 시절부터 항공우주 분야에 깊은 관심을 가지고 별관측 동아리를 직접 만들어 맑은 밤마다 별자리를 관측했습니다. 현재도 당시 동아리 친구들과 꾸준히 만나 천문대를 방문하는 등 밤하늘 관측을 이어가며 분야에 대한 탐구심을 넓히고 있습니다. (사진은 동아리 별관측 중 찍은 사진입니다)
+                </p>
               </div>
               <button
                 type="button"
                 class="hobby-mini-thumb photo-zoom-trigger"
                 data-photo-group="hobby-club"
                 data-photo-index="0"
+                data-caption="동아리 별관측 중 직접 촬영한 밤하늘 사진입니다."
                 title="클릭하여 사진 보기"
               >
                 <img
                   src="https://github.com/yujinkkkkkkk/security/blob/main/%EB%B3%84%EA%B4%80%EC%B8%A1.jpg?raw=true"
-                  alt="별관측 동아리"
+                  alt="별관측"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <div class="media-fallback" style="display: none;">
-                  <span>[ 동아리 사진 ]</span>
+                  <span>[ 별관측 사진 ]</span>
                   <small>클릭 보기</small>
                 </div>
               </button>
@@ -389,7 +397,7 @@
               <h3 class="practice-inline-title" data-i18n="p1_title">랜섬웨어 암호화 원리 분석 및 격리 환경 복구 실습</h3>
               <span class="pipe-sep" aria-hidden="true">|</span>
               <p class="practice-inline-summary" data-i18n="p1_summary">
-                C·OpenSSL(<code>-lcrypto</code>, <code>-lssl</code>)·스레드(<code>-pthread</code>) 기반 <code>dkuware</code> 암호·복호화 코드를 구현하고 VM 격리 환경에서 동작과 스냅샷 복구를 파악해서 검증 완료 했습니다.
+                C·OpenSSL(-lcrypto, -lssl)·POSIX 스레드(-pthread) 기반의 dkuware 암호·복호화 실습 코드를 구현하고, 멀티스레드 동기화(mutex)와 AES-128 블록 암호화 로직을 격리된 VM 환경에서 검증한 뒤 스냅샷으로 원복했습니다.
               </p>
             </div>
 
@@ -410,6 +418,7 @@
                   class="multi-photo-btn photo-zoom-trigger"
                   data-photo-group="lab-crypto"
                   data-photo-index="0"
+                  data-caption="dkuware 암호화 로직 구현 및 격리된 가상머신 환경 실행 화면입니다."
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4%20%EC%8B%A4%EC%8A%B5%EC%82%AC%EC%A7%841.png?raw=true"
@@ -425,6 +434,7 @@
                   class="multi-photo-btn photo-zoom-trigger"
                   data-photo-group="lab-crypto"
                   data-photo-index="1"
+                  data-caption="복호화 검증 및 VM 스냅샷 복구(원복) 완료 확인 화면입니다."
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/%EB%9E%9C%EC%84%AC%EC%9B%A8%EC%96%B4%20%EC%8B%A4%EC%8A%B5%EC%82%AC%EC%A7%842.png?raw=true"
@@ -466,6 +476,7 @@
                   class="multi-photo-btn photo-zoom-trigger"
                   data-photo-group="lab-packet"
                   data-photo-index="0"
+                  data-caption="Cisco Packet Tracer VLAN 분리 및 다중 라우팅(RIP·EIGRP·OSPF) 토폴로지 구성입니다."
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/%EC%8B%9C%EC%8A%A4%EC%BD%94%20%EC%8B%A4%EC%8A%B5%EC%82%AC%EC%A7%841.png?raw=true"
@@ -481,9 +492,10 @@
                   class="multi-photo-btn photo-zoom-trigger"
                   data-photo-group="lab-packet"
                   data-photo-index="1"
+                  data-caption="Access-Lists(deny/permit) 정책 적용 후 세그먼트 간 패킷 허용·차단 검증 결과입니다."
                 >
                   <img
-                    src="https://github.com/yujinkkkkkkk/security/blob/main/%EC%8B%9C%EC%8A%A4%EC%BD%94%EC%8B%A4%EC%8A%B5%EC%82%AC%EC%A7%842.png?raw=true"
+                    src="https://github.com/yujinkkkkkkk/security/blob/main/%EC%8B%9C%EC%8A%A4%EC%BD%94%20%EC%8B%A4%EC%8A%B5%EC%82%AC%EC%A7%842.png?raw=true"
                     alt="Cisco Packet Tracer 실습 사진 2"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
@@ -513,7 +525,7 @@
           <article class="case-card">
             <h3 class="strength-big-keyword" data-i18n="s1_keyword">집요함</h3>
             <p class="strength-simple-desc" data-i18n="s1_desc">
-              유럽 열차 고장·취소 시 재예매만 가능하다는 말에 멈추지 않고 여러 곳을 확인해 취소 증명서를 받고 추가 요금 없이 가장 빠른 기차로 이동했습니다.
+              유럽 여행 중 당일 열차가 고장으로 취소되는 돌발 상황이 발생했습니다. 처음에는 주변 사람들로부터 재예매 외에는 방법이 없다는 답변을 들었지만, 이에 쉽게 포기하지 않고 여러 사람에게 거듭 문의하고 관련 정보를 직접 검색하는 한편, 안내 데스크까지 찾아가 해결 방법을 확인했습니다. 그 결과, 열차 취소 증명서를 발급받아 추가 비용 없이 가장 빠른 다음 열차에 탑승할 수 있었습니다.
             </p>
             <div class="case-bottom">
               <span class="proof-inline" data-i18n="s1_proof">티켓 변경 확인 서류</span>
@@ -522,13 +534,14 @@
               </button>
             </div>
             <div class="verify-log" id="log-s1" hidden>
-              <p data-i18n="s1_log">단편적 추측보다 직접 확인과 근거 확보로 돌파한 사례입니다.</p>
+              <p data-i18n="s1_log">단편적 추측보다 집요한 직접 확인과 근거 확보로 돌파한 사례입니다.</p>
               <div class="multi-photo-strip">
                 <button
                   type="button"
                   class="multi-photo-btn photo-zoom-trigger"
                   data-photo-group="strength-ticket"
                   data-photo-index="0"
+                  data-caption="열차 고장·취소 당시 발급받은 공식 취소 증명서 및 추가 비용 없는 대체 열차 탑승 확인 서류입니다."
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/%ED%8B%B0%EC%BC%93%EB%B3%80%EA%B2%BD%ED%99%95%EC%9D%B8%EC%84%9C%EB%A5%98.jpg?raw=true"
@@ -547,7 +560,7 @@
           <article class="case-card">
             <h3 class="strength-big-keyword" data-i18n="s2_keyword">침착함</h3>
             <p class="strength-simple-desc" data-i18n="s2_desc">
-              창원행 막차를 놓친 상황에서 당황한 친구를 진정시키고 부모님께 알린 뒤 일부 환불과 부산행 버스를 연계해 다음 날 등교 일정에 맞춰 무사히 귀가했습니다.
+              예상치 못하게 귀가하는 마지막 기차를 놓치는 상황에서 가장 먼저 당황한 일행을 진정시키고, 안내 데스크에서 환불 절차를 확인한 뒤 대체 교통편을 신속하게 확보해 무사히 귀가했습니다.
             </p>
             <div class="case-bottom">
               <span class="proof-inline" data-i18n="s2_proof">우선순위 설정 및 우회 귀가</span>
@@ -564,7 +577,7 @@
           <article class="case-card">
             <h3 class="strength-big-keyword" data-i18n="s3_keyword">협동심</h3>
             <p class="strength-simple-desc" data-i18n="s3_desc">
-              정보통신 팀플 영상 편집을 맡아 단순 이어 붙이기를 넘어 참고 영상 추가, 자막 작업, PPT·자료 오류 수정까지 수행해 팀원 모두 좋은 성적을 받았습니다.
+              정보통신 관련 문제를 조사하고 해결 방안을 논의해 발표 영상을 제작하는 팀 과제에서 영상 편집을 담당했습니다. 단순히 발표 영상을 이어 붙이는 역할에 그치지 않고, 추가 참고 영상을 삽입하고 자막을 제작하는 한편 발표 자료의 오류까지 검토·수정했습니다. 그 결과 완성도 높은 결과물을 제출해 팀원 모두 좋은 평가를 받을 수 있었습니다.
             </p>
             <div class="case-bottom">
               <a
@@ -581,7 +594,20 @@
               </button>
             </div>
             <div class="verify-log" id="log-s3" hidden>
-              <p data-i18n="s3_log">역할을 넘어 자료 오류와 완성도를 함께 끌어올려 팀 전체 성과를 높였습니다.</p>
+              <p data-i18n="s3_log">주어진 역할과 업무 범위에 안주하지 않고, 결과물의 완성도를 높이기 위해 스스로 개선점을 찾아 추가적인 노력을 기울였습니다.</p>
+              <a
+                class="youtube-thumb-card"
+                href="https://youtu.be/th4uNgM_bxQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="유튜브에서 팀플 발표 영상 보기"
+              >
+                <img
+                  src="https://img.youtube.com/vi/th4uNgM_bxQ/hqdefault.jpg"
+                  alt="정보통신 팀플 발표 영상 썸네일"
+                />
+                <span class="youtube-play-badge" data-i18n="s3_thumb_badge">▶ YouTube 발표 영상 바로보기 ↗</span>
+              </a>
             </div>
           </article>
         </div>
