@@ -15,7 +15,7 @@
   <script src="./script.js" defer></script>
 </head>
 <body>
-  <!-- ================= HACKING BOOT OVERLAY (최초 접속 시 1회 자동 실행) ================= -->
+  <!-- ================= HACKING BOOT OVERLAY (최초 접속 시 1회 자동 실행 후 자동 종료) ================= -->
   <div class="boot-overlay is-hidden" id="bootOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="보안 링크 승인 화면">
     <div class="boot-frame">
       <div class="boot-topbar">
@@ -110,14 +110,20 @@
     </div>
   </div>
 
-  <!-- ================= 취미 / 실습 사진 확대 & 슬라이드 모달 ================= -->
-  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="사진 크게 보기">
+  <!-- ================= 사진 중앙 팝업 (뒷배경 그대로, 중간 크기) ================= -->
+  <div class="lightbox-modal is-closed" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="사진 보기">
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox-panel">
-      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="닫기">✕</button>
+      <div class="lightbox-top-bar">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <div class="lightbox-top-actions">
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+          <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="닫기">✕</button>
+        </div>
+      </div>
 
       <div class="lightbox-stage">
-        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="이전 사진" hidden>◀</button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="이전 사진">◀</button>
         <div class="lightbox-img-wrap">
           <img id="lightboxImg" src="" alt="" />
           <div class="media-fallback lightbox-fallback" id="lightboxFallback" style="display: none;">
@@ -125,12 +131,7 @@
             <small id="lightboxFallbackSub"></small>
           </div>
         </div>
-        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="다음 사진" hidden>▶</button>
-      </div>
-
-      <div class="lightbox-footer">
-        <p class="lightbox-caption" id="lightboxCaption"></p>
-        <span class="lightbox-counter" id="lightboxCounter"></span>
+        <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="다음 사진">▶</button>
       </div>
     </div>
   </div>
@@ -195,7 +196,7 @@
             우주방산 분야에도 관심을 넓혀가며 실습과 검증 기록을 쌓고 있습니다.
           </p>
 
-          <!-- 파란색 네온 자격증 카드 4개 -->
+          <!-- 테두리 & 안쪽 글자 모두 파란색 네온 자격증 카드 4개 -->
           <div class="cert-card-row" aria-label="보유 자격증">
             <span class="cert-neon-card" data-i18n="cert_1">네트워크관리사 2급</span>
             <span class="cert-neon-card" data-i18n="cert_2">리눅스 마스터 2급</span>
@@ -229,7 +230,7 @@
     <main class="container" id="mainContent">
       <!-- 관심분야(큰 칸) + 취미(작은 칸) -->
       <div class="split-top-row">
-        <!-- 관심분야 (더 큰 칸, 픽토그램 3개 + 제목 옆 작은 픽토그램) -->
+        <!-- 관심분야 -->
         <section class="section-block domain-col reveal" id="domain" aria-label="관심분야">
           <div class="section-heading-with-picto">
             <span class="mini-picto-badge" aria-hidden="true">
@@ -244,7 +245,7 @@
             <article class="picto-card">
               <div class="picto-img-box">
                 <img
-                  src="2af65a5d-c65f-4a8d-8acb-b1449ed6791c.webp"
+                  src="https://github.com/yujinkkkkkkk/security/blob/main/2af65a5d-c65f-4a8d-8acb-b1449ed6791c.webp?raw=true"
                   alt="보안 솔루션 엔지니어 픽토그램"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
@@ -261,7 +262,7 @@
             <article class="picto-card">
               <div class="picto-img-box">
                 <img
-                  src="모의해킹.webp"
+                  src="https://github.com/yujinkkkkkkk/security/blob/main/%EB%AA%A8%EC%9D%98%ED%95%B4%ED%82%B9.webp?raw=true"
                   alt="모의해킹 및 취약점 분석 및 진단 픽토그램"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
@@ -278,7 +279,7 @@
             <article class="picto-card">
               <div class="picto-img-box">
                 <img
-                  src="우주항공.webp"
+                  src="https://github.com/yujinkkkkkkk/security/blob/main/%EC%9A%B0%EC%A3%BC%ED%95%AD%EA%B3%B5.webp?raw=true"
                   alt="우주방산 픽토그램"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
@@ -294,13 +295,18 @@
           </div>
         </section>
 
-        <!-- 취미 (작은 칸, 퍼즐 맞추기 + 루미큐브 함께, 별관측 동아리, 사진 클릭 시 크게 보기) -->
+        <!-- 취미 (퍼즐 픽토그램 + 사진 클릭 시 가운데 중간 크기 팝업) -->
         <section class="section-block hobby-col reveal" id="hobby" aria-label="취미">
           <div class="section-heading-with-picto">
             <span class="mini-picto-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="17" height="17">
-                <circle cx="12" cy="12" r="8" fill="none" stroke="#00ff88" stroke-width="2" />
-                <circle cx="12" cy="12" r="2.5" fill="#00e5ff" />
+                <path
+                  d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-2 .9-2 2v3.8h1.5c1.5 0 2.7 1.2 2.7 2.7s-1.2 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"
+                  fill="none"
+                  stroke="#00ff88"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
               </svg>
             </span>
             <h2 class="big-section-title" data-i18n="hobby_title">취미</h2>
@@ -317,16 +323,16 @@
                 class="hobby-mini-thumb photo-zoom-trigger"
                 data-photo-group="hobby-rummikub"
                 data-photo-index="0"
-                title="클릭하여 크게 보기"
+                title="클릭하여 사진 보기"
               >
                 <img
                   src="https://github.com/yujinkkkkkkk/security/blob/main/rummikub.jpg?raw=true"
-                  alt="퍼즐 맞추기 및 루미큐브 사진"
+                  alt="퍼즐 맞추기 · 루미큐브"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <div class="media-fallback" style="display: none;">
                   <span>[ 루미큐브 사진 ]</span>
-                  <small>클릭 확대</small>
+                  <small>클릭 보기</small>
                 </div>
               </button>
             </article>
@@ -341,16 +347,16 @@
                 class="hobby-mini-thumb photo-zoom-trigger"
                 data-photo-group="hobby-club"
                 data-photo-index="0"
-                title="클릭하여 크게 보기"
+                title="클릭하여 사진 보기"
               >
                 <img
                   src="https://github.com/yujinkkkkkkk/security/blob/main/stargazing.jpg?raw=true"
-                  alt="별관측 동아리 사진"
+                  alt="별관측 동아리"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <div class="media-fallback" style="display: none;">
                   <span>[ 동아리 사진 ]</span>
-                  <small>클릭 확대</small>
+                  <small>클릭 보기</small>
                 </div>
               </button>
             </article>
@@ -358,7 +364,7 @@
         </section>
       </div>
 
-      <!-- 보안관련 실습 (제목 | 요약 설명, 상세 검증 로그 보기 시 다중 사진 썸네일 & 클릭 시 중앙 확대 + 좌우 넘기기) -->
+      <!-- 보안관련 실습 -->
       <section class="section-block reveal" id="practice" aria-label="보안관련 실습">
         <div class="section-header">
           <div class="section-heading-with-picto">
@@ -395,7 +401,7 @@
 
             <div class="verify-log" id="log-p1" hidden>
               <p data-i18n="p1_log">
-                격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다. (사진 클릭 시 크게 보기 및 좌우 넘기기)
+                격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.
               </p>
               <div class="multi-photo-strip">
                 <button
@@ -406,7 +412,7 @@
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/lab-crypto-code.jpg?raw=true"
-                    alt="암호·복호화 실습 코드 사진 1"
+                    alt="랜섬웨어 암호·복호화 실습 사진 1"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <div class="media-fallback" style="display: none;">
@@ -422,7 +428,7 @@
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/lab-crypto-vm.jpg?raw=true"
-                    alt="VM 격리 복구 실습 사진 2"
+                    alt="랜섬웨어 암호·복호화 실습 사진 2"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <div class="media-fallback" style="display: none;">
@@ -453,7 +459,7 @@
 
             <div class="verify-log" id="log-p2" hidden>
               <p data-i18n="p2_log">
-                7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다. (사진 클릭 시 크게 보기 및 좌우 넘기기)
+                7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.
               </p>
               <div class="multi-photo-strip">
                 <button
@@ -464,7 +470,7 @@
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/lab-packet-tracer.jpg?raw=true"
-                    alt="Cisco Packet Tracer 토폴로지 사진 1"
+                    alt="Cisco Packet Tracer 실습 사진 1"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <div class="media-fallback" style="display: none;">
@@ -480,7 +486,7 @@
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/lab-packet-acl.jpg?raw=true"
-                    alt="Access-Lists deny/permit 검증 사진 2"
+                    alt="Cisco Packet Tracer 실습 사진 2"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <div class="media-fallback" style="display: none;">
@@ -494,7 +500,7 @@
         </div>
       </section>
 
-      <!-- 장점 및 강점 (큰 핵심 장점 글자 + 밑에 간단한 설명, 괄호 없이 깔끔하게) -->
+      <!-- 장점 및 강점 -->
       <section class="section-block reveal" id="strengths" aria-label="장점 및 강점">
         <div class="section-heading-with-picto">
           <span class="mini-picto-badge" aria-hidden="true">
@@ -529,7 +535,7 @@
                 >
                   <img
                     src="https://github.com/yujinkkkkkkk/security/blob/main/ticket-proof.jpg?raw=true"
-                    alt="티켓 변경 확인 서류 사진"
+                    alt="티켓 변경 확인 서류"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                   />
                   <div class="media-fallback" style="display: none;">
