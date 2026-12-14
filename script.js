@@ -110,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
       s3_desc:
         "정보통신 팀플 영상 편집을 맡아 단순 이어 붙이기를 넘어 참고 영상 추가, 자막 작업, PPT·자료 오류 수정까지 수행해 팀원 모두 좋은 성적을 받았습니다.",
       s3_link: "▶ 팀플 영상 링크 ↗",
+      s3_thumb_badge: "▶ YouTube 영상 바로보기 ↗",
       s3_log: "역할을 넘어 자료 오류와 완성도를 함께 끌어올려 팀 전체 성과를 높였습니다.",
       purpose_label: "페이지의 대상과 목적",
       purpose_body:
@@ -187,6 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
       s3_desc:
         "In an ICT team video project, I added reference clips, subtitles, and slide/material error fixes beyond basic editing so the whole team earned top marks.",
       s3_link: "▶ Team Video Link ↗",
+      s3_thumb_badge: "▶ Watch on YouTube ↗",
       s3_log: "Went beyond assigned scope to fix errors and elevate team quality.",
       purpose_label: "Purpose & Audience",
       purpose_body:
@@ -458,7 +460,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (replayBootBtn) replayBootBtn.addEventListener("click", runSatcomSequence);
 
-  /* ================= 사진 대형 팝업 & 마지막 장 이후 자동 복귀 ================= */
+  /* ================= 사진 풀스크린급 팝업 & 마지막 장 이후 자동 복귀 ================= */
   let activeGalleryItems = [];
   let activeGalleryIdx = 0;
 
