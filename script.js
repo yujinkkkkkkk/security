@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxFallbackSub = document.getElementById("lightboxFallbackSub");
   const lightboxCaption = document.getElementById("lightboxCaption");
   const lightboxCounter = document.getElementById("lightboxCounter");
-  const lightboxBottomDesc = document.getElementById("lightboxBottomDesc");
+  const lightboxDesc = document.getElementById("lightboxDesc");
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOTAL_TICKS = 25;
@@ -91,13 +91,13 @@ document.addEventListener("DOMContentLoaded", () => {
         "C·OpenSSL(-lcrypto, -lssl)·POSIX 스레드(-pthread) 기반의 dkuware 암호·복호화 실습 코드를 구현하고, 멀티스레드 동기화(mutex)와 AES-128 블록 암호화 로직을 격리된 VM 환경에서 검증한 뒤 스냅샷으로 원복했습니다.",
       p1_proof: "VM 스냅샷 검증 및 원복 완료",
       p1_log:
-        "pthread 기반 멀티스레드 환경에서 mutex(stats_lock, log_lock)로 공유 자원 충돌을 제어하고, OpenSSL AES-128 함수(AES_encrypt, AES_decrypt)로 target 디렉토리 내 파일의 16바이트 블록 암·복호화 동작을 검증한 뒤 격리된 VM 스냅샷으로 안전하게 원복했습니다.",
+        "격리된 가상머신 환경에서 암호화 및 복호화 동작을 확인한 뒤 스냅샷으로 복구해 외부 유출이나 잔여 변경 없이 실습을 마무리했습니다.",
       p2_title: "Cisco Packet Tracer 기반 계층 통신·라우팅·접근제어 검증 실습",
       p2_summary:
-        "Cisco Packet Tracer 환경에서 다중 서브넷(192.168.10.0/24~40.0/24) 토폴로지를 구축하고, 서비스·대역별 확장 Access-Lists(deny/permit) 패킷 제어와 OSPF·EIGRP 라우팅 및 GRE Tunnel(Tunnel 0) 통신 연결을 검증 완료했습니다.",
-      p2_proof: "확장 ACL·OSPF/EIGRP·GRE Tunnel 검증 완료",
+        "PC 간 다양한 조건의 토폴로지와 VLAN 분리, RIP·EIGRP·OSPF 라우팅 및 Access-Lists(deny/permit)를 구성해 통신 흐름과 제로트러스트 기초를 파악해서 검증 완료 했습니다.",
+      p2_proof: "VLAN·라우팅·ACL 통신 검증 완료",
       p2_log:
-        "확장 ACL을 적용해 대상 서버별 Ping 차단·Web 전용 허용, 특정 대역 FTP 차단 및 인가 서브넷(192.168.20.0/24, 192.168.30.0/24) 한정 L3 스위치(3560-24PS) Telnet 접속 제어 결과를 검증했으며, OSPF(Area 0)·EIGRP 라우팅 연동과 GRE Tunnel(Tunnel 0) 구성을 통해 분리된 원격 네트워크 간 종단간 통신을 확인했습니다.",
+        "7계층 장비 작동 과정과 동적 라우팅 경로를 추적하고, Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 검증했습니다.",
       strength_title: "장점 및 강점",
       s1_keyword: "집요함",
       s1_desc:
@@ -121,6 +121,13 @@ document.addEventListener("DOMContentLoaded", () => {
         "<strong>대상과 목적:</strong> 문제를 분석하고 해결하는 과정을 즐기는 끈기있는 사람이라는 것을 보여 줍니다. &nbsp;·&nbsp; " +
         "<strong>공개정보:</strong> 관심분야 · 취미 · 보안관련 실습 · 장점 및 관점 &nbsp;·&nbsp; " +
         "<strong>비공개 정보:</strong> 전화번호 · 집 주소 · 개인계정 정보",
+      photo_desc_rummikub: "지난 1년 동안 숫자 패턴과 조합 공략법을 연구하며 사용한 루미큐브 게임 계정 화면입니다.",
+      photo_desc_stargazing: "직접 창설한 별관측 동아리 활동 중 맑은 밤하늘의 별자리를 관측하며 촬영한 사진입니다.",
+      photo_desc_ransom1: "격리된 VM 환경에서 C·OpenSSL·pthread 기반 암호화 동작을 검증한 실습 화면 1입니다.",
+      photo_desc_ransom2: "복호화 검증 및 VM 스냅샷 원복을 통해 잔여 변경 없이 마무리한 실습 화면 2입니다.",
+      photo_desc_cisco1: "VLAN 분리와 RIP·EIGRP·OSPF 동적 라우팅 토폴로지를 구성해 검증한 Cisco Packet Tracer 실습 화면 1입니다.",
+      photo_desc_cisco2: "Access-Lists(deny/permit) 정책에 따른 세그먼트 간 패킷 차단·허용 결과를 확인한 실습 화면 2입니다.",
+      photo_desc_ticket: "유럽 여행 중 열차 고장 취소 당시 안내 데스크에 직접 문의해 발급받은 열차 취소 및 대체 탑승 확인 서류입니다.",
     },
     en: {
       doc_title: "Yujin Kang | Security Engineer Portfolio",
@@ -157,9 +164,9 @@ document.addEventListener("DOMContentLoaded", () => {
       f3_desc: "Satellite, aviation & defense security",
       hobby_title: "Hobbies",
       h1_title: "Puzzles · Rummikub",
-      h1_desc: "Building focus and pattern logic through pieces and tile sets.",
+      h1_desc: "Building focus and pattern logic through pieces and tile sets. (Rummikub account used over the past year)",
       h2_title: "Stargazing",
-      h2_desc: "Founded a high school astronomy club and still visit observatories to deepen aerospace curiosity.",
+      h2_desc: "Founded an astronomy club in high school and continue stargazing at observatories to expand curiosity in aerospace.",
       practice_title: "Security Practice",
       toggle_all_open: "Collapse All Logs",
       toggle_all_closed: "Expand All Logs",
@@ -167,25 +174,25 @@ document.addEventListener("DOMContentLoaded", () => {
       log_btn_closed: "View Verification Log",
       p1_title: "Ransomware Encryption Analysis & Isolated VM Recovery Lab",
       p1_summary:
-        "Implemented C + OpenSSL (-lcrypto, -lssl) + pthread dkuware code with mutex synchronization and AES-128 block encryption, verified via VM snapshot rollback.",
+        "Implemented C + OpenSSL (-lcrypto, -lssl) + pthread dkuware encryption/decryption code with mutex and AES-128 logic, and verified VM snapshot rollback.",
       p1_proof: "VM Snapshot Verified",
       p1_log:
-        "Controlled shared stats/log race conditions with mutexes and verified 16-byte AES-128 block encryption/decryption inside an isolated VM before clean snapshot rollback.",
+        "Verified encryption and decryption behavior inside an isolated VM and restored the snapshot with zero residual changes.",
       p2_title: "Cisco Packet Tracer Layered Routing & Access-Control Lab",
       p2_summary:
-        "Built multi-subnet topologies and verified service/subnet Extended ACL packet control, OSPF/EIGRP routing, and GRE Tunnel connectivity.",
-      p2_proof: "Extended ACL, OSPF/EIGRP & GRE Verified",
+        "Configured multi-PC topologies, VLANs, RIP/EIGRP/OSPF routing, and Access-Lists (deny/permit) to verify Zero Trust traffic control.",
+      p2_proof: "VLAN, Routing & ACL Verified",
       p2_log:
-        "Verified Extended ACL policies (Ping block, Web-only allow, FTP block, 3560-24PS Telnet restriction) alongside OSPF Area 0, EIGRP, and GRE Tunnel end-to-end routing.",
+        "Traced device operations and dynamic routing paths while verifying inter-segment packet filtering under Access-Lists.",
       strength_title: "Core Strengths",
       s1_keyword: "Persistence",
       s1_desc:
         "When a canceled European train was told to require re-booking, I checked further, obtained a cancellation certificate, and boarded the next train at no extra cost.",
       s1_proof: "Ticket Change Certificate",
-      s1_log: "Resolved the issue by verifying facts and securing official proof rather than relying on assumptions.",
+      s1_log: "Resolved the issue by verifying facts and securing proof rather than relying on assumptions.",
       s2_keyword: "Composure",
       s2_desc:
-        "After missing the last train home, I calmed my panicked companion, checked refund procedures at the desk, and quickly secured fallback transit.",
+        "After missing the last train home, I calmed my companion, checked refund procedures at the desk, and quickly secured alternative transport to return safely.",
       s2_proof: "Prioritized Reroute",
       s2_log: "Stayed calm under urgency and executed status sharing, partial refund, and fallback routing.",
       s3_keyword: "Teamwork",
@@ -199,6 +206,13 @@ document.addEventListener("DOMContentLoaded", () => {
         "<strong>Purpose:</strong> Demonstrates a persistent problem solver who enjoys analyzing and resolving challenges. &nbsp;·&nbsp; " +
         "<strong>Public Info:</strong> Interests · Hobbies · Security Practice · Strengths &amp; Perspective &nbsp;·&nbsp; " +
         "<strong>Private Info:</strong> Phone number · Home address · Personal account credentials",
+      photo_desc_rummikub: "My Rummikub game account used over the past year while practicing number pattern strategies.",
+      photo_desc_stargazing: "Photo taken during a clear-night constellation observation session with the astronomy club I founded.",
+      photo_desc_ransom1: "Isolated VM lab screenshot 1 verifying C, OpenSSL, and pthread encryption behavior.",
+      photo_desc_ransom2: "Isolated VM lab screenshot 2 verifying decryption and clean VM snapshot restoration.",
+      photo_desc_cisco1: "Cisco Packet Tracer lab screenshot 1 verifying VLAN segmentation and RIP/EIGRP/OSPF routing.",
+      photo_desc_cisco2: "Cisco Packet Tracer lab screenshot 2 verifying inter-segment packet filtering via Access-Lists.",
+      photo_desc_ticket: "Official train cancellation and re-boarding certificate obtained at the station desk in Europe.",
     },
   };
 
@@ -319,6 +333,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (masterBtn) {
       const allOpen = masterBtn.getAttribute("aria-expanded") === "true";
       masterBtn.textContent = allOpen ? dict.toggle_all_open : dict.toggle_all_closed;
+    }
+
+    if (lightboxModal && !lightboxModal.classList.contains("is-closed")) {
+      renderLightboxItem();
     }
 
     if (runAnimation) {
@@ -464,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (replayBootBtn) replayBootBtn.addEventListener("click", runSatcomSequence);
 
-  /* ================= 사진 풀스크린급 팝업 + 하단 설명 + 마지막 장 이후 자동 복귀 ================= */
+  /* ================= 사진 풀스크린급 팝업 & 마지막 장 이후 자동 복귀 ================= */
   let activeGalleryItems = [];
   let activeGalleryIdx = 0;
 
@@ -472,13 +490,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const item = activeGalleryItems[activeGalleryIdx];
     if (!item) return;
 
+    const dict = I18N[currentLang];
     lightboxImg.style.display = "block";
     lightboxFallback.style.display = "none";
     lightboxImg.src = item.src;
     lightboxImg.alt = item.alt;
     lightboxCaption.textContent = item.alt;
-    if (lightboxBottomDesc) {
-      lightboxBottomDesc.textContent = item.desc || item.alt;
+
+    if (lightboxDesc) {
+      const descText = (item.descKey && dict[item.descKey]) || item.alt;
+      lightboxDesc.textContent = descText;
     }
 
     const total = activeGalleryItems.length;
@@ -515,12 +536,10 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     activeGalleryItems = triggers.map((btn) => {
       const img = btn.querySelector("img");
-      const altText = img ? img.getAttribute("alt") : "";
-      const descText = btn.getAttribute("data-photo-desc") || altText;
       return {
         src: img ? img.getAttribute("src") : "",
-        alt: altText,
-        desc: descText,
+        alt: img ? img.getAttribute("alt") : "",
+        descKey: btn.getAttribute("data-photo-desc-key") || "",
       };
     });
     if (!activeGalleryItems.length) return;
